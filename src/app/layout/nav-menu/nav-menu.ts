@@ -36,6 +36,7 @@ export class NavMenu {
   protected readonly openIcon = OpenngIcons.BARS;
   protected readonly closeIcon = OpenngIcons.TIMES;
   protected readonly open = signal(false);
+  protected readonly menuMotion = { onBeforeLeave: () => this.open.set(false) };
 
   protected readonly slots: ActionSlot[] = [{ name: 'back' }];
 
