@@ -1,0 +1,18 @@
+:host {
+  position: absolute;
+  inset: calc(-15.79% - 2.63px);
+  pointer-events: none;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+circle {
+  stroke: var(--p-primary-color);
+  stroke-linecap: round;
+}

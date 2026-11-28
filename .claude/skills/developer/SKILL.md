@@ -51,6 +51,13 @@ Before building something new, look for an existing piece to copy: an existing p
 
 ## 4. Implement
 
+- **Pick the building block before coding.** Inspect the feature first and split it by what each part does, then give each part the smallest Angular piece that fits:
+  - **Component**: renders its own markup (`HoldRing`, `ActionButton`).
+  - **Attribute directive**: behaviour on an element that already exists: event handling, gestures, host attributes, classes or styles, with no markup of its own (`Hold` for press-and-hold, `Motion`, `FormField`). State the template needs goes out through a signal and `exportAs`, results through outputs.
+  - **Pipe**: pure formatting of a value in a template.
+  - **Service**: state or I/O shared across components (`RequestTracker`, `ActionService`).
+  - **Plain function or class**: logic with no template and no DI (`navItems`, `lazyRows`).
+    A component that is the first user of a reusable behaviour does not own it: when its template binds a cluster of events (pointer, keyboard, focus) or its class grows timers or frame loops unrelated to what it renders, move them into a directive.
 - **Do only what was asked, one step at a time.** No extra features, refactors, spacing tweaks or "while I'm here" changes. If you see something worth doing, mention it as a follow-up in your reply and leave it.
 - **Shared concerns are app-wide, never per component.** Error handling, notifications and similar behavior get one global implementation in `core/` or `shared/`. Do not write component-specific error handling (no local `catch` with custom messages); let errors reach the global handling.
 - **Shared components stay generic; use-case logic lives in the page.** A component reused by several pages (for example `ProductForm`, used by the new, edit and empty-state screens) only takes data in through inputs and reports through outputs (`(submitted)` with the form value). It never branches on which page it is in (`if (product) put else post`), never sends a page's HTTP request and never navigates. The page that owns the use case decides what happens: which request to send, what to reload, where to go. HTTP for a feature goes through that feature's service (`features/products/products.service.ts`), never `HttpClient` in a component.

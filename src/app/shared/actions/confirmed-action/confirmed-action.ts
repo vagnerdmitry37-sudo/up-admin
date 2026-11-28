@@ -14,10 +14,14 @@ import { OpenngIcons } from '@openng/optimus-ui/api';
 import { ActionButton } from '@shared/actions/action-button/action-button';
 import { Action } from '@shared/actions/action.service';
 import { ButtonRing } from '@shared/button-ring/button-ring';
+import { Hold } from '@shared/hold/hold';
+import { HoldRing } from '@shared/hold-ring/hold-ring';
 
 type ActionOutcome = 'succeeded' | 'failed';
 
 const OUTCOME_SHOWN_MS = 1500;
+
+const HOLD_MS = 800;
 
 const IDLE: RequestState = { loading: false, error: null };
 
@@ -28,7 +32,7 @@ const outcomeLooks = {
 
 @Component({
   selector: 'app-confirmed-action',
-  imports: [ActionButton, ButtonRing],
+  imports: [ActionButton, ButtonRing, Hold, HoldRing],
   templateUrl: './confirmed-action.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -36,6 +40,7 @@ export class ConfirmedAction {
   readonly label = input.required<string>();
   readonly icon = input.required<string>();
   readonly action = input.required<Action>();
+  readonly holdDuration = input(HOLD_MS);
 
   private readonly requestTracker = inject(RequestTracker);
   private readonly ring = viewChild.required(ButtonRing);
@@ -53,6 +58,10 @@ export class ConfirmedAction {
     return outcome ? outcomeLooks[outcome] : undefined;
   });
 
+  protected readonly blocked = computed(
+    () => Boolean(this.look()) || this.loading() || (this.action().disabled?.() ?? false),
+  );
+
   constructor() {
     effect((onCleanup) => {
       if (this.look()) {
@@ -62,13 +71,7 @@ export class ConfirmedAction {
     });
   }
 
-  protected readonly press = () => {
-    if (!this.look()) {
-      void this.run();
-    }
-  };
-
-  private async run(): Promise<void> {
+  protected async run(): Promise<void> {
     this.outcome.set(undefined);
     try {
       await this.action().run();
