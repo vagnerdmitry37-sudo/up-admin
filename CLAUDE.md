@@ -57,17 +57,19 @@ All loading state comes from `RequestTracker` (`core/request-tracker/request-tra
 
 ### Shared shape (`<entity>` = order | product | customer)
 
-| Piece        | Location               | Convention                                                                                                                                                                                                       |
-| ------------ | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Parent route | `app.routes.ts`        | componentless parent `path: '<entity>s'`, `title: '<Entity>s'`, `loadChildren: () => import('@features/<entity>s/<entity>s.routes')`                                                                             |
-| List route   | `<entity>s.routes.ts`  | default-exported `Routes`; child `path: ''`, without a title, is the list page                                                                                                                                   |
-| Edit route   | `<entity>s.routes.ts`  | child `path: 'editor'` (`/<entity>s/editor`), `title: 'Editor'`, no path params                                                                                                                                  |
-| List page    | `<entity>s-page/`      | injects `<Entity>sService` and defines `columns`; template is only `<app-entity-page entityName="<entity>" [columns]="columns" [loadPage]="<entity>sService.list" [deleteEntities]="<entity>sService.delete" />` |
-| Edit page    | `<entity>s-edit-page/` | `readonly ids = input<string>()`, `load<Entity>s = <Entity>sService.get`, `<entity>Name`; template is only `<app-entity-edit-page>` with one `<ng-template let-<entity>>` holding the form                       |
-| Service      | `<entity>s.service.ts` | same method names across entities                                                                                                                                                                                |
-| Form         | `<entity>-form/`       | wraps its fields in `<app-entity-form [form]="form" [value]="<entity>()">`; used by the edit page                                                                                                                |
+| Piece        | Location               | Convention                                                                                                                                                                                 |
+| ------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Parent route | `app.routes.ts`        | componentless parent `path: '<entity>s'`, `title: '<Entity>s'`, `data.entity: '<entity>'`, `loadChildren: () => import('@features/<entity>s/<entity>s.routes')`                            |
+| List route   | `<entity>s.routes.ts`  | default-exported `Routes`; child `path: ''`, without a title, is the list page                                                                                                             |
+| Edit route   | `<entity>s.routes.ts`  | child `path: 'editor'` (`/<entity>s/editor`), `title: 'Editor'`, no path params                                                                                                            |
+| List page    | `<entity>s-page/`      | injects `<Entity>sService` and defines `columns`; template is only `<app-entity-page [columns]="columns" [loadPage]="<entity>sService.list" [deleteEntities]="<entity>sService.delete" />` |
+| Edit page    | `<entity>s-edit-page/` | `readonly ids = input<string>()`, `load<Entity>s = <Entity>sService.get`, `<entity>Name`; template is only `<app-entity-edit-page>` with one `<ng-template let-<entity>>` holding the form |
+| Service      | `<entity>s.service.ts` | same method names across entities; names its entity once in a private `track(operation)` used by every tracked call                                                                        |
+| Form         | `<entity>-form/`       | wraps its fields in `<app-entity-form [form]="form" [value]="<entity>()">`; used by the edit page                                                                                          |
 
 The route `title` is the only name of a page: each route that needs one sets only its own part as a plain string (the `<entity>s` parent `'<Entity>s'`, the `editor` child `'Editor'`), and `routeTitles` (`core/route-titles.ts`) lists the parts along the active route path from the root down, read from each route's own `routeConfig.title`. `AppTitleStrategy` (`core/app-title-strategy.ts`, Angular's `TitleStrategy`) joins them for the browser tab as `Orders / Editor · UP`, the same whether the tabs hold saved records, new ones or both, because one edit page mixes creating and editing. The app-wide Back action uses the same route path. Routes without `title` (the shell and the list children) add nothing.
+
+The route also names the entity of a page: each entity parent route sets `data.entity`, which both children inherit (the parent is componentless, so Angular's default `paramsInheritanceStrategy` passes it down). `EntityPage` and `EntityEditPage` read it only with `injectRouteEntity()` (`core/route-entity.ts`), which throws if the route has none; feature templates never pass an entity name. The entity services keep their own `track` entity, because they are root singletons: the root injector has no `ActivatedRoute`, and a service talks to one API whichever page calls it.
 
 Selected IDs travel as the `ids` query param (`/products/editor?ids=1,2`), bound to the edit page's `ids` input by `withComponentInputBinding()`. Do not add `:id` path params: the edit pages open several records as tabs, and a required path segment would break `/products/editor` without IDs.
 
@@ -89,7 +91,7 @@ Selected IDs travel as the `ids` query param (`/products/editor?ids=1,2`), bound
 
 ### Edit page logic lives in `EntityEditPage`
 
-`shared/entity/entity-edit-page` owns everything the three edit pages share; entity pages only supply `ids`, `load`, `label`, `entityName` and the form template.
+`shared/entity/entity-edit-page` owns everything the three edit pages share; entity pages only supply `ids`, `load`, `label` and the form template.
 
 - With `ids`: loads the records once and shows one tab per record (`entityTabList` in `shared/entity/entity-tabs`), rendering the template with the record. Without `ids` it shows one new tab.
 - Create is registered with `ActionService` through `registerEntityEditPageActions` (`entity-edit-page-actions.ts`) and adds a "New `<entityName>` N" tab, rendered with `undefined`, so the form is empty.

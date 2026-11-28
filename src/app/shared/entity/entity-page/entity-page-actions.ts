@@ -5,7 +5,7 @@ import { ActionService } from '@shared/actions/action.service';
 import { joinRouteIds } from '@shared/route-ids/route-ids';
 
 export interface EntityPageActionsOptions {
-  readonly entityName: () => EntityName;
+  readonly entityName: EntityName;
   readonly selectedIds: () => string[];
   readonly deleteEntities: () => (ids: string[]) => Promise<void>;
   readonly afterDelete: () => void;
@@ -36,7 +36,7 @@ export function registerEntityPageActions(page: EntityPageActionsOptions): void 
     delete: {
       run: deleteSelected,
       disabled: nothingSelected,
-      request: { entity: page.entityName(), operation: 'delete' },
+      request: { entity: page.entityName, operation: 'delete' },
     },
   }));
 }

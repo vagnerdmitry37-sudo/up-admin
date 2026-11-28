@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
+import { RequestOperation, TrackedRequest } from '@core/request-tracker/tracked-request';
 import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateCustomerRequest,
@@ -13,17 +14,21 @@ import { firstValueFrom } from 'rxjs';
 export class CustomersService {
   private readonly api = inject(ApiClient);
   private readonly url = `${inject(API_BASE_URL)}/customers`;
+  private readonly track = (operation: RequestOperation): TrackedRequest => ({
+    entity: 'customer',
+    operation,
+  });
 
   list = (first: number, rows: number) =>
     this.api.get<CustomersPageResponse>(this.url, {
       params: { first, rows },
-      track: { entity: 'customer', operation: 'list' },
+      track: this.track('list'),
     });
 
   get = (ids: string[]) =>
     this.api.get<Customer[]>(`${this.url}/by-ids`, {
       params: { ids },
-      track: { entity: 'customer', operation: 'get' },
+      track: this.track('get'),
     });
 
   create = (request: CreateCustomerRequest) =>
@@ -36,7 +41,7 @@ export class CustomersService {
     firstValueFrom(
       this.api.delete<void>(this.url, {
         params: { ids },
-        track: { entity: 'customer', operation: 'delete' },
+        track: this.track('delete'),
       }),
     );
 }

@@ -3,7 +3,7 @@ import { TableColumn } from '@shared/data-table/data-table';
 import { lazyRows, RowsPageLoader } from '@shared/data-table/lazy-rows';
 import { EntityTable } from '@shared/entity/entity-table/entity-table';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
-import { EntityName } from '@core/request-tracker/tracked-request';
+import { injectRouteEntity } from '@core/route-entity';
 import { registerEntityPageActions } from './entity-page-actions';
 
 @Component({
@@ -15,17 +15,17 @@ import { registerEntityPageActions } from './entity-page-actions';
 })
 export class EntityPage<T extends { id: string }> {
   private readonly requestTracker = inject(RequestTracker);
+  protected readonly entityName = injectRouteEntity();
 
   readonly loadPage = input.required<RowsPageLoader<T>>();
   readonly columns = input.required<TableColumn<T>[]>();
-  readonly entityName = input.required<EntityName>();
   readonly deleteEntities = input.required<(ids: string[]) => Promise<void>>();
 
   readonly selection = model<T[]>([]);
   protected readonly lazyRows = lazyRows<T>(this.loadPage);
   protected readonly selectedIds = computed(() => this.selection().map(({ id }) => id));
   protected readonly loading = computed(
-    () => this.requestTracker.track(this.entityName(), 'list')().loading,
+    () => this.requestTracker.track(this.entityName, 'list')().loading,
   );
 
   constructor() {
