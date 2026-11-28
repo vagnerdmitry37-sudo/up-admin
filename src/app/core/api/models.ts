@@ -25,3 +25,4 @@ export type UpdateImageOrderRequest = Schema<'UpdateImageOrderRequest'>;
 export type AccessToken = Schema<'AccessTokenResponse'>;
 export type UserProfile = Schema<'UserProfileResponse'>;
 export type ReferenceData = Schema<'ReferenceDataResponse'>;
+export type ProblemDetails = Schema<'ProblemDetails'>;

@@ -1,6 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { EntityName, RequestTracker } from '@core/request-tracker';
+import { EntityName } from '@core/request-tracker/tracked-request';
 import { ActionService } from '@shared/actions/action.service';
 import { joinRouteIds } from '@shared/route-ids/route-ids';
 
@@ -14,7 +14,6 @@ export interface EntityPageActionsOptions {
 export function registerEntityPageActions(page: EntityPageActionsOptions): void {
   const router = inject(Router);
   const route = inject(ActivatedRoute);
-  const tracker = inject(RequestTracker);
   const nothingSelected = computed(() => page.selectedIds().length === 0);
 
   const openEditor = (ids: string[] = []) =>
@@ -37,7 +36,7 @@ export function registerEntityPageActions(page: EntityPageActionsOptions): void 
     delete: {
       run: deleteSelected,
       disabled: nothingSelected,
-      loading: () => tracker.isLoading({ entity: page.entityName(), operation: 'delete' }),
+      request: { entity: page.entityName(), operation: 'delete' },
     },
   }));
 }

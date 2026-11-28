@@ -1,11 +1,12 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { TrackedRequest } from '@core/request-tracker/tracked-request';
 
 export type ActionName = 'create' | 'edit' | 'save' | 'delete' | 'back';
 
 export interface Action {
   run: () => unknown;
   disabled?: () => boolean;
-  loading?: () => boolean;
+  request?: TrackedRequest;
 }
 
 export type Actions = Partial<Record<ActionName, Action | null>>;

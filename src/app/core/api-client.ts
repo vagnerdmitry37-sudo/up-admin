@@ -1,7 +1,7 @@
 import { HttpClient, HttpContext, HttpParams, httpResource } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { TrackedRequest } from '@core/request-tracker';
-import { TRACKED_REQUEST } from '@core/request-tracker.interceptor';
+import { TrackedRequest } from '@core/request-tracker/tracked-request';
+import { TRACKED_REQUEST } from '@core/request-tracker/request-tracker.interceptor';
 
 type ParamValue = string | number | boolean;
 

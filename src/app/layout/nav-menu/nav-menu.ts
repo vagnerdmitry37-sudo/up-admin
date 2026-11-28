@@ -5,9 +5,12 @@ import { SpeedMenu } from '@shared/speed-menu/speed-menu';
 import { BackAction } from '@shared/actions/back-action/back-action';
 import { ActionName, ActionService } from '@shared/actions/action.service';
 import { Router } from '@angular/router';
-import { RequestTracker } from '@core/request-tracker';
+import { RequestTracker } from '@core/request-tracker/request-tracker';
+import { ENTITY_NAMES, RequestOperation } from '@core/request-tracker/tracked-request';
 import { navItems } from './nav-items';
 import { currentItem } from './current-item';
+
+const PAGE_DATA_OPERATIONS: readonly RequestOperation[] = ['list', 'get'];
 
 interface ActionSlot extends MenuItem {
   name: ActionName;
@@ -22,11 +25,13 @@ interface ActionSlot extends MenuItem {
 export class NavMenu {
   private readonly actions = inject(ActionService).actions;
   private readonly router = inject(Router);
-  private readonly tracker = inject(RequestTracker);
+  private readonly requestTracker = inject(RequestTracker);
 
-  protected readonly loading = computed(() =>
-    this.tracker.isLoading({ operation: 'list' }, { operation: 'get' }),
+  private readonly pageDataStates = ENTITY_NAMES.flatMap((entity) =>
+    PAGE_DATA_OPERATIONS.map((operation) => this.requestTracker.track(entity, operation)),
   );
+
+  protected readonly loading = computed(() => this.pageDataStates.some((state) => state().loading));
 
   protected readonly openIcon = OpenngIcons.BARS;
   protected readonly closeIcon = OpenngIcons.TIMES;

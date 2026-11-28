@@ -1,7 +1,14 @@
 <app-action-button
   [label]="label()"
-  [icon]="icon()"
-  [disabled]="action().disabled?.() ?? false"
-  [loading]="action().loading?.() ?? false"
-  (pressed)="action().run()"
-/>
+  [icon]="look()?.icon ?? icon()"
+  [disabled]="!look() && ((action().disabled?.() ?? false) || loading())"
+  [attr.aria-busy]="loading()"
+  (pressed)="press()"
+>
+  <app-button-ring [loading]="loading()" />
+  <span class="p-hidden-accessible" role="status">
+    @if (look(); as shown) {
+      {{ label() }} {{ shown.status }}
+    }
+  </span>
+</app-action-button>

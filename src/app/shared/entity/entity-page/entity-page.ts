@@ -2,7 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, model } fr
 import { TableColumn } from '@shared/data-table/data-table';
 import { lazyRows, RowsPageLoader } from '@shared/data-table/lazy-rows';
 import { EntityTable } from '@shared/entity/entity-table/entity-table';
-import { EntityName, RequestTracker } from '@core/request-tracker';
+import { RequestTracker } from '@core/request-tracker/request-tracker';
+import { EntityName } from '@core/request-tracker/tracked-request';
 import { registerEntityPageActions } from './entity-page-actions';
 
 @Component({
@@ -13,7 +14,7 @@ import { registerEntityPageActions } from './entity-page-actions';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EntityPage<T extends { id: string }> {
-  private readonly tracker = inject(RequestTracker);
+  private readonly requestTracker = inject(RequestTracker);
 
   readonly loadPage = input.required<RowsPageLoader<T>>();
   readonly columns = input.required<TableColumn<T>[]>();
@@ -23,8 +24,8 @@ export class EntityPage<T extends { id: string }> {
   readonly selection = model<T[]>([]);
   protected readonly lazyRows = lazyRows<T>(this.loadPage);
   protected readonly selectedIds = computed(() => this.selection().map(({ id }) => id));
-  protected readonly loading = computed(() =>
-    this.tracker.isLoading({ entity: this.entityName(), operation: 'list' }),
+  protected readonly loading = computed(
+    () => this.requestTracker.track(this.entityName(), 'list')().loading,
   );
 
   constructor() {

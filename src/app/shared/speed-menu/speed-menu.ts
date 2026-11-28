@@ -18,7 +18,7 @@ import { AppMotion } from '@shared/motion/motion';
 
 export type SpeedMenuDirection = 'up-left' | 'up-right';
 
-const slotCount = 4;
+const SLOT_COUNT = 4;
 
 @Component({
   selector: 'app-speed-menu',
@@ -43,7 +43,7 @@ export class SpeedMenu {
 
   protected readonly slots = computed(() => [
     ...this.items(),
-    ...Array.from({ length: slotCount - this.items().length }, (): MenuItem => ({
+    ...Array.from({ length: SLOT_COUNT - this.items().length }, (): MenuItem => ({
       visible: false,
     })),
   ]);

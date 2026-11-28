@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { EntityName } from '@core/request-tracker';
+import { EntityName } from '@core/request-tracker/tracked-request';
 import { parseRouteIds } from '@shared/route-ids/route-ids';
 import { Observable } from 'rxjs';
 import { entityTabList } from '../entity-tabs/entity-tab-list';

@@ -28,9 +28,9 @@ export interface ImageWriter {
 
 type GalleryImage = Pick<Image, 'id' | 'url' | 'fileName'> & { stagedFile?: File };
 
-const megabyte = 1024 * 1024;
-const maxFiles = 10;
-const maxFileBytes = 10 * megabyte;
+const MEGABYTE = 1024 * 1024;
+const MAX_FILES = 10;
+const MAX_FILE_BYTES = 10 * MEGABYTE;
 
 @Component({
   selector: 'app-image-upload',
@@ -52,7 +52,7 @@ export class ImageUpload {
   readonly selection = signal<string[]>([]);
   readonly dirty = computed(() => this.images().some((image) => image.stagedFile));
 
-  protected readonly maxFileBytes = maxFileBytes;
+  protected readonly maxFileBytes = MAX_FILE_BYTES;
 
   protected readonly isSelected = (image: GalleryImage) => this.selection().includes(image.id);
 
@@ -76,8 +76,8 @@ export class ImageUpload {
       return;
     }
     const stagedCount = this.images().filter((image) => image.stagedFile).length;
-    if (stagedCount + files.length > maxFiles) {
-      this.showUploadError(`Add up to ${maxFiles} images before saving.`);
+    if (stagedCount + files.length > MAX_FILES) {
+      this.showUploadError(`Add up to ${MAX_FILES} images before saving.`);
       return;
     }
     this.images.update((images) => [
