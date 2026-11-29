@@ -16,6 +16,7 @@ export interface OrderFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderForm {
+  readonly tabId = input<string>();
   readonly order = input<Order>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);

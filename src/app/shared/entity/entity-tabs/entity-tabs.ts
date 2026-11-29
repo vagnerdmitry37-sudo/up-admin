@@ -22,6 +22,7 @@ export interface EntityTab<T> {
 
 export interface EntityTabContext<T> {
   $implicit: T | undefined;
+  tabId: string;
 }
 
 @Component({

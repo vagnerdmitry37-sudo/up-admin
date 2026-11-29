@@ -17,6 +17,7 @@ export interface CustomerFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomerForm {
+  readonly tabId = input<string>();
   readonly customer = input<Customer>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);

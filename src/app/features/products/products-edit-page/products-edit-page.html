@@ -1,5 +1,5 @@
 <app-entity-edit-page [ids]="ids()" [load]="loadProducts" [label]="productName">
-  <ng-template let-product>
-    <app-product-form [product]="product" />
+  <ng-template let-product let-tabId="tabId">
+    <app-product-form [product]="product" [tabId]="tabId" />
   </ng-template>
 </app-entity-edit-page>

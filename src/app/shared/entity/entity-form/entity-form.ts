@@ -1,5 +1,18 @@
-import { ChangeDetectionStrategy, Component, effect, input, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { ObjectUtils } from '@openng/optimus-ui/utils';
+import { map, startWith, switchMap } from 'rxjs';
+import { EntityDrafts } from '../entity-drafts/entity-drafts';
 
 @Component({
   selector: 'app-entity-form',
@@ -11,12 +24,48 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 export class EntityForm {
   readonly form = input.required<FormGroup>();
   readonly value = input<object>();
+  readonly tabId = input<string>();
+
+  private readonly entityDrafts = inject(EntityDrafts, { optional: true });
+  private readonly savedValue = signal<unknown>(undefined);
+  private readonly formState = toSignal(
+    toObservable(this.form).pipe(
+      switchMap((form) =>
+        form.events.pipe(
+          startWith(undefined),
+          map(() => ({ value: form.getRawValue() as unknown, valid: form.valid })),
+        ),
+      ),
+    ),
+  );
+  private readonly changed = computed(() => {
+    const state = this.formState();
+    return state !== undefined && !ObjectUtils.equals(state.value, this.savedValue());
+  });
+  private readonly valid = computed(() => this.formState()?.valid ?? true);
 
   constructor() {
     effect(() => {
+      const form = this.form();
       const value = this.value();
-      if (value) {
-        untracked(() => this.form().reset(value));
+      untracked(() => {
+        if (value) {
+          form.reset(value);
+        }
+        this.savedValue.set(form.getRawValue());
+      });
+    });
+
+    effect((onCleanup) => {
+      const form = this.form();
+      const tabId = this.tabId();
+      const { entityDrafts } = this;
+      if (entityDrafts && tabId !== undefined) {
+        onCleanup(
+          untracked(() =>
+            entityDrafts.register({ tabId, form, changed: this.changed, valid: this.valid }),
+          ),
+        );
       }
     });
   }

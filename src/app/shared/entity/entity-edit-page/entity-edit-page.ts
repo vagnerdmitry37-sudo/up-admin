@@ -13,6 +13,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { injectRouteEntity } from '@core/route-entity';
 import { parseRouteIds } from '@shared/route-ids/route-ids';
 import { Observable } from 'rxjs';
+import { EntityDrafts } from '../entity-drafts/entity-drafts';
 import { entityTabList } from '../entity-tabs/entity-tab-list';
 import { EntityTabContext, EntityTabs } from '../entity-tabs/entity-tabs';
 import { registerEntityEditPageActions } from './entity-edit-page-actions';
@@ -22,6 +23,7 @@ import { registerEntityEditPageActions } from './entity-edit-page-actions';
   imports: [EntityTabs],
   templateUrl: './entity-edit-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [EntityDrafts],
 })
 export class EntityEditPage<T extends { id: string }> implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

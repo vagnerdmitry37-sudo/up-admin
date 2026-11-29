@@ -17,6 +17,7 @@ export type ProductFormValue = CreateProductRequest;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductForm {
+  readonly tabId = input<string>();
   readonly product = input<ProductDetails>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
