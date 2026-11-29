@@ -79,6 +79,8 @@ export class ProductsService {
     for (const file of files) {
       form.append('files', file, file.name);
     }
-    return firstValueFrom(this.api.post<Image[]>(this.imagesUrl, form));
+    return firstValueFrom(
+      this.api.post<Image[]>(this.imagesUrl, form, { track: this.track('save') }),
+    );
   }
 }

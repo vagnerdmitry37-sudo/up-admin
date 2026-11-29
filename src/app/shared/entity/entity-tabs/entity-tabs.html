@@ -12,7 +12,11 @@
         <ng-template #content>
           <ng-container
             [ngTemplateOutlet]="template()"
-            [ngTemplateOutletContext]="{ $implicit: tab.entity, tabId: tab.id }"
+            [ngTemplateOutletContext]="{
+              $implicit: tab.entity,
+              tabId: tab.id,
+              shown: tab.id === shown(),
+            }"
           />
         </ng-template>
       </p-tabpanel>

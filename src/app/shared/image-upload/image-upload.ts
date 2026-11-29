@@ -39,6 +39,7 @@ export class ImageUpload {
   readonly entityId = input<string>();
   readonly savedImages = input<Image[]>();
   readonly writer = input.required<ImageWriter>();
+  readonly active = input(true);
 
   private readonly appMessageService = inject(AppMessageService);
   private readonly fileUpload = viewChild(FileUpload);
@@ -51,7 +52,7 @@ export class ImageUpload {
   constructor() {
     inject(DestroyRef).onDestroy(this.gallery.dispose);
     inject(ActionService).register(() =>
-      this.gallery.selection().length > 0
+      this.active() && this.gallery.selection().length > 0
         ? {
             delete: {
               run: this.deleteSelected,
@@ -101,10 +102,10 @@ export class ImageUpload {
     }
   }
 
-  readonly save = async (entityId: string) => {
+  readonly save = async (entityId: string): Promise<Image[]> => {
     const stagedFiles = this.gallery.stagedFiles();
     if (stagedFiles.length === 0) {
-      return;
+      return [...this.gallery.saved()];
     }
     const savedBefore = this.gallery.saved();
     const created = await this.writer().upload(entityId, [...stagedFiles]);
@@ -118,6 +119,7 @@ export class ImageUpload {
         ? [...savedBefore, ...created]
         : await this.writer().reorder(entityId, order);
     this.gallery.reset(saved);
+    return saved;
   };
 
   private readonly deleteSelected = async () => {

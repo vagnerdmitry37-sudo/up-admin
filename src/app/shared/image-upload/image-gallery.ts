@@ -2,11 +2,22 @@ import { moveItemInArray } from '@angular/cdk/drag-drop';
 import { Signal, computed, linkedSignal } from '@angular/core';
 import { Image } from '@core/api/models';
 
-export type GalleryImage = Pick<Image, 'id' | 'url' | 'fileName'> & { stagedFile?: File };
+export interface StagedImage {
+  id: string;
+  url: string;
+  fileName: string;
+  stagedFile: File;
+}
+
+export type GalleryImage = Image | StagedImage;
+
+const isStaged = (image: GalleryImage): image is StagedImage => 'stagedFile' in image;
+
+const isSaved = (image: GalleryImage): image is Image => !isStaged(image);
 
 export interface ImageGallery {
   images: Signal<readonly GalleryImage[]>;
-  saved: Signal<readonly GalleryImage[]>;
+  saved: Signal<readonly Image[]>;
   stagedFiles: Signal<readonly File[]>;
   selection: Signal<readonly string[]>;
   changed: Signal<boolean>;
@@ -16,19 +27,17 @@ export interface ImageGallery {
   toggle: (id: string) => void;
   remove: (ids: readonly string[]) => void;
   orderAfterUpload: (created: readonly Image[]) => string[];
-  reset: (saved: readonly GalleryImage[]) => void;
+  reset: (saved: readonly Image[]) => void;
   dispose: () => void;
 }
 
 export const savedIdsOf = (images: readonly GalleryImage[]) =>
-  images.filter((image) => !image.stagedFile).map((image) => image.id);
+  images.filter(isSaved).map((image) => image.id);
 
 const toggled = <T>(items: readonly T[], item: T): T[] =>
   items.includes(item) ? items.filter((candidate) => candidate !== item) : [...items, item];
 
-export const imageGallery = (
-  savedImages: () => readonly GalleryImage[] | undefined,
-): ImageGallery => {
+export const imageGallery = (savedImages: () => readonly Image[] | undefined): ImageGallery => {
   const images = linkedSignal<readonly GalleryImage[]>(() => savedImages() ?? []);
   const selection = linkedSignal<readonly string[]>(() => {
     savedImages();
@@ -37,9 +46,9 @@ export const imageGallery = (
   const objectUrls = new Set<string>();
   let stagedCount = 0;
 
-  const staged = computed(() => images().filter((image) => image.stagedFile));
-  const saved = computed(() => images().filter((image) => !image.stagedFile));
-  const stagedFiles = computed(() => staged().flatMap((image) => image.stagedFile ?? []));
+  const staged = computed(() => images().filter(isStaged));
+  const saved = computed(() => images().filter(isSaved));
+  const stagedFiles = computed(() => staged().map((image) => image.stagedFile));
   const changed = computed(() => staged().length > 0);
 
   const revokeUnused = () => {
@@ -52,7 +61,7 @@ export const imageGallery = (
     }
   };
 
-  const toStagedImage = (file: File): GalleryImage => {
+  const toStagedImage = (file: File): StagedImage => {
     const url = URL.createObjectURL(file);
     objectUrls.add(url);
     stagedCount += 1;
@@ -83,7 +92,7 @@ export const imageGallery = (
   const orderAfterUpload = (created: readonly Image[]) => {
     const stagedImages = staged();
     return images().flatMap((image) => {
-      if (!image.stagedFile) {
+      if (!isStaged(image)) {
         return [image.id];
       }
       const createdImage = created[stagedImages.indexOf(image)];
@@ -91,7 +100,7 @@ export const imageGallery = (
     });
   };
 
-  const reset = (savedList: readonly GalleryImage[]) => {
+  const reset = (savedList: readonly Image[]) => {
     images.set(savedList);
     selection.set([]);
     revokeUnused();

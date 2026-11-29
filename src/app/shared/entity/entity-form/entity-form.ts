@@ -12,7 +12,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ObjectUtils } from '@openng/optimus-ui/utils';
 import { map, startWith, switchMap } from 'rxjs';
-import { EntityDrafts } from '../entity-drafts/entity-drafts';
+import { EntityDraftPart, EntityDrafts } from '../entity-drafts/entity-drafts';
 
 @Component({
   selector: 'app-entity-form',
@@ -38,10 +38,14 @@ export class EntityForm {
       ),
     ),
   );
-  private readonly changed = computed(() => {
+  private readonly parts = signal<readonly EntityDraftPart[]>([]);
+  private readonly formChanged = computed(() => {
     const state = this.formState();
     return state !== undefined && !ObjectUtils.equals(state.value, this.savedValue());
   });
+  private readonly changed = computed(
+    () => this.formChanged() || this.parts().some((part) => part.changed()),
+  );
   private readonly valid = computed(() => this.formState()?.valid ?? true);
 
   constructor() {
@@ -63,10 +67,22 @@ export class EntityForm {
       if (entityDrafts && tabId !== undefined) {
         onCleanup(
           untracked(() =>
-            entityDrafts.register({ tabId, form, changed: this.changed, valid: this.valid }),
+            entityDrafts.register({
+              tabId,
+              form,
+              formChanged: this.formChanged,
+              parts: this.parts,
+              changed: this.changed,
+              valid: this.valid,
+            }),
           ),
         );
       }
     });
   }
+
+  readonly addPart = (part: EntityDraftPart) => {
+    this.parts.update((parts) => [...parts, part]);
+    return () => this.parts.update((parts) => parts.filter((each) => each !== part));
+  };
 }

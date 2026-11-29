@@ -1,9 +1,16 @@
 import { Injectable, Signal, computed, signal } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
+export interface EntityDraftPart {
+  readonly changed: Signal<boolean>;
+  readonly save: (entityId: string) => Promise<object>;
+}
+
 export interface EntityDraft {
   readonly tabId: string;
   readonly form: FormGroup;
+  readonly formChanged: Signal<boolean>;
+  readonly parts: Signal<readonly EntityDraftPart[]>;
   readonly changed: Signal<boolean>;
   readonly valid: Signal<boolean>;
 }

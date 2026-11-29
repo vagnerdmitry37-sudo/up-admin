@@ -15,6 +15,11 @@ export interface EntityEditPageActionsOptions<T extends { id: string }, V> {
   readonly update: () => (values: EntityUpdate<V>[]) => Promise<readonly EntityPatch<T>[]>;
 }
 
+interface SavedRecord<T> {
+  readonly draft: EntityDraft;
+  readonly entity: EntityPatch<T>;
+}
+
 const isRejected = (result: PromiseSettledResult<unknown>): result is PromiseRejectedResult =>
   result.status === 'rejected';
 
@@ -48,6 +53,12 @@ export function registerEntityEditPageActions<T extends { id: string }, V>(
     });
   };
 
+  const saveParts = async ({ draft, entity }: SavedRecord<T>): Promise<SavedEntityTab<T>> => {
+    const changedParts = draft.parts().filter((part) => part.changed());
+    const patches = await Promise.all(changedParts.map((part) => part.save(entity.id)));
+    return { tabId: draft.tabId, entity: Object.assign({}, entity, ...patches) };
+  };
+
   const save = async () => {
     const tabs = page.tabModel.tabs();
     const changes = entityDrafts.changed().map((draft) => ({
@@ -56,36 +67,49 @@ export function registerEntityEditPageActions<T extends { id: string }, V>(
     }));
     const created = changes.filter(({ entity }) => !entity).map(({ draft }) => draft);
     const updated = changes.flatMap(({ draft, entity }) =>
-      entity ? [{ tabId: draft.tabId, id: entity.id, value: valueOf(draft) }] : [],
+      entity && draft.formChanged() ? [{ draft, id: entity.id }] : [],
+    );
+    const partsOnly = changes.flatMap(({ draft, entity }): SavedRecord<T>[] =>
+      entity && !draft.formChanged()
+        ? [{ draft, entity: { id: entity.id } as EntityPatch<T> }]
+        : [],
     );
 
     const [createResult, updateResult] = await Promise.allSettled([
       created.length > 0 ? page.create()(created.map(valueOf)) : Promise.resolve([]),
       updated.length > 0
-        ? page.update()(updated.map(({ id, value }) => ({ ...value, id })))
+        ? page.update()(updated.map(({ draft, id }) => ({ ...valueOf(draft), id })))
         : Promise.resolve([]),
     ]);
 
     const savedCreated =
       createResult.status === 'fulfilled'
-        ? created.flatMap((draft, index): SavedEntityTab<T>[] => {
+        ? created.flatMap((draft, index): SavedRecord<T>[] => {
             const entity = createResult.value[index];
-            return entity ? [{ tabId: draft.tabId, entity }] : [];
+            return entity ? [{ draft, entity }] : [];
           })
         : [];
     const savedUpdated =
       updateResult.status === 'fulfilled'
-        ? updated.flatMap(({ tabId, id }): SavedEntityTab<T>[] => {
+        ? updated.flatMap(({ draft, id }): SavedRecord<T>[] => {
             const entity = updateResult.value.find((each) => each.id === id);
-            return entity ? [{ tabId, entity }] : [];
+            return entity ? [{ draft, entity }] : [];
           })
         : [];
-    const saved = [...savedCreated, ...savedUpdated];
+    const savedRecords = [...savedCreated, ...savedUpdated, ...partsOnly];
+
+    const partResults = await Promise.allSettled(savedRecords.map(saveParts));
+    const saved = savedRecords.map((record, index): SavedEntityTab<T> => {
+      const result = partResults[index];
+      return result?.status === 'fulfilled'
+        ? result.value
+        : { tabId: record.draft.tabId, entity: record.entity };
+    });
     if (saved.length > 0) {
       await applySaved(saved);
     }
 
-    const failure = [createResult, updateResult].find(isRejected);
+    const failure = [createResult, updateResult, ...partResults].find(isRejected);
     if (failure) {
       throw failure.reason;
     }

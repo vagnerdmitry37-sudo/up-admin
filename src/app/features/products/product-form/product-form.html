@@ -34,4 +34,12 @@
       maxlength: 'Use 160 characters or fewer.',
     }"
   />
+
+  <app-image-upload
+    [entityId]="product()?.id"
+    [savedImages]="product()?.images"
+    [writer]="imageWriter"
+    [active]="shown()"
+    [appEntityDraftPart]="imagesPart"
+  />
 </app-entity-form>
