@@ -4,11 +4,12 @@ import { RequestTracker } from '@core/request-tracker/request-tracker';
 import { EntityName } from '@core/request-tracker/tracked-request';
 import { TableColumn } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
+import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityTable } from '../entity-table/entity-table';
 
 @Component({
   selector: 'app-entity-list',
-  imports: [EntityTable],
+  imports: [EmptyState, EntityTable],
   templateUrl: './entity-list.html',
   styleUrl: './entity-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

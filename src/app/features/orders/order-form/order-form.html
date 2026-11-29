@@ -15,6 +15,6 @@
       [(selection)]="selection"
     />
   } @else {
-    <p class="items-hint">Save the order to add items.</p>
+    <app-empty-state heading="No items yet" message="Save the order to add items." />
   }
 </app-entity-form>

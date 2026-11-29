@@ -12,6 +12,7 @@ import { Customer, Order, OrderItem } from '@core/api/models';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { EntityList } from '@shared/entity/entity-list/entity-list';
+import { EmptyState } from '@shared/empty-state/empty-state';
 import { orderItemColumns } from '../items/order-item-columns';
 import { registerOrderItemsActions } from '../items/order-items-actions';
 import { OrderItemsService } from '../items/order-items.service';
@@ -23,9 +24,8 @@ export interface OrderFormValue {
 
 @Component({
   selector: 'app-order-form',
-  imports: [SearchField, EntityForm, EntityList],
+  imports: [SearchField, EntityForm, EntityList, EmptyState],
   templateUrl: './order-form.html',
-  styleUrl: './order-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderForm {
