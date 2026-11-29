@@ -5,6 +5,7 @@
   [icon]="icon()"
   [expanded]="open()"
   [loading]="loading()"
+  [failure]="failure()"
   (pressed)="menu.toggle($event)"
 >
   <ng-template #item let-slot>

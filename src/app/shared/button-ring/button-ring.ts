@@ -1,3 +1,4 @@
+import { AppMotion } from '@shared/motion/motion';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,7 +13,7 @@ const ROTATION_MS = 2000;
 
 @Component({
   selector: 'app-button-ring',
-  imports: [ProgressSpinner],
+  imports: [AppMotion, ProgressSpinner],
   templateUrl: './button-ring.html',
   styleUrl: './button-ring.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -6,12 +6,14 @@
   (held)="run()"
   [label]="label()"
   [icon]="look()?.icon ?? icon()"
+  [iconMotion]="look()?.motion ?? 'icon-swap'"
   [disabled]="!look() && ((action().disabled?.() ?? false) || loading())"
   [attr.aria-busy]="loading()"
+  [class.motion-alarm]="look()?.alarm"
 >
   <app-button-ring [loading]="loading()" />
   @if (hold.progress() !== undefined) {
-    <app-hold-ring [progress]="hold.progress() ?? 0" />
+    <app-hold-ring appMotion="fade" [progress]="hold.progress() ?? 0" />
   }
   <span class="p-hidden-accessible" role="status">
     @if (look(); as shown) {

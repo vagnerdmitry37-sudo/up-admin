@@ -14,12 +14,16 @@
       pButton
       pRipple
       [rounded]="true"
-      [icon]="icon()"
       [attr.aria-label]="label()"
       [attr.aria-expanded]="expanded()"
       aria-haspopup="true"
+      [class.motion-alarm]="look()?.alarm"
       (click)="pressed.emit($event)"
-    ></button>
+    >
+      @for (shown of [look()?.icon ?? icon()]; track shown) {
+        <span pButtonIcon [class]="shown" [appMotion]="look()?.motion ?? 'icon-swap'"></span>
+      }
+    </button>
     <app-button-ring [loading]="loading()" />
   </ng-template>
 

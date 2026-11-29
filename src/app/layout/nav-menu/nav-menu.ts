@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
 import { MenuItem, OpenngIcons } from '@openng/optimus-ui/api';
 import { Menu } from '@openng/optimus-ui/menu';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
@@ -32,6 +40,16 @@ export class NavMenu {
   );
 
   protected readonly loading = computed(() => this.pageDataStates.some((state) => state().loading));
+
+  protected readonly failure = linkedSignal<(HttpErrorResponse | null)[], HttpErrorResponse | null>(
+    {
+      source: () => this.pageDataStates.map((state) => state().error),
+      computation: (errors, previous) =>
+        errors.find((error, index) => error && error !== previous?.source[index]) ??
+        previous?.value ??
+        null,
+    },
+  );
 
   protected readonly openIcon = OpenngIcons.BARS;
   protected readonly closeIcon = OpenngIcons.TIMES;

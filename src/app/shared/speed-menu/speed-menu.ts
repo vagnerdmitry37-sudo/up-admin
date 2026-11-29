@@ -6,15 +6,18 @@ import {
   computed,
   contentChild,
   input,
+  linkedSignal,
   output,
+  viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MenuItem } from '@openng/optimus-ui/api';
-import { ButtonDirective } from '@openng/optimus-ui/button';
+import { ButtonDirective, ButtonIcon } from '@openng/optimus-ui/button';
 import { Ripple } from '@openng/optimus-ui/ripple';
 import { SpeedDial } from '@openng/optimus-ui/speeddial';
 import { ButtonRing } from '@shared/button-ring/button-ring';
 import { AppMotion } from '@shared/motion/motion';
+import { Outcome, outcomeLook } from '@shared/outcome/outcome';
 
 export type SpeedMenuDirection = 'up-left' | 'up-right';
 
@@ -22,7 +25,15 @@ const SLOT_COUNT = 4;
 
 @Component({
   selector: 'app-speed-menu',
-  imports: [SpeedDial, ButtonDirective, Ripple, AppMotion, NgTemplateOutlet, ButtonRing],
+  imports: [
+    SpeedDial,
+    ButtonDirective,
+    ButtonIcon,
+    Ripple,
+    AppMotion,
+    NgTemplateOutlet,
+    ButtonRing,
+  ],
   templateUrl: './speed-menu.html',
   styleUrl: './speed-menu.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -35,11 +46,19 @@ export class SpeedMenu {
   readonly expanded = input(false, { transform: booleanAttribute });
   readonly actionsVisible = input(true, { transform: booleanAttribute });
   readonly loading = input(false);
+  readonly failure = input<unknown>(null);
 
   readonly pressed = output<MouseEvent>();
 
   protected readonly itemTemplate =
     contentChild.required<TemplateRef<{ $implicit: MenuItem }>>('item');
+
+  private readonly ring = viewChild(ButtonRing);
+  private readonly outcome = linkedSignal<Outcome | undefined>(() =>
+    this.failure() ? 'failed' : undefined,
+  );
+
+  protected readonly look = outcomeLook(this.outcome, () => this.ring()?.spinning() ?? false);
 
   protected readonly slots = computed(() => [
     ...this.items(),
