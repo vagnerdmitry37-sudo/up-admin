@@ -8,7 +8,7 @@
   invalidFileTypeMessageSummary="{0} is not a JPEG, PNG or WebP image."
   invalidFileTypeMessageDetail=""
   [customUpload]="true"
-  (onSelect)="upload()"
+  (onSelect)="stage($event.currentFiles)"
 >
   <ng-template #header />
 
@@ -20,7 +20,7 @@
       [cdkDropListSortPredicate]="keepsUploadCardLast"
       (cdkDropListDropped)="reorder($event)"
     >
-      @for (image of images(); track image.id; let index = $index) {
+      @for (image of gallery.images(); track image.id; let index = $index) {
         @let imageName = image.fileName || 'Image ' + (index + 1);
         <li class="draggable" appMotion="slide" cdkDrag>
           <button
@@ -28,7 +28,7 @@
             class="file selectable"
             [class.selected]="isSelected(image)"
             [attr.aria-pressed]="isSelected(image)"
-            (click)="toggle(image)"
+            (click)="gallery.toggle(image.id)"
           >
             <img class="thumbnail" [src]="image.url" [alt]="imageName" />
             <span class="name" [title]="imageName">{{ imageName }}</span>

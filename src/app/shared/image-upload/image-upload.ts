@@ -1,24 +1,18 @@
-import {
-  CdkDrag,
-  CdkDragDrop,
-  CdkDragHandle,
-  CdkDropList,
-  moveItemInArray,
-} from '@angular/cdk/drag-drop';
+import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
+  DestroyRef,
   inject,
   input,
-  linkedSignal,
-  signal,
   viewChild,
 } from '@angular/core';
 import { AppMessageService } from '@core/app-message.service';
 import { Image } from '@core/api/models';
 import { FileUpload } from '@openng/optimus-ui/fileupload';
+import { ActionService } from '@shared/actions/action.service';
 import { AppMotion } from '@shared/motion/motion';
+import { GalleryImage, imageGallery, savedIdsOf } from './image-gallery';
 
 export interface ImageWriter {
   upload: (entityId: string, files: File[]) => Promise<Image[]>;
@@ -26,7 +20,9 @@ export interface ImageWriter {
   reorder: (entityId: string, imageIds: string[]) => Promise<Image[]>;
 }
 
-type GalleryImage = Pick<Image, 'id' | 'url' | 'fileName'> & { stagedFile?: File };
+interface FileRejection {
+  text: string;
+}
 
 const MEGABYTE = 1024 * 1024;
 const MAX_FILES = 10;
@@ -44,119 +40,95 @@ export class ImageUpload {
   readonly savedImages = input<Image[]>();
   readonly writer = input.required<ImageWriter>();
 
-  private readonly messageService = inject(AppMessageService);
+  private readonly appMessageService = inject(AppMessageService);
   private readonly fileUpload = viewChild(FileUpload);
-  private stagedCount = 0;
 
-  readonly images = linkedSignal<GalleryImage[]>(() => this.savedImages() ?? []);
-  readonly selection = signal<string[]>([]);
-  readonly dirty = computed(() => this.images().some((image) => image.stagedFile));
-
+  protected readonly gallery = imageGallery(this.savedImages);
   protected readonly maxFileBytes = MAX_FILE_BYTES;
 
-  protected readonly isSelected = (image: GalleryImage) => this.selection().includes(image.id);
+  readonly changed = this.gallery.changed;
 
-  protected readonly toggle = (image: GalleryImage) =>
-    this.selection.update((selected) => toggled(selected, image.id));
+  constructor() {
+    inject(DestroyRef).onDestroy(this.gallery.dispose);
+    inject(ActionService).register(() =>
+      this.gallery.selection().length > 0
+        ? {
+            delete: {
+              run: this.deleteSelected,
+              request: { entity: 'image', operation: 'delete' },
+            },
+          }
+        : {},
+    );
+  }
+
+  protected readonly isSelected = (image: GalleryImage) =>
+    this.gallery.selection().includes(image.id);
 
   protected readonly openFilePicker = () => this.fileUpload()?.choose();
 
-  protected readonly keepsUploadCardLast = (index: number) => index < this.images().length;
+  protected readonly keepsUploadCardLast = (index: number) => index < this.gallery.images().length;
 
-  protected upload(): void {
+  protected stage(files: File[]): void {
+    const accepted = [...files];
     const fileUpload = this.fileUpload();
-    if (!fileUpload) {
+    for (const rejection of (fileUpload?.msgs ?? []) as FileRejection[]) {
+      this.showUploadError(rejection.text.trim());
+    }
+    fileUpload?.clear();
+    if (accepted.length === 0) {
       return;
     }
-    this.reportRejectedFiles(fileUpload);
-    const files = fileUpload.files;
-    fileUpload.files = [];
-    fileUpload.cd.markForCheck();
-    if (files.length === 0) {
-      return;
-    }
-    const stagedCount = this.images().filter((image) => image.stagedFile).length;
-    if (stagedCount + files.length > MAX_FILES) {
+    if (this.gallery.stagedFiles().length + accepted.length > MAX_FILES) {
       this.showUploadError(`Add up to ${MAX_FILES} images before saving.`);
       return;
     }
-    this.images.update((images) => [
-      ...images,
-      ...files.map((file) => ({
-        id: `staged-${++this.stagedCount}`,
-        url: URL.createObjectURL(file),
-        fileName: file.name,
-        stagedFile: file,
-      })),
-    ]);
+    this.gallery.stage(accepted);
   }
 
-  protected async reorder({
-    previousIndex,
-    currentIndex,
-  }: CdkDragDrop<GalleryImage[]>): Promise<void> {
+  protected async reorder({ previousIndex, currentIndex }: CdkDragDrop<unknown>): Promise<void> {
+    const previous = this.gallery.move(previousIndex, currentIndex);
     const entityId = this.entityId();
-    const previousOrder = this.images();
-    const reordered = [...previousOrder];
-    moveItemInArray(reordered, previousIndex, currentIndex);
-    this.images.set(reordered);
-    const savedIds = (images: GalleryImage[]) =>
-      images.filter((image) => !image.stagedFile).map((image) => image.id);
-    if (!entityId || savedIds(reordered).join() === savedIds(previousOrder).join()) {
+    const savedOrder = savedIdsOf(this.gallery.images());
+    if (!entityId || savedOrder.join() === savedIdsOf(previous).join()) {
       return;
     }
     try {
-      await this.writer().reorder(entityId, savedIds(reordered));
+      await this.writer().reorder(entityId, savedOrder);
     } catch (error) {
-      this.images.set(previousOrder);
+      this.gallery.restore(previous);
       throw error;
     }
   }
 
-  private reportRejectedFiles(fileUpload: FileUpload): void {
-    const rejections = (fileUpload.msgs ?? []) as { text: string }[];
-    for (const rejection of rejections) {
-      this.showUploadError(rejection.text.trim());
-    }
-    fileUpload.msgs = [];
-  }
-
-  private readonly showUploadError = (detail: string) =>
-    this.messageService.error('Image not added', detail);
-
   readonly save = async (entityId: string) => {
-    const gallery = this.images();
-    const staged = gallery.filter((image) => image.stagedFile);
-    if (staged.length === 0) {
+    const stagedFiles = this.gallery.stagedFiles();
+    if (stagedFiles.length === 0) {
       return;
     }
-    const created = await this.writer().upload(
-      entityId,
-      staged.flatMap((image) => image.stagedFile ?? []),
-    );
-    const order = gallery.map((image) =>
-      image.stagedFile ? created[staged.indexOf(image)].id : image.id,
-    );
+    const savedBefore = this.gallery.saved();
+    const created = await this.writer().upload(entityId, [...stagedFiles]);
+    const order = this.gallery.orderAfterUpload(created);
     const uploadOrder = [
-      ...gallery.filter((image) => !image.stagedFile).map((image) => image.id),
+      ...savedBefore.map((image) => image.id),
       ...created.map((image) => image.id),
     ];
-    if (order.join() !== uploadOrder.join()) {
-      await this.writer().reorder(entityId, order);
-    }
+    const saved =
+      order.join() === uploadOrder.join()
+        ? [...savedBefore, ...created]
+        : await this.writer().reorder(entityId, order);
+    this.gallery.reset(saved);
   };
 
-  private readonly delete = async (imageIds: string[]) => {
-    const savedIds = this.images()
-      .filter((image) => imageIds.includes(image.id) && !image.stagedFile)
-      .map((image) => image.id);
+  private readonly deleteSelected = async () => {
+    const selected = this.gallery.selection();
+    const savedIds = savedIdsOf(this.gallery.images()).filter((id) => selected.includes(id));
     if (savedIds.length > 0) {
       await this.writer().delete(savedIds);
     }
-    this.images.update((images) => images.filter((image) => !imageIds.includes(image.id)));
-    this.selection.update((selection) => selection.filter((id) => !imageIds.includes(id)));
+    this.gallery.remove(selected);
   };
-}
 
-const toggled = <T>(items: T[], item: T): T[] =>
-  items.includes(item) ? items.filter((candidate) => candidate !== item) : [...items, item];
+  private readonly showUploadError = (detail: string) =>
+    this.appMessageService.error('Image not added', detail);
+}

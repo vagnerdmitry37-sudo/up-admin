@@ -51,7 +51,12 @@ export class ProductsService {
     );
 
   deleteImages = (ids: string[]) =>
-    firstValueFrom(this.api.delete<void>(this.imagesUrl, { params: { ids } }));
+    firstValueFrom(
+      this.api.delete<void>(this.imagesUrl, {
+        params: { ids },
+        track: { entity: 'image', operation: 'delete' },
+      }),
+    );
 
   getImages = (productIds: string[]) =>
     this.api.get<Image[]>(this.imagesUrl, {
