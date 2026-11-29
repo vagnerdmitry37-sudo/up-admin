@@ -1,5 +1,1 @@
-<app-entity-page
-  [columns]="columns"
-  [loadPage]="customersService.list"
-  [deleteEntities]="customersService.delete"
-/>
+<app-entity-page [api]="customersService.api" [columns]="columns" />

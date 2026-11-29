@@ -1,8 +1,8 @@
 <app-entity-edit-page
   [ids]="ids()"
-  [load]="loadOrders"
-  [create]="createOrders"
-  [update]="updateOrders"
+  [api]="ordersService.api"
+  [toCreate]="toCreateOrder"
+  [toUpdate]="toUpdateOrder"
   [label]="orderNumber"
 >
   <ng-template let-order let-tabId="tabId" let-shown="shown">

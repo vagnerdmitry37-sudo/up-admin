@@ -1,19 +1,20 @@
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { navigateUp } from '@core/back-action';
+import { EntityPatch } from '@core/entity-api';
 import { EntityName } from '@core/request-tracker/tracked-request';
 import { ActionService } from '@shared/actions/action.service';
 import { joinRouteIds } from '@shared/route-ids/route-ids';
 import { EntityDraft, EntityDrafts } from '../entity-drafts/entity-drafts';
-import { EntityPatch, EntityTabModel, SavedEntityTab } from '../entity-tabs/entity-tab-model';
+import { EntityTabModel, SavedEntityTab } from '../entity-tabs/entity-tab-model';
 
 export type EntityUpdate<V> = V & { id: string };
 
 export interface EntityEditPageActionsOptions<T extends { id: string }, V> {
   readonly entityName: EntityName;
   readonly tabModel: EntityTabModel<T>;
-  readonly create: () => (values: V[]) => Promise<readonly T[]>;
-  readonly update: () => (values: EntityUpdate<V>[]) => Promise<readonly EntityPatch<T>[]>;
+  readonly create: (values: V[]) => Promise<readonly EntityPatch<T>[]>;
+  readonly update: (values: EntityUpdate<V>[]) => Promise<readonly EntityPatch<T>[]>;
 }
 
 interface SavedRecord<T> {
@@ -78,9 +79,9 @@ export function registerEntityEditPageActions<T extends { id: string }, V>(
     );
 
     const [createResult, updateResult] = await Promise.allSettled([
-      created.length > 0 ? page.create()(created.map(valueOf)) : Promise.resolve([]),
+      created.length > 0 ? page.create(created.map(valueOf)) : Promise.resolve([]),
       updated.length > 0
-        ? page.update()(updated.map(({ draft, id }) => ({ ...valueOf(draft), id })))
+        ? page.update(updated.map(({ draft, id }) => ({ ...valueOf(draft), id })))
         : Promise.resolve([]),
     ]);
 

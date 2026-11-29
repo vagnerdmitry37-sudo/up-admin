@@ -11,7 +11,7 @@ import { ProductsService } from '../products.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductsPage {
-  readonly productsService = inject(ProductsService);
+  protected readonly productsService = inject(ProductsService);
 
   protected readonly columns: TableColumn<Product>[] = [
     { header: 'Name', value: (product) => product.name },

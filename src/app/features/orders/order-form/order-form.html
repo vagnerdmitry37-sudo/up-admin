@@ -7,8 +7,13 @@
     [messages]="{ required: 'Select a customer.' }"
   />
 
-  @if (order()) {
-    <app-order-items-table [items]="items()" [(selection)]="selection" />
+  @if (itemsApi(); as itemsApi) {
+    <app-entity-list
+      [api]="itemsApi"
+      [columns]="itemColumns"
+      entity="item"
+      [(selection)]="selection"
+    />
   } @else {
     <p class="items-hint">Save the order to add items.</p>
   }

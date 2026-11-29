@@ -1,13 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { OrderItem } from '@core/api/models';
 import { EntityEditPage } from '@shared/entity/entity-edit-page/entity-edit-page';
-import { EntityUpdate } from '@shared/entity/entity-edit-page/entity-edit-page-actions';
 import { OrderItemForm } from '../order-item-form/order-item-form';
-import {
-  CompleteOrderItemFormValue,
-  toCreateOrderItemRequest,
-  toUpdateOrderItemRequest,
-} from '../order-item-form-value';
+import { toCreateOrderItemRequest, toUpdateOrderItemRequest } from '../order-item-form-value';
 import { OrderItemsService } from '../order-items.service';
 
 @Component({
@@ -22,10 +17,8 @@ export class OrderItemsEditPage {
 
   private readonly orderItemsService = inject(OrderItemsService);
 
-  protected readonly loadItems = (ids: string[]) => this.orderItemsService.get(this.order(), ids);
-  protected readonly createItems = (values: CompleteOrderItemFormValue[]) =>
-    this.orderItemsService.create(this.order(), values.map(toCreateOrderItemRequest));
-  protected readonly updateItems = (values: EntityUpdate<CompleteOrderItemFormValue>[]) =>
-    this.orderItemsService.update(this.order(), values.map(toUpdateOrderItemRequest));
+  protected readonly itemsApi = computed(() => this.orderItemsService.forOrder(this.order()));
+  protected readonly toCreateItem = toCreateOrderItemRequest;
+  protected readonly toUpdateItem = toUpdateOrderItemRequest;
   protected readonly productName = (item: OrderItem) => item.productName;
 }

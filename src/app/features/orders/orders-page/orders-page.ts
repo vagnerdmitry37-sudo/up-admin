@@ -11,7 +11,7 @@ import { OrdersService } from '../orders.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrdersPage {
-  readonly ordersService = inject(OrdersService);
+  protected readonly ordersService = inject(OrdersService);
 
   protected readonly columns: TableColumn<Order>[] = [
     { header: 'Number', value: (order) => order.number },

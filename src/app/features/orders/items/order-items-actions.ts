@@ -1,23 +1,22 @@
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Order } from '@core/api/models';
+import { EntityListApi } from '@core/entity-api';
 import { ActionService } from '@shared/actions/action.service';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 import { joinRouteIds } from '@shared/route-ids/route-ids';
-import { OrderItemsService } from './order-items.service';
 
 export interface OrderItemsActionsOptions {
   readonly orderId: () => string | undefined;
+  readonly itemsApi: () => EntityListApi<unknown> | undefined;
   readonly selectedIds: () => string[];
   readonly active: () => boolean;
-  readonly afterDelete: (order: Order) => void;
+  readonly afterDelete: () => void;
 }
 
 export function registerOrderItemsActions(options: OrderItemsActionsOptions): void {
   const router = inject(Router);
   const route = inject(ActivatedRoute);
   const entityDrafts = inject(EntityDrafts);
-  const orderItemsService = inject(OrderItemsService);
 
   const orderUnsaved = computed(() => !options.orderId());
   const nothingSelected = computed(() => options.selectedIds().length === 0);
@@ -36,10 +35,11 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
     });
 
   const deleteSelected = async () => {
-    const orderId = options.orderId();
+    const itemsApi = options.itemsApi();
     const ids = options.selectedIds();
-    if (orderId && ids.length > 0) {
-      options.afterDelete(await orderItemsService.delete(orderId, ids));
+    if (itemsApi && ids.length > 0) {
+      await itemsApi.delete(ids);
+      options.afterDelete();
     }
   };
 

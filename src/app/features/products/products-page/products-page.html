@@ -1,5 +1,1 @@
-<app-entity-page
-  [columns]="columns"
-  [loadPage]="productsService.list"
-  [deleteEntities]="productsService.delete"
-/>
+<app-entity-page [api]="productsService.api" [columns]="columns" />

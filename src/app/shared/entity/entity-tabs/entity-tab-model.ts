@@ -1,4 +1,5 @@
 import { Signal, computed, signal } from '@angular/core';
+import { EntityPatch } from '@core/entity-api';
 import { EntityTab } from './entity-tabs';
 
 export interface EntityTabModelOptions<T> {
@@ -16,8 +17,6 @@ export interface EntityTabModel<T> {
   closeShown: () => void;
   replace: (saved: readonly SavedEntityTab<T>[]) => void;
 }
-
-export type EntityPatch<T> = Partial<T> & { id: string };
 
 export interface SavedEntityTab<T> {
   tabId: string;

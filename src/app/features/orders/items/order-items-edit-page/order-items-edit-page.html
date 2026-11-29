@@ -1,8 +1,8 @@
 <app-entity-edit-page
   [ids]="ids()"
-  [load]="loadItems"
-  [create]="createItems"
-  [update]="updateItems"
+  [api]="itemsApi()"
+  [toCreate]="toCreateItem"
+  [toUpdate]="toUpdateItem"
   [label]="productName"
 >
   <ng-template let-item let-tabId="tabId">

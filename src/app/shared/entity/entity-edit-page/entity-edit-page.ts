@@ -9,13 +9,15 @@ import {
   input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { EntityEditApi } from '@core/entity-api';
 import { injectRouteEntity } from '@core/route-entity';
 import { parseRouteIds } from '@shared/route-ids/route-ids';
-import { Observable } from 'rxjs';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
-import { EntityPatch, entityTabModel } from '../entity-tabs/entity-tab-model';
+import { entityTabModel } from '../entity-tabs/entity-tab-model';
 import { EntityTabContext, EntityTabs } from '../entity-tabs/entity-tabs';
 import { EntityUpdate, registerEntityEditPageActions } from './entity-edit-page-actions';
+
+const asRequest = <R>(value: unknown) => value as R;
 
 @Component({
   selector: 'app-entity-edit-page',
@@ -24,16 +26,15 @@ import { EntityUpdate, registerEntityEditPageActions } from './entity-edit-page-
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [EntityDrafts],
 })
-export class EntityEditPage<T extends { id: string }, V> implements OnInit {
+export class EntityEditPage<T extends { id: string }, C, U, V> implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly entityName = injectRouteEntity();
 
   readonly ids = input<string>();
-  readonly load = input.required<(ids: string[]) => Observable<T[]>>();
+  readonly api = input.required<EntityEditApi<T, C, U>>();
   readonly label = input.required<(entity: T) => string>();
-  readonly create = input.required<(values: V[]) => Promise<readonly T[]>>();
-  readonly update =
-    input.required<(values: EntityUpdate<V>[]) => Promise<readonly EntityPatch<T>[]>>();
+  readonly toCreate = input<(value: V) => C>(asRequest);
+  readonly toUpdate = input<(value: EntityUpdate<V>) => U>(asRequest);
 
   protected readonly entityTemplate =
     contentChild.required<TemplateRef<EntityTabContext<T>>>(TemplateRef);
@@ -46,8 +47,8 @@ export class EntityEditPage<T extends { id: string }, V> implements OnInit {
     registerEntityEditPageActions<T, V>({
       entityName: this.entityName,
       tabModel: this.tabModel,
-      create: this.create,
-      update: this.update,
+      create: (values) => this.api().create(values.map(this.toCreate())),
+      update: (values) => this.api().update(values.map(this.toUpdate())),
     });
   }
 
@@ -57,7 +58,8 @@ export class EntityEditPage<T extends { id: string }, V> implements OnInit {
       this.tabModel.addNew();
       return;
     }
-    this.load()(parseRouteIds(ids))
+    this.api()
+      .get(parseRouteIds(ids))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((entities) => this.tabModel.addExisting(entities));
   }

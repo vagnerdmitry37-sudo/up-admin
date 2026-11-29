@@ -1,10 +1,4 @@
-<app-entity-edit-page
-  [ids]="ids()"
-  [load]="loadCustomers"
-  [create]="createCustomers"
-  [update]="updateCustomers"
-  [label]="customerName"
->
+<app-entity-edit-page [ids]="ids()" [api]="customersService.api" [label]="customerName">
   <ng-template let-customer let-tabId="tabId">
     <app-customer-form [customer]="customer" [tabId]="tabId" />
   </ng-template>
