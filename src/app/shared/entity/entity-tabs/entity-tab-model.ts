@@ -14,6 +14,14 @@ export interface EntityTabModel<T> {
   addNew: () => void;
   close: (id: string) => void;
   closeShown: () => void;
+  replace: (saved: readonly SavedEntityTab<T>[]) => void;
+}
+
+export type EntityPatch<T> = Partial<T> & { id: string };
+
+export interface SavedEntityTab<T> {
+  tabId: string;
+  entity: EntityPatch<T>;
 }
 
 export const entityTabModel = <T extends { id: string }>({
@@ -70,6 +78,26 @@ export const entityTabModel = <T extends { id: string }>({
     }
   };
 
+  const replace = (saved: readonly SavedEntityTab<T>[]) => {
+    const shownBefore = shownId();
+    const savedEntityOf = (tabId: string | undefined) =>
+      saved.find((each) => each.tabId === tabId)?.entity;
+    tabs.update((current) =>
+      current.map((tab) => {
+        const saved = savedEntityOf(tab.id);
+        if (!saved) {
+          return tab;
+        }
+        const entity = { ...tab.entity, ...saved } as T;
+        return { id: entity.id, label: entityLabel(entity), entity };
+      }),
+    );
+    const shownEntity = savedEntityOf(shownBefore);
+    if (shownEntity) {
+      activeId.set(shownEntity.id);
+    }
+  };
+
   return {
     tabs: tabs.asReadonly(),
     shownId,
@@ -78,5 +106,6 @@ export const entityTabModel = <T extends { id: string }>({
     addNew,
     close,
     closeShown,
+    replace,
   };
 };

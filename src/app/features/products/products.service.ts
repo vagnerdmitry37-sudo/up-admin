@@ -37,10 +37,10 @@ export class ProductsService {
     });
 
   create = (requests: CreateProductRequest[]) =>
-    firstValueFrom(this.api.post<Product[]>(this.url, requests));
+    firstValueFrom(this.api.post<Product[]>(this.url, requests, { track: this.track('save') }));
 
   update = (requests: UpdateProductRequest[]) =>
-    firstValueFrom(this.api.put<Product[]>(this.url, requests));
+    firstValueFrom(this.api.put<Product[]>(this.url, requests, { track: this.track('save') }));
 
   delete = (ids: string[]) =>
     firstValueFrom(

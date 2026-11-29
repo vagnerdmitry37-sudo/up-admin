@@ -13,6 +13,10 @@ import { CustomersService } from '../customers.service';
 export class CustomersEditPage {
   readonly ids = input<string>();
 
-  protected readonly loadCustomers = inject(CustomersService).get;
+  private readonly customersService = inject(CustomersService);
+
+  protected readonly loadCustomers = this.customersService.get;
+  protected readonly createCustomers = this.customersService.create;
+  protected readonly updateCustomers = this.customersService.update;
   protected readonly customerName = (customer: Customer) => customer.name;
 }

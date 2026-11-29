@@ -4,7 +4,7 @@ export const ENTITY_NAMES = ['product', 'order', 'customer'] as const;
 
 export type EntityName = (typeof ENTITY_NAMES)[number];
 
-export type RequestOperation = 'list' | 'get' | 'delete';
+export type RequestOperation = 'list' | 'get' | 'delete' | 'save';
 
 export interface TrackedRequest {
   readonly entity: EntityName;

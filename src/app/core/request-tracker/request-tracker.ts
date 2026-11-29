@@ -16,6 +16,7 @@ const FAILURE_SUMMARIES: Record<RequestOperation, string> = {
   list: "Couldn't load data",
   get: "Couldn't load data",
   delete: 'Delete failed',
+  save: 'Save failed',
 };
 
 const UNTRACKED_FAILURE_SUMMARY = 'Request failed';

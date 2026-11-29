@@ -38,10 +38,11 @@ export class OrdersService {
       track: this.track('get'),
     });
 
-  create = (request: CreateOrderRequest) => firstValueFrom(this.api.post<Order>(this.url, request));
+  create = (requests: CreateOrderRequest[]) =>
+    firstValueFrom(this.api.post<Order[]>(this.url, requests, { track: this.track('save') }));
 
   update = (requests: UpdateOrderRequest[]) =>
-    firstValueFrom(this.api.put<Order[]>(this.url, requests));
+    firstValueFrom(this.api.put<Order[]>(this.url, requests, { track: this.track('save') }));
 
   delete = (ids: string[]) =>
     firstValueFrom(
