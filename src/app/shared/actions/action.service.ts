@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { TrackedRequest } from '@core/request-tracker/tracked-request';
 
-export type ActionName = 'create' | 'edit' | 'save' | 'delete' | 'back';
+export type ActionName = 'create' | 'edit' | 'save' | 'delete' | 'back' | 'closeTab';
 
 export interface Action {
   run: () => unknown;

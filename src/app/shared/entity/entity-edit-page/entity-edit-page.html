@@ -1,6 +1,6 @@
 <app-entity-tabs
-  [tabs]="tabList.tabs()"
+  [tabs]="tabModel.tabs()"
   [template]="entityTemplate()"
-  [(active)]="tabList.activeId"
-  (closeTab)="closeTab($event)"
+  [shown]="tabModel.shownId()"
+  (showTab)="tabModel.show($event)"
 />

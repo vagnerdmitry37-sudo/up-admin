@@ -9,12 +9,11 @@ import {
   input,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
 import { injectRouteEntity } from '@core/route-entity';
 import { parseRouteIds } from '@shared/route-ids/route-ids';
 import { Observable } from 'rxjs';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
-import { entityTabList } from '../entity-tabs/entity-tab-list';
+import { entityTabModel } from '../entity-tabs/entity-tab-model';
 import { EntityTabContext, EntityTabs } from '../entity-tabs/entity-tabs';
 import { registerEntityEditPageActions } from './entity-edit-page-actions';
 
@@ -27,8 +26,6 @@ import { registerEntityEditPageActions } from './entity-edit-page-actions';
 })
 export class EntityEditPage<T extends { id: string }> implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
-  private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly entityName = injectRouteEntity();
 
   readonly ids = input<string>();
@@ -37,30 +34,23 @@ export class EntityEditPage<T extends { id: string }> implements OnInit {
 
   protected readonly entityTemplate =
     contentChild.required<TemplateRef<EntityTabContext<T>>>(TemplateRef);
-  protected readonly tabList = entityTabList<T>({
+  protected readonly tabModel = entityTabModel<T>({
     entityName: () => this.entityName,
     entityLabel: (entity) => this.label()(entity),
   });
 
   constructor() {
-    registerEntityEditPageActions({ addNewTab: () => this.tabList.addNew() });
+    registerEntityEditPageActions({ tabModel: this.tabModel });
   }
 
   ngOnInit() {
     const ids = this.ids();
     if (!ids) {
-      this.tabList.addNew();
+      this.tabModel.addNew();
       return;
     }
     this.load()(parseRouteIds(ids))
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((entities) => this.tabList.addExisting(entities));
+      .subscribe((entities) => this.tabModel.addExisting(entities));
   }
-
-  protected readonly closeTab = (id: string) => {
-    this.tabList.close(id);
-    if (this.tabList.tabs().length === 0) {
-      this.router.navigate(['..'], { relativeTo: this.route, replaceUrl: true });
-    }
-  };
 }

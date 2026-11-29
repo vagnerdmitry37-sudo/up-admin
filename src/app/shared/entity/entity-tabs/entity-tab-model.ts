@@ -1,26 +1,36 @@
-import { Signal, WritableSignal, signal } from '@angular/core';
+import { Signal, computed, signal } from '@angular/core';
 import { EntityTab } from './entity-tabs';
 
-export interface EntityTabListOptions<T> {
+export interface EntityTabModelOptions<T> {
   entityName: () => string;
   entityLabel: (entity: T) => string;
 }
 
-export interface EntityTabList<T> {
+export interface EntityTabModel<T> {
   tabs: Signal<readonly EntityTab<T>[]>;
-  activeId: WritableSignal<string | undefined>;
+  shownId: Signal<string | undefined>;
+  show: (id: string) => void;
   addExisting: (entities: readonly T[]) => void;
   addNew: () => void;
   close: (id: string) => void;
+  closeShown: () => void;
 }
 
-export const entityTabList = <T extends { id: string }>({
+export const entityTabModel = <T extends { id: string }>({
   entityName,
   entityLabel,
-}: EntityTabListOptions<T>): EntityTabList<T> => {
+}: EntityTabModelOptions<T>): EntityTabModel<T> => {
   const tabs = signal<readonly EntityTab<T>[]>([]);
   const activeId = signal<string | undefined>(undefined);
   let newTabCount = 0;
+
+  const shownId = computed(() => {
+    const current = tabs();
+    const active = activeId();
+    return current.some((tab) => tab.id === active) ? active : current[0]?.id;
+  });
+
+  const show = (id: string) => activeId.set(id);
 
   const addExisting = (entities: readonly T[]) =>
     tabs.update((current) => [
@@ -47,11 +57,26 @@ export const entityTabList = <T extends { id: string }>({
       return;
     }
     const remaining = current.filter((tab) => tab.id !== id);
-    if (activeId() === id) {
+    if (shownId() === id) {
       activeId.set((remaining[closedIndex] ?? remaining[closedIndex - 1])?.id);
     }
     tabs.set(remaining);
   };
 
-  return { tabs: tabs.asReadonly(), activeId, addExisting, addNew, close };
+  const closeShown = () => {
+    const id = shownId();
+    if (id !== undefined) {
+      close(id);
+    }
+  };
+
+  return {
+    tabs: tabs.asReadonly(),
+    shownId,
+    show,
+    addExisting,
+    addNew,
+    close,
+    closeShown,
+  };
 };

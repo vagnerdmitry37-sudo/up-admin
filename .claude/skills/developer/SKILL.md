@@ -58,6 +58,13 @@ Before building something new, look for an existing piece to copy: an existing p
   - **Service**: state or I/O shared across components (`RequestTracker`, `ActionService`).
   - **Plain function or class**: logic with no template and no DI (`navItems`, `lazyRows`).
     A component that is the first user of a reusable behaviour does not own it: when its template binds a cluster of events (pointer, keyboard, focus) or its class grows timers or frame loops unrelated to what it renders, move them into a directive.
+- **Check the design against SOLID, as heuristics, not rules.**
+  - **S, one reason to change.** Drawing, state and wiring live apart: `EntityTabs` draws, `entityTabModel` holds the tab logic, `entity-edit-page-actions.ts` wires the actions. Split a piece when it mixes rendering with state or I/O.
+  - **O, extend by adding, not by branching.** New behaviour plugs in through registration, inputs and templates (`ActionService.register`, `SpeedMenu`'s `#item`, a new `app-<name>-action`), never through an `if (page === …)` or a growing `switch` in a shared piece.
+  - **L, variants keep the contract.** Everything behind a shared shape behaves the same: the three entity services take the same arguments (arrays for `create` and `update`), and every confirmed action's `run` returns the request's Promise.
+  - **I, take only what you use.** Inputs and options objects carry the few functions or values a piece needs (`EntityEditPageActionsOptions`, `loadPage`), not a whole service or page.
+  - **D, shared code depends on what is passed in.** `shared/` gets loaders and callbacks from the page (`EntityPage`'s `loadPage`, `deleteEntities`) and never imports a feature service; the layer rules enforce the direction.
+  - **Trade-off.** Apply a principle when there is a real second user or a real reason to change now. Simplicity and "do only what was asked" win over speculative abstraction (see "Add abstractions … for later" in section 7). When you knowingly bend a principle, say so in one line of the reply.
 - **Do only what was asked, one step at a time.** No extra features, refactors, spacing tweaks or "while I'm here" changes. If you see something worth doing, mention it as a follow-up in your reply and leave it.
 - **Shared concerns are app-wide, never per component.** Error handling, notifications and similar behavior get one global implementation in `core/` or `shared/`. Do not write component-specific error handling (no local `catch` with custom messages); let errors reach the global handling.
 - **Shared components stay generic; use-case logic lives in the page.** A component reused by several pages (for example `ProductForm`, used by the new, edit and empty-state screens) only takes data in through inputs and reports through outputs (`(submitted)` with the form value). It never branches on which page it is in (`if (product) put else post`), never sends a page's HTTP request and never navigates. The page that owns the use case decides what happens: which request to send, what to reload, where to go. HTTP for a feature goes through that feature's service (`features/products/products.service.ts`), never `HttpClient` in a component.
@@ -111,7 +118,7 @@ If a check cannot run, say which and why. Never report something as working with
 
 ## 8. Before you finish
 
-Read your own diff once and check: it solves the stated problem; nothing unrelated changed; edge cases and failure paths are handled; the layer rules and conventions are respected; there are no comments; every claim in your reply is backed by a check you actually ran.
+Read your own diff once and check: it solves the stated problem; nothing unrelated changed; edge cases and failure paths are handled; the layer rules and conventions are respected; each new piece has one job and shared pieces take only what they use (SOLID, section 4); there are no comments; every claim in your reply is backed by a check you actually ran.
 
 ## 9. Report
 

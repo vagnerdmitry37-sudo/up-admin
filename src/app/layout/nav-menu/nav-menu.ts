@@ -11,6 +11,7 @@ import { MenuItem, OpenngIcons } from '@openng/optimus-ui/api';
 import { Menu } from '@openng/optimus-ui/menu';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
 import { BackAction } from '@shared/actions/back-action/back-action';
+import { CloseTabAction } from '@shared/actions/close-tab-action/close-tab-action';
 import { ActionName, ActionService } from '@shared/actions/action.service';
 import { Router } from '@angular/router';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
@@ -26,7 +27,7 @@ interface ActionSlot extends MenuItem {
 
 @Component({
   selector: 'app-nav-menu',
-  imports: [SpeedMenu, Menu, BackAction],
+  imports: [SpeedMenu, Menu, BackAction, CloseTabAction],
   templateUrl: './nav-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -56,7 +57,7 @@ export class NavMenu {
   protected readonly open = signal(false);
   protected readonly menuMotion = { onBeforeLeave: () => this.open.set(false) };
 
-  protected readonly slots: ActionSlot[] = [{ name: 'back' }];
+  protected readonly slots: ActionSlot[] = [{ name: 'back' }, { name: 'closeTab' }];
 
   protected readonly items: MenuItem[] = navItems(this.router).map((item) => ({
     ...item,
