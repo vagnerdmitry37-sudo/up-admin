@@ -1,5 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { navigateUp } from '@core/back-action';
 import { EntityName } from '@core/request-tracker/tracked-request';
 import { ActionService } from '@shared/actions/action.service';
 import { joinRouteIds } from '@shared/route-ids/route-ids';
@@ -34,7 +35,7 @@ export function registerEntityEditPageActions<T extends { id: string }, V>(
   const closeShownTab = () => {
     page.tabModel.closeShown();
     if (page.tabModel.tabs().length === 0) {
-      router.navigate(['..'], { relativeTo: route, replaceUrl: true });
+      navigateUp(router, route, true);
     }
   };
 
@@ -49,6 +50,7 @@ export function registerEntityEditPageActions<T extends { id: string }, V>(
     return router.navigate([], {
       relativeTo: route,
       queryParams: { ids: joinRouteIds(openIds) },
+      queryParamsHandling: 'merge',
       replaceUrl: true,
     });
   };

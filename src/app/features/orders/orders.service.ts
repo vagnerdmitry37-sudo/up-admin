@@ -7,13 +7,10 @@ import {
   CustomersPageResponse,
   Order,
   OrdersPageResponse,
-  ProductSortField,
-  ProductsPageResponse,
   UpdateOrderRequest,
 } from '@core/api/models';
 import { firstValueFrom, map } from 'rxjs';
 
-const MAX_PRODUCT_OPTIONS = 20;
 const MAX_CUSTOMER_OPTIONS = 20;
 
 @Injectable({ providedIn: 'root' })
@@ -56,17 +53,6 @@ export class OrdersService {
     this.api
       .get<CustomersPageResponse>(`${this.apiBaseUrl}/customers`, {
         params: { globalFilter: query, rows: MAX_CUSTOMER_OPTIONS },
-      })
-      .pipe(map((page) => page.items));
-
-  searchProducts = (query: string) =>
-    this.api
-      .get<ProductsPageResponse>(`${this.apiBaseUrl}/products`, {
-        params: {
-          globalFilter: query,
-          rows: MAX_PRODUCT_OPTIONS,
-          sortField: 'Name' satisfies ProductSortField,
-        },
       })
       .pipe(map((page) => page.items));
 }

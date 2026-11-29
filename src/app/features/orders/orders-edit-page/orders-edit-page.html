@@ -5,7 +5,7 @@
   [update]="updateOrders"
   [label]="orderNumber"
 >
-  <ng-template let-order let-tabId="tabId">
-    <app-order-form [order]="order" [tabId]="tabId" />
+  <ng-template let-order let-tabId="tabId" let-shown="shown">
+    <app-order-form [order]="order" [tabId]="tabId" [shown]="shown" />
   </ng-template>
 </app-entity-edit-page>

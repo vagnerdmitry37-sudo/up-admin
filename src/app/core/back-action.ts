@@ -1,6 +1,6 @@
 import { computed, inject, provideAppInitializer } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Params, Router } from '@angular/router';
 import { filter, map, startWith } from 'rxjs';
 import { ActionService } from '@shared/actions/action.service';
 
@@ -11,6 +11,22 @@ const titledRoutes = (root: ActivatedRoute): ActivatedRoute[] => {
   }
   return routes;
 };
+
+export type UpQueryParams = (queryParams: Params) => Params;
+
+const upQueryParamsOf = (route: ActivatedRoute): Params | undefined => {
+  const upQueryParams: unknown = route.snapshot.data['upQueryParams'];
+  return typeof upQueryParams === 'function'
+    ? (upQueryParams as UpQueryParams)(route.snapshot.queryParams)
+    : undefined;
+};
+
+export const navigateUp = (router: Router, route: ActivatedRoute, replaceUrl = false) =>
+  router.navigate(['..'], {
+    relativeTo: route,
+    queryParams: upQueryParamsOf(route),
+    replaceUrl,
+  });
 
 export const provideBackAction = () =>
   provideAppInitializer(() => {
@@ -26,9 +42,7 @@ export const provideBackAction = () =>
     const back = computed(() => {
       const current = routes();
       const deepest = current.at(-1);
-      return current.length > 1 && deepest
-        ? { run: () => router.navigate(['..'], { relativeTo: deepest }) }
-        : null;
+      return current.length > 1 && deepest ? { run: () => navigateUp(router, deepest) } : null;
     });
     inject(ActionService).register(() => ({ back: back() }));
   });
