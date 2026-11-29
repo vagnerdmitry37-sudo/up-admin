@@ -9,10 +9,14 @@ import {
   model,
   output,
 } from '@angular/core';
+import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { TableModule } from '@openng/optimus-ui/table';
 import { TableLazyLoadEvent } from '@openng/optimus-ui/types/table';
 
 const ROW_HEIGHT = 49;
+const SKELETON_ROW_COUNT = 5;
+
+const skeletonRows: undefined[] = Array.from({ length: SKELETON_ROW_COUNT }, () => undefined);
 
 export interface TableColumn<T> {
   header: string;
@@ -27,12 +31,13 @@ export interface TableRange {
 
 @Component({
   selector: 'app-data-table',
-  imports: [NgTemplateOutlet, TableModule],
+  imports: [NgTemplateOutlet, SkeletonModule, TableModule],
   templateUrl: './data-table.html',
   styleUrl: './data-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.lazy]': 'lazy()',
+    '[attr.aria-busy]': 'loading()',
     '[style.height.px]': 'lazy() ? contentHeight() : null',
   },
 })
@@ -45,13 +50,15 @@ export class DataTable<T extends object> {
   readonly selection = model<T[]>([]);
   readonly lazyLoad = output<TableRange>();
 
+  protected readonly shownRows = computed(() =>
+    this.loading() && this.rows().length === 0 ? skeletonRows : this.rows(),
+  );
   protected readonly rowHeight = ROW_HEIGHT;
   protected readonly footerTemplate = contentChild<TemplateRef<unknown>>('footer');
   protected readonly fixedTableLayout = { 'table-layout': 'fixed', width: '100%' };
   protected readonly contentHeight = computed(() => {
     const headerAndFooterRows = this.footerTemplate() ? 2 : 1;
-    const bodyRows = Math.max(this.rows().length, this.loading() ? 1 : 0);
-    return (bodyRows + headerAndFooterRows) * ROW_HEIGHT;
+    return (this.shownRows().length + headerAndFooterRows) * ROW_HEIGHT;
   });
   protected readonly trackRow = (index: number, row: T | undefined) => row ?? index;
 

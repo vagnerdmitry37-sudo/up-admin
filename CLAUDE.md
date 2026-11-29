@@ -31,7 +31,7 @@ Create, edit, save, delete and any other operation on an entity are done only th
 
 All loading state comes from `RequestTracker` (`core/request-tracker/request-tracker.ts`); nothing keeps a `loading` flag of its own.
 
-- **Tables** use Optimus's built-in mask (`p-table` `[loading]`). `DataTable` and `EntityTable` take a `loading` input; `EntityPage` passes `track(entityName, 'list')().loading`, so the first page, every lazily loaded range and the reload after Delete show it. The table is rendered from the start (`rows ?? []`); the empty state replaces it only once the first page came back empty. While loading, `DataTable` reserves one body row of height for the spinner.
+- **Tables** show Optimus skeletons (`p-skeleton`, https://optimus.openng.org/table#loading-skeleton), not the `[loading]` mask. `DataTable` and `EntityTable` take a `loading` input; `EntityPage` passes `track(entityName, 'list')().loading`. `DataTable` draws every row that is not loaded yet (`undefined`, such as a lazily loaded range) as a row of skeleton cells, and while loading with no rows (the first page, the reload after Delete) it shows 5 skeleton rows and sets `aria-busy`. The table is rendered from the start (`rows ?? []`); the empty state replaces it only once the first page came back empty.
 - **Action buttons** show a ring (`ButtonRing`, `shared/button-ring`) while `RequestTracker.track(entity, operation)().loading` of `Action.request` is true (`ConfirmedAction`).
 - **Navigation trigger** shows the ring only while page data loads (`loading` of `track(entity, 'list' | 'get')` for any entity in `ENTITY_NAMES`), never during actions such as Delete or Save.
 - `ButtonRing` keeps spinning for at least one full rotation (2 s), so a fast request does not flash.
