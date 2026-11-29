@@ -1,0 +1,11 @@
+<app-entity-edit-page
+  [ids]="ids()"
+  [load]="loadProducts"
+  [create]="createProducts"
+  [update]="updateProducts"
+  [label]="productName"
+>
+  <ng-template let-product let-tabId="tabId" let-shown="shown">
+    <app-product-form [product]="product" [tabId]="tabId" [shown]="shown" />
+  </ng-template>
+</app-entity-edit-page>

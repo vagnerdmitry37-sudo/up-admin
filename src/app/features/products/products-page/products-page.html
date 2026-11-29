@@ -1,7 +1,5 @@
-<app-entity-list-page
-  [loadPage]="loadPage"
-  [deleteEntities]="deleteEntities"
+<app-entity-page
   [columns]="columns"
-  editPath="/edit-products-page"
-  entityName="product"
+  [loadPage]="productsService.list"
+  [deleteEntities]="productsService.delete"
 />

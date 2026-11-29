@@ -22,7 +22,7 @@ describe('AppErrorHandler', () => {
     );
   });
 
-  it('does not add a second toast for a failed request', () => {
+  it('skips a failed request, which the request error toasts already showed', () => {
     appErrorHandler.handleError(new HttpErrorResponse({ status: 500 }));
 
     expect(add).not.toHaveBeenCalled();

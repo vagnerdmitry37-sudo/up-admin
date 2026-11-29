@@ -32,7 +32,7 @@ export interface LazyRows<T> {
 
 const FIRST_PAGE: TableRange = { first: 0, rows: 50 };
 
-export const lazyRows = <T>({ loadPage, onFirstPageError }: LazyRowsOptions<T>): LazyRows<T> => {
+export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
   assertInInjectionContext(lazyRows);
 
   const rows = signal<(T | undefined)[] | undefined>(undefined);
@@ -80,7 +80,6 @@ export const lazyRows = <T>({ loadPage, onFirstPageError }: LazyRowsOptions<T>):
           if (rows() === undefined) {
             firstPageFailed.set(true);
             rows.set([]);
-            onFirstPageError();
           }
         },
       });

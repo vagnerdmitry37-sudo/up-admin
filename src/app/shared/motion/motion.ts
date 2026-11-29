@@ -1,6 +1,8 @@
 import { Directive, input } from '@angular/core';
 
-export type MotionName = 'slide' | 'scale' | 'pop';
+export type IconMotion = 'icon-swap' | 'icon-pop';
+
+export type MotionName = 'slide' | 'scale' | 'pop' | 'fade' | IconMotion;
 
 @Directive({
   selector: '[appMotion]',

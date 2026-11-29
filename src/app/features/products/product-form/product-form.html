@@ -1,8 +1,8 @@
-<app-entity-form [form]="form" [value]="product()">
+<app-entity-form [form]="form" [value]="product()" [tabId]="tabId()">
   <app-select-field
     label="Type"
     [control]="form.controls.type"
-    [options]="typeOptions"
+    [options]="productTypes()"
     [messages]="{ required: 'Select a type.' }"
   />
 
@@ -33,5 +33,13 @@
       required: 'Enter an SEO description.',
       maxlength: 'Use 160 characters or fewer.',
     }"
+  />
+
+  <app-image-upload
+    [entityId]="product()?.id"
+    [savedImages]="product()?.images"
+    [writer]="imageWriter"
+    [active]="shown()"
+    [appEntityDraftPart]="imagesPart"
   />
 </app-entity-form>

@@ -18,6 +18,75 @@
   animation: motion-pop-in 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.motion-fade-enter {
+  animation: motion-fade-in 150ms ease-out;
+}
+
+.motion-fade-leave {
+  animation: motion-fade-out 150ms ease-in forwards;
+}
+
+.motion-icon-swap-enter {
+  animation: motion-icon-fade-in 200ms ease-out;
+}
+
+.motion-icon-pop-enter {
+  animation: motion-icon-pop-in 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.motion-alarm {
+  animation: motion-alarm 500ms ease-out 150ms;
+}
+
+.motion-icon-swap-leave,
+.motion-icon-pop-leave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  animation: motion-scale-out 150ms ease-in forwards;
+}
+
+@keyframes motion-icon-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes motion-icon-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes motion-alarm {
+  10% {
+    transform: rotate(-10deg) translateX(-1px);
+  }
+
+  25% {
+    transform: rotate(10deg) translateX(1px);
+  }
+
+  40% {
+    transform: rotate(-8deg) translateX(-1px);
+  }
+
+  55% {
+    transform: rotate(6deg) translateX(1px);
+  }
+
+  70% {
+    transform: rotate(-4deg);
+  }
+
+  85% {
+    transform: rotate(2deg);
+  }
+}
+
 @keyframes motion-slide-in {
   from {
     opacity: 0;
@@ -53,12 +122,35 @@
   }
 }
 
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motion-slide-enter,
   .motion-slide-leave,
   .motion-scale-enter,
   .motion-scale-leave,
-  .motion-pop-enter {
+  .motion-pop-enter,
+  .motion-alarm {
     animation: none;
+  }
+
+  .motion-icon-swap-enter,
+  .motion-icon-pop-enter {
+    animation: motion-fade-in 150ms ease-out;
+  }
+
+  .motion-icon-swap-leave,
+  .motion-icon-pop-leave {
+    animation: motion-fade-out 150ms ease-in forwards;
   }
 }

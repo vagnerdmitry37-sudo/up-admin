@@ -1,35 +1,37 @@
 import { HttpClient, HttpContext, HttpParams, httpResource } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { ActivityEntity, REQUEST_TAG, RequestTag } from '@core/http-activity.service';
+import { TrackedRequest } from '@core/request-tracker/tracked-request';
+import { TRACKED_REQUEST } from '@core/request-tracker/request-tracker.interceptor';
 
 type ParamValue = string | number | boolean;
 
-export interface ApiRequestOptions extends Omit<RequestTag, 'entity'> {
+export interface ApiRequestOptions {
   readonly params?: HttpParams | Record<string, ParamValue | readonly ParamValue[]>;
+  readonly track?: TrackedRequest;
 }
 
-const requestOptions = (
-  entity: ActivityEntity,
-  { params, untracked, handledStatuses }: ApiRequestOptions = {},
-) => ({
-  params,
-  context: new HttpContext().set(REQUEST_TAG, { entity, untracked, handledStatuses }),
-});
+const httpOptions = (options?: ApiRequestOptions) => {
+  return {
+    params: options?.params,
+    context: new HttpContext().set(TRACKED_REQUEST, options?.track),
+  };
+};
 
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
   private readonly httpClient = inject(HttpClient);
 
-  readonly forEntity = (entity: ActivityEntity) => ({
-    get: <T>(url: string, options?: ApiRequestOptions) =>
-      this.httpClient.get<T>(url, requestOptions(entity, options)),
-    post: <T>(url: string, body: unknown, options?: ApiRequestOptions) =>
-      this.httpClient.post<T>(url, body, requestOptions(entity, options)),
-    put: <T>(url: string, body: unknown, options?: ApiRequestOptions) =>
-      this.httpClient.put<T>(url, body, requestOptions(entity, options)),
-    delete: <T>(url: string, options?: ApiRequestOptions) =>
-      this.httpClient.delete<T>(url, requestOptions(entity, options)),
-    resource: <T>(url: () => string) =>
-      httpResource<T>(() => ({ url: url(), context: requestOptions(entity).context })),
-  });
+  readonly get = <T>(url: string, options?: ApiRequestOptions) =>
+    this.httpClient.get<T>(url, httpOptions(options));
+
+  readonly post = <T>(url: string, body: unknown, options?: ApiRequestOptions) =>
+    this.httpClient.post<T>(url, body, httpOptions(options));
+
+  readonly put = <T>(url: string, body: unknown, options?: ApiRequestOptions) =>
+    this.httpClient.put<T>(url, body, httpOptions(options));
+
+  readonly delete = <T>(url: string, options?: ApiRequestOptions) =>
+    this.httpClient.delete<T>(url, httpOptions(options));
+
+  readonly resource = <T>(url: () => string) => httpResource<T>(url);
 }
