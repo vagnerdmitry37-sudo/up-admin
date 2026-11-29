@@ -9,8 +9,8 @@
   [attr.aria-label]="label()"
   (click)="pressed.emit()"
 >
-  @for (shown of [icon()]; track shown) {
-    <span pButtonIcon [class]="shown" [appMotion]="iconMotion()"></span>
+  @for (shown of [{ icon: icon() }]; track shown.icon) {
+    <span pButtonIcon [class]="shown.icon" [appMotion]="iconMotion()"></span>
   }
 </button>
 <ng-content />
