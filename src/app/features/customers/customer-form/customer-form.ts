@@ -19,6 +19,7 @@ export interface CustomerFormValue {
 export class CustomerForm {
   readonly tabId = input<string>();
   readonly customer = input<Customer>();
+  readonly copyOf = input<Customer>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
 

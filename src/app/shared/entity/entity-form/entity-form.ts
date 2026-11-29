@@ -24,6 +24,7 @@ import { EntityDraftPart, EntityDrafts } from '../entity-drafts/entity-drafts';
 export class EntityForm {
   readonly form = input.required<FormGroup>();
   readonly value = input<object>();
+  readonly copyOf = input<object>();
   readonly tabId = input<string>();
 
   private readonly entityDrafts = inject(EntityDrafts, { optional: true });
@@ -52,11 +53,15 @@ export class EntityForm {
     effect(() => {
       const form = this.form();
       const value = this.value();
+      const copyOf = this.copyOf();
       untracked(() => {
         if (value) {
           form.reset(value);
         }
         this.savedValue.set(form.getRawValue());
+        if (!value && copyOf) {
+          form.reset(copyOf);
+        }
       });
     });
 

@@ -13,6 +13,7 @@ export interface EntityTabModel<T> {
   show: (id: string) => void;
   addExisting: (entities: readonly T[]) => void;
   addNew: () => void;
+  addCopies: (entities: readonly T[]) => void;
   close: (id: string) => void;
   closeShown: () => void;
   replace: (saved: readonly SavedEntityTab<T>[]) => void;
@@ -55,6 +56,22 @@ export const entityTabModel = <T extends { id: string }>({
       { id, label: `New ${entityName()} ${newTabCount}`, entity: undefined },
     ]);
     activeId.set(id);
+  };
+
+  const addCopies = (entities: readonly T[]) => {
+    const copies = entities.map((entity) => {
+      newTabCount += 1;
+      return {
+        id: `new-${newTabCount}`,
+        label: `(copy) ${entityLabel(entity)}`,
+        entity: undefined,
+        copyOf: entity,
+      };
+    });
+    tabs.update((current) => [...current, ...copies]);
+    if (copies[0]) {
+      activeId.set(copies[0].id);
+    }
   };
 
   const close = (id: string) => {
@@ -103,6 +120,7 @@ export const entityTabModel = <T extends { id: string }>({
     show,
     addExisting,
     addNew,
+    addCopies,
     close,
     closeShown,
     replace,

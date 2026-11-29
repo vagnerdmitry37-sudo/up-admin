@@ -15,10 +15,12 @@ export interface EntityTab<T> {
   id: string;
   label: string;
   entity: T | undefined;
+  copyOf?: T;
 }
 
 export interface EntityTabContext<T> {
   $implicit: T | undefined;
+  copyOf: T | undefined;
   tabId: string;
   shown: boolean;
 }

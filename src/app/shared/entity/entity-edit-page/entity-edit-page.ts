@@ -31,6 +31,7 @@ export class EntityEditPage<T extends { id: string }, C, U, V> implements OnInit
   private readonly entityName = injectRouteEntity();
 
   readonly ids = input<string>();
+  readonly copy = input<string>();
   readonly api = input.required<EntityEditApi<T, C, U>>();
   readonly label = input.required<(entity: T) => string>();
   readonly toCreate = input<(value: V) => C>(asRequest);
@@ -54,13 +55,19 @@ export class EntityEditPage<T extends { id: string }, C, U, V> implements OnInit
 
   ngOnInit() {
     const ids = this.ids();
-    if (!ids) {
+    const copy = this.copy();
+    if (!ids && !copy) {
       this.tabModel.addNew();
       return;
     }
-    this.api()
-      .get(parseRouteIds(ids))
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((entities) => this.tabModel.addExisting(entities));
+    if (ids) {
+      this.load(ids, this.tabModel.addExisting);
+    }
+    if (copy) {
+      this.load(copy, this.tabModel.addCopies);
+    }
   }
+
+  private readonly load = (ids: string, add: (entities: readonly T[]) => void) =>
+    this.api().get(parseRouteIds(ids)).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(add);
 }

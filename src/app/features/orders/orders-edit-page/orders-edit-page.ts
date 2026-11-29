@@ -13,6 +13,7 @@ import { OrdersService } from '../orders.service';
 })
 export class OrdersEditPage {
   readonly ids = input<string>();
+  readonly copy = input<string>();
 
   protected readonly ordersService = inject(OrdersService);
   protected readonly toCreateOrder = ({ customer }: OrderFormValue): CreateOrderRequest => ({

@@ -32,6 +32,7 @@ export class OrderForm {
   readonly tabId = input<string>();
   readonly shown = input(true);
   readonly order = input<Order>();
+  readonly copyOf = input<Order>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly orderItemsService = inject(OrderItemsService);

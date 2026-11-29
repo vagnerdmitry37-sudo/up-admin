@@ -12,6 +12,7 @@ import { CustomersService } from '../customers.service';
 })
 export class CustomersEditPage {
   readonly ids = input<string>();
+  readonly copy = input<string>();
 
   protected readonly customersService = inject(CustomersService);
   protected readonly customerName = (customer: Customer) => customer.name;

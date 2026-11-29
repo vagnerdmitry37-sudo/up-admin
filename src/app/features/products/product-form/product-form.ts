@@ -39,6 +39,7 @@ export class ProductForm {
   readonly tabId = input<string>();
   readonly shown = input(true);
   readonly product = input<ProductDetails>();
+  readonly copyOf = input<ProductDetails>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly productsService = inject(ProductsService);

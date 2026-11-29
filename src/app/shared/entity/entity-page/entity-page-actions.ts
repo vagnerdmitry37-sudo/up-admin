@@ -16,11 +16,13 @@ export function registerEntityPageActions(page: EntityPageActionsOptions): void 
   const route = inject(ActivatedRoute);
   const nothingSelected = computed(() => page.selectedIds().length === 0);
 
-  const openEditor = (ids: string[] = []) =>
-    router.navigate(['editor'], {
-      relativeTo: route,
-      queryParams: ids.length > 0 ? { ids: joinRouteIds(ids) } : undefined,
-    });
+  const openEditor = (queryParams?: Record<string, string>) =>
+    router.navigate(['editor'], { relativeTo: route, queryParams });
+
+  const createOrCopy = () => {
+    const ids = page.selectedIds();
+    return openEditor(ids.length > 0 ? { copy: joinRouteIds(ids) } : undefined);
+  };
 
   const deleteSelected = async () => {
     const ids = page.selectedIds();
@@ -31,8 +33,11 @@ export function registerEntityPageActions(page: EntityPageActionsOptions): void 
   };
 
   inject(ActionService).register(() => ({
-    create: { run: () => openEditor() },
-    edit: { run: () => openEditor(page.selectedIds()), disabled: nothingSelected },
+    create: { run: createOrCopy },
+    edit: {
+      run: () => openEditor({ ids: joinRouteIds(page.selectedIds()) }),
+      disabled: nothingSelected,
+    },
     delete: {
       run: deleteSelected,
       disabled: nothingSelected,

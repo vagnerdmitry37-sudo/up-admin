@@ -22,6 +22,7 @@ const MAX_PASSENGERS = 100;
 export class OrderItemForm {
   readonly tabId = input<string>();
   readonly item = input<OrderItem>();
+  readonly copyOf = input<OrderItem>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
 
@@ -31,6 +32,10 @@ export class OrderItemForm {
   protected readonly formValue = computed(() => {
     const item = this.item();
     return item ? toOrderItemFormValue(item) : undefined;
+  });
+  protected readonly copyValue = computed(() => {
+    const copyOf = this.copyOf();
+    return copyOf ? toOrderItemFormValue(copyOf) : undefined;
   });
   protected readonly form = this.formBuilder.group({
     product: this.formBuilder.control<Product | null>(null, Validators.required),

@@ -1,5 +1,10 @@
-<app-entity-edit-page [ids]="ids()" [api]="productsService.api" [label]="productName">
-  <ng-template let-product let-tabId="tabId" let-shown="shown">
-    <app-product-form [product]="product" [tabId]="tabId" [shown]="shown" />
+<app-entity-edit-page
+  [ids]="ids()"
+  [copy]="copy()"
+  [api]="productsService.api"
+  [label]="productName"
+>
+  <ng-template let-product let-tabId="tabId" let-copyOf="copyOf" let-shown="shown">
+    <app-product-form [product]="product" [copyOf]="copyOf" [tabId]="tabId" [shown]="shown" />
   </ng-template>
 </app-entity-edit-page>

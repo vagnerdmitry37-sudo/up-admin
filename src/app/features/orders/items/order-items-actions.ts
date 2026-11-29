@@ -24,15 +24,20 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
   const cannotEdit = computed(() => cannotCreate() || nothingSelected());
   const cannotDelete = computed(() => orderUnsaved() || nothingSelected());
 
-  const openItemEditor = (ids: string[] = []) =>
+  const openItemEditor = (itemQueryParams: Record<string, string> = {}) =>
     router.navigate(['items'], {
       relativeTo: route.parent,
       queryParams: {
         order: options.orderId(),
         orders: route.snapshot.queryParams['ids'],
-        ids: ids.length > 0 ? joinRouteIds(ids) : undefined,
+        ...itemQueryParams,
       },
     });
+
+  const createOrCopy = () => {
+    const ids = options.selectedIds();
+    return openItemEditor(ids.length > 0 ? { copy: joinRouteIds(ids) } : {});
+  };
 
   const deleteSelected = async () => {
     const itemsApi = options.itemsApi();
@@ -46,8 +51,11 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
   inject(ActionService).register(() =>
     options.active()
       ? {
-          create: { run: () => openItemEditor(), disabled: cannotCreate },
-          edit: { run: () => openItemEditor(options.selectedIds()), disabled: cannotEdit },
+          create: { run: createOrCopy, disabled: cannotCreate },
+          edit: {
+            run: () => openItemEditor({ ids: joinRouteIds(options.selectedIds()) }),
+            disabled: cannotEdit,
+          },
           delete: {
             run: deleteSelected,
             disabled: cannotDelete,

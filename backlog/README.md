@@ -1,6 +1,8 @@
 # Backlog
 
-Open bugs found in code review. One file per bug.
+Open bugs found in code review and planned features. One file per item.
+
+## Bugs
 
 | #   | Severity | Bug                                                                        | Area             |
 | --- | -------- | -------------------------------------------------------------------------- | ---------------- |
@@ -10,3 +12,9 @@ Open bugs found in code review. One file per bug.
 | 4   | Low      | [Unsent forms marked as saved](bug-04-unsent-forms-marked-pristine.md)     | `EntityEditPage` |
 | 5   | Low      | [Back after Create returns to an empty form](bug-05-back-after-create.md)  | `EntityEditPage` |
 | 6   | Low      | [Reopening a closed id shows stale data](bug-06-stale-data-on-reopen.md)   | `EntityEditPage` |
+
+## Features
+
+| #   | Feature                                                 | Area                           |
+| --- | ------------------------------------------------------- | ------------------------------ |
+| 1   | [Copy selected records with Create](feature-01-copy.md) | `EntityPage`, `EntityEditPage` |

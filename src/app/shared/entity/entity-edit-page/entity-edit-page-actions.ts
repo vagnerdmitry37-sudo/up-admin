@@ -50,7 +50,7 @@ export function registerEntityEditPageActions<T extends { id: string }, V>(
       .map((tab) => tab.id);
     return router.navigate([], {
       relativeTo: route,
-      queryParams: { ids: joinRouteIds(openIds) },
+      queryParams: { ids: joinRouteIds(openIds), copy: null },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

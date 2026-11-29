@@ -13,6 +13,7 @@ import { OrderItemsService } from '../order-items.service';
 })
 export class OrderItemsEditPage {
   readonly ids = input<string>();
+  readonly copy = input<string>();
   readonly order = input<string>('');
 
   private readonly orderItemsService = inject(OrderItemsService);

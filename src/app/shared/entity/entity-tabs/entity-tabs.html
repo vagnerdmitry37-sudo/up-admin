@@ -8,12 +8,13 @@
   </p-tablist>
   <p-tabpanels>
     @for (tab of tabs(); track tab.id) {
-      <p-tabpanel [value]="tab.id" lazy>
+      <p-tabpanel [value]="tab.id" [lazy]="!tab.copyOf">
         <ng-template #content>
           <ng-container
             [ngTemplateOutlet]="template()"
             [ngTemplateOutletContext]="{
               $implicit: tab.entity,
+              copyOf: tab.copyOf,
               tabId: tab.id,
               shown: tab.id === shown(),
             }"
