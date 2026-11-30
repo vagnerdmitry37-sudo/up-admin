@@ -44,12 +44,12 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
 
   const missingRange = (range: TableRange): TableRange | undefined => {
     const current = rows();
-    if (!current) {
-      return range;
-    }
-    const isAvailable = current
-      .slice(range.first, range.first + range.rows)
-      .map((row, offset) => Boolean(row) || pendingRows.has(range.first + offset));
+    const length = current ? Math.min(range.rows, current.length - range.first) : range.rows;
+    const isAvailable = Array.from(
+      { length: Math.max(length, 0) },
+      (_, offset) =>
+        Boolean(current?.[range.first + offset]) || pendingRows.has(range.first + offset),
+    );
     const start = isAvailable.indexOf(false);
     if (start === -1) {
       return undefined;
