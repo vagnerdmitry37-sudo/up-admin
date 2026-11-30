@@ -16,22 +16,13 @@ export class OrdersEditPage {
   readonly copy = input<string>();
 
   protected readonly ordersService = inject(OrdersService);
-  protected readonly toCreateOrder = ({
-    customer,
-    currency,
-  }: OrderFormValue): CreateOrderRequest => ({
+  protected readonly toCreateOrder = ({ customer }: OrderFormValue): CreateOrderRequest => ({
     customerId: customer.id,
-    currencyId: currency.id,
     items: [],
   });
   protected readonly toUpdateOrder = ({
     id,
     customer,
-    currency,
-  }: EntityUpdate<OrderFormValue>): UpdateOrderRequest => ({
-    id,
-    customerId: customer.id,
-    currencyId: currency.id,
-  });
+  }: EntityUpdate<OrderFormValue>): UpdateOrderRequest => ({ id, customerId: customer.id });
   protected readonly orderNumber = (order: Order) => order.number;
 }

@@ -4,103 +4,6 @@
  */
 
 export interface paths {
-  '/api/user-profile': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['UserProfileResponse'];
-            'application/json': components['schemas']['UserProfileResponse'];
-            'text/json': components['schemas']['UserProfileResponse'];
-          };
-        };
-        /** @description Unauthorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path?: never;
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['UpdateUserProfileRequest'];
-          'text/json': components['schemas']['UpdateUserProfileRequest'];
-          'application/*+json': components['schemas']['UpdateUserProfileRequest'];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['UserProfileResponse'];
-            'application/json': components['schemas']['UserProfileResponse'];
-            'text/json': components['schemas']['UserProfileResponse'];
-          };
-        };
-        /** @description Unauthorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-        /** @description Not Found */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
   '/api/reference-data': {
     parameters: {
       query?: never;
@@ -284,17 +187,6 @@ export interface paths {
         };
         /** @description Unauthorized */
         401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-        /** @description Not Found */
-        404: {
           headers: {
             [name: string]: unknown;
           };
@@ -1991,17 +1883,6 @@ export interface paths {
             'text/json': components['schemas']['ProblemDetails'];
           };
         };
-        /** @description Conflict */
-        409: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
       };
     };
     options?: never;
@@ -2402,15 +2283,14 @@ export interface components {
     CreateOrderRequest: {
       /** Format: uuid */
       customerId: string;
-      /** Format: uuid */
-      currencyId: string;
       items: components['schemas']['CreateOrderItemRequest'][];
     };
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
       name: string;
       seoDescription: string;
-      prices: components['schemas']['ProductPriceRequest'][];
+      /** Format: double */
+      price: number;
       /** @default  */
       shortDescription: string;
     };
@@ -2511,7 +2391,6 @@ export interface components {
       number: string;
       status: components['schemas']['OrderStatus'];
       customer: null | components['schemas']['CustomerResponse'];
-      currency: null | components['schemas']['CurrencyResponse'];
       /** Format: date-time */
       createdAt: string;
       /** Format: double */
@@ -2544,20 +2423,9 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      prices: components['schemas']['ProductPriceResponse'][];
+      /** Format: double */
+      price: number;
       images: components['schemas']['ImageResponse'][];
-    };
-    ProductPriceRequest: {
-      /** Format: uuid */
-      currencyId: string;
-      /** Format: double */
-      amount: number;
-    };
-    ProductPriceResponse: {
-      /** Format: uuid */
-      currencyId: string;
-      /** Format: double */
-      amount: number;
     };
     ProductResponse: {
       /** Format: uuid */
@@ -2566,10 +2434,11 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      prices: components['schemas']['ProductPriceResponse'][];
+      /** Format: double */
+      price: number;
     };
     /** @enum {unknown} */
-    ProductSortField: 'Name' | 'Type' | null;
+    ProductSortField: 'Name' | 'Type' | 'Price' | null;
     ProductsPageResponse: {
       items: components['schemas']['ProductResponse'][];
       /** Format: int32 */
@@ -2627,8 +2496,6 @@ export interface components {
       id: string;
       /** Format: uuid */
       customerId: string;
-      /** Format: uuid */
-      currencyId: string;
     };
     UpdateProductRequest: {
       /** Format: uuid */
@@ -2636,17 +2503,10 @@ export interface components {
       type: components['schemas']['ProductType'];
       name: string;
       seoDescription: string;
-      prices: components['schemas']['ProductPriceRequest'][];
+      /** Format: double */
+      price: number;
       /** @default  */
       shortDescription: string;
-    };
-    UpdateUserProfileRequest: {
-      /** Format: uuid */
-      currencyId: null | string;
-    };
-    UserProfileResponse: {
-      /** Format: uuid */
-      currencyId: null | string;
     };
     ValidationProblemDetails: {
       type?: null | string;

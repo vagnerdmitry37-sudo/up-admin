@@ -7,18 +7,11 @@
     [messages]="{ required: 'Select a customer.' }"
   />
 
-  <app-select-field
-    label="Currency"
-    [control]="form.controls.currency"
-    [options]="currencyOptions()"
-    [messages]="{ required: 'Select a currency.' }"
-  />
-
   @if (itemsApi(); as itemsApi) {
     <app-form-section heading="Items">
       <app-entity-list
         [api]="itemsApi"
-        [columns]="itemColumns()"
+        [columns]="itemColumns"
         entity="item"
         [(selection)]="selection"
       />

@@ -6,11 +6,12 @@
     [messages]="{ required: 'Select a type.' }"
   />
 
-  <app-prices-field
-    label="Prices"
-    [control]="form.controls.prices"
-    [currencies]="currencies()"
-    [messages]="{ required: 'Enter at least one price.' }"
+  <app-number-field
+    [label]="'Price'"
+    [control]="form.controls.price"
+    [min]="0"
+    [fractionDigits]="2"
+    [messages]="{ required: 'Enter 0 or more.', min: 'Enter 0 or more.' }"
   />
 
   <app-text-field
