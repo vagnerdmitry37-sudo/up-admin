@@ -81,6 +81,17 @@ export interface paths {
             'text/json': components['schemas']['ProblemDetails'];
           };
         };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
       };
     };
     post?: never;
@@ -273,6 +284,17 @@ export interface paths {
         };
         /** @description Unauthorized */
         401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
           headers: {
             [name: string]: unknown;
           };
@@ -1730,6 +1752,335 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/currencies': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: {
+          first?: number;
+          rows?: number;
+          globalFilter?: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['CurrenciesPageResponse'];
+            'application/json': components['schemas']['CurrenciesPageResponse'];
+            'text/json': components['schemas']['CurrenciesPageResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateCurrencyRequest'][];
+          'text/json': components['schemas']['UpdateCurrencyRequest'][];
+          'application/*+json': components['schemas']['UpdateCurrencyRequest'][];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['CurrencyResponse'][];
+            'application/json': components['schemas']['CurrencyResponse'][];
+            'text/json': components['schemas']['CurrencyResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['CreateCurrencyRequest'][];
+          'text/json': components['schemas']['CreateCurrencyRequest'][];
+          'application/*+json': components['schemas']['CreateCurrencyRequest'][];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['CurrencyResponse'][];
+            'application/json': components['schemas']['CurrencyResponse'][];
+            'text/json': components['schemas']['CurrencyResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    delete: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/currencies/by-ids': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['CurrencyResponse'][];
+            'application/json': components['schemas']['CurrencyResponse'][];
+            'text/json': components['schemas']['CurrencyResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/auth/register': {
     parameters: {
       query?: never;
@@ -2027,6 +2378,11 @@ export interface components {
       /** Format: date-time */
       expiresAt: string;
     };
+    CreateCurrencyRequest: {
+      code: string;
+      name: string;
+      symbol: string;
+    };
     CreateCustomerRequest: {
       name: string;
       email: string;
@@ -2046,16 +2402,31 @@ export interface components {
     CreateOrderRequest: {
       /** Format: uuid */
       customerId: string;
+      /** Format: uuid */
+      currencyId: string;
       items: components['schemas']['CreateOrderItemRequest'][];
     };
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
       name: string;
       seoDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
+    };
+    CurrenciesPageResponse: {
+      items: components['schemas']['CurrencyResponse'][];
+      /** Format: int32 */
+      totalRecords: number;
+    };
+    CurrencyResponse: {
+      /** Format: uuid */
+      id: string;
+      code: string;
+      name: string;
+      symbol: string;
+      /** Format: date-time */
+      createdAt: string;
     };
     CustomerResponse: {
       /** Format: uuid */
@@ -2140,6 +2511,7 @@ export interface components {
       number: string;
       status: components['schemas']['OrderStatus'];
       customer: null | components['schemas']['CustomerResponse'];
+      currency: null | components['schemas']['CurrencyResponse'];
       /** Format: date-time */
       createdAt: string;
       /** Format: double */
@@ -2172,9 +2544,20 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
+    };
+    ProductPriceRequest: {
+      /** Format: uuid */
+      currencyId: string;
+      /** Format: double */
+      amount: number;
+    };
+    ProductPriceResponse: {
+      /** Format: uuid */
+      currencyId: string;
+      /** Format: double */
+      amount: number;
     };
     ProductResponse: {
       /** Format: uuid */
@@ -2183,11 +2566,10 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceResponse'][];
     };
     /** @enum {unknown} */
-    ProductSortField: 'Name' | 'Type' | 'Price' | null;
+    ProductSortField: 'Name' | 'Type' | null;
     ProductsPageResponse: {
       items: components['schemas']['ProductResponse'][];
       /** Format: int32 */
@@ -2206,6 +2588,13 @@ export interface components {
     RegisterRequest: {
       email: string;
       password: string;
+    };
+    UpdateCurrencyRequest: {
+      /** Format: uuid */
+      id: string;
+      code: string;
+      name: string;
+      symbol: string;
     };
     UpdateCustomerRequest: {
       /** Format: uuid */
@@ -2238,6 +2627,8 @@ export interface components {
       id: string;
       /** Format: uuid */
       customerId: string;
+      /** Format: uuid */
+      currencyId: string;
     };
     UpdateProductRequest: {
       /** Format: uuid */
@@ -2245,16 +2636,17 @@ export interface components {
       type: components['schemas']['ProductType'];
       name: string;
       seoDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
     };
     UpdateUserProfileRequest: {
-      currency: string;
+      /** Format: uuid */
+      currencyId: null | string;
     };
     UserProfileResponse: {
-      currency: string;
+      /** Format: uuid */
+      currencyId: null | string;
     };
     ValidationProblemDetails: {
       type?: null | string;

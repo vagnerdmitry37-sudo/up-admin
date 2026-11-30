@@ -1,0 +1,10 @@
+<app-entity-edit-page
+  [ids]="ids()"
+  [copy]="copy()"
+  [api]="currenciesService.api"
+  [label]="currencyCode"
+>
+  <ng-template let-currency let-tabId="tabId" let-copyOf="copyOf">
+    <app-currency-form [currency]="currency" [copyOf]="copyOf" [tabId]="tabId" />
+  </ng-template>
+</app-entity-edit-page>

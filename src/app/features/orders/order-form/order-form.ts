@@ -8,8 +8,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { Customer, Order, OrderItem } from '@core/api/models';
+import { Currency, Customer, Order, OrderItem } from '@core/api/models';
+import { currencyList } from '@core/currency-list';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
+import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { EntityList } from '@shared/entity/entity-list/entity-list';
 import { EmptyState } from '@shared/empty-state/empty-state';
@@ -20,11 +22,12 @@ import { OrdersService } from '../orders.service';
 
 export interface OrderFormValue {
   customer: Customer;
+  currency: Currency;
 }
 
 @Component({
   selector: 'app-order-form',
-  imports: [SearchField, EntityForm, EntityList, EmptyState],
+  imports: [SearchField, SelectField, EntityForm, EntityList, EmptyState],
   templateUrl: './order-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -37,13 +40,21 @@ export class OrderForm {
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly orderItemsService = inject(OrderItemsService);
   private readonly itemList = viewChild(EntityList);
+  private readonly currencies = currencyList();
 
   protected readonly searchCustomers = inject(OrdersService).searchCustomers;
   protected readonly customerLabel = (customer: Customer) => `${customer.name} · ${customer.email}`;
   protected readonly form = this.formBuilder.group({
     customer: this.formBuilder.control<Customer | null>(null, Validators.required),
+    currency: this.formBuilder.control<Currency | null>(null, Validators.required),
   });
-  protected readonly itemColumns = orderItemColumns;
+  protected readonly currencyOptions = computed(() =>
+    this.currencies().map((currency) => ({
+      label: `${currency.code} · ${currency.name}`,
+      value: currency,
+    })),
+  );
+  protected readonly itemColumns = computed(() => orderItemColumns(this.order()?.currency?.code));
   protected readonly itemsApi = computed(() => {
     const orderId = this.order()?.id;
     return orderId ? this.orderItemsService.forOrder(orderId) : undefined;
