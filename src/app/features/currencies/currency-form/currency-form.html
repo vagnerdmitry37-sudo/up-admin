@@ -20,6 +20,14 @@
     [messages]="{ required: 'Enter a symbol.', maxlength: 'Use 5 characters or fewer.' }"
   />
 
+  <app-number-field
+    label="Exchange rate (1 base currency =)"
+    [control]="form.controls.rate"
+    [fractionDigits]="0"
+    [maxFractionDigits]="6"
+    [messages]="{ required: 'Enter a rate.', min: 'Enter a rate above 0.' }"
+  />
+
   <app-toggle-field
     label="Base currency"
     [control]="form.controls.isBase"

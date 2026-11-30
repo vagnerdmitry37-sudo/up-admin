@@ -17,6 +17,7 @@ export class CurrenciesPage {
     { header: 'Code', value: (currency) => currency.code },
     { header: 'Name', value: (currency) => currency.name },
     { header: 'Symbol', value: (currency) => currency.symbol },
+    { header: 'Rate', value: (currency) => String(currency.rate) },
     { header: 'Base', value: (currency) => (currency.isBase ? 'Base' : '') },
     { header: 'Created', value: (currency) => currency.createdAt },
   ];

@@ -59,6 +59,14 @@ export class ProductForm {
   protected readonly priceLabel = (currency: Currency) =>
     `${currency.code} ${currency.symbol}${currency.isBase ? ' (base)' : ''}`;
 
+  protected readonly calculatedPrices = computed(() =>
+    Object.fromEntries(
+      (this.product() ?? this.copyOf())?.prices
+        .filter((price) => price.isCalculated)
+        .map((price) => [price.currencyId, price.amount.toFixed(2)]) ?? [],
+    ),
+  );
+
   private productForm(currencies: Currency[]) {
     const prices = this.formBuilder.record<FormControl<number | null>>(
       Object.fromEntries(

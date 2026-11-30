@@ -14,6 +14,8 @@ import { FormField, formFieldHost } from '../form-field';
 export class NumberField {
   readonly min = input<number>();
   readonly fractionDigits = input(0);
+  readonly maxFractionDigits = input<number>();
+  readonly placeholder = input<string>();
 
   protected readonly field = inject(FormField);
 }

@@ -2592,6 +2592,8 @@ export interface components {
       code: string;
       name: string;
       symbol: string;
+      /** Format: double */
+      rate: number;
       /** @default false */
       isBase: boolean;
     };
@@ -2641,6 +2643,8 @@ export interface components {
       name: string;
       symbol: string;
       isBase: boolean;
+      /** Format: double */
+      rate: number;
       /** Format: date-time */
       createdAt: string;
     };
@@ -2789,6 +2793,7 @@ export interface components {
       currencySymbol: string;
       /** Format: double */
       amount: number;
+      isCalculated: boolean;
     };
     ProductResponse: {
       /** Format: uuid */
@@ -2826,6 +2831,8 @@ export interface components {
       code: string;
       name: string;
       symbol: string;
+      /** Format: double */
+      rate: number;
       /** @default false */
       isBase: boolean;
     };

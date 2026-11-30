@@ -23,6 +23,10 @@ The footer has two menus, both drawn by `SpeedMenu` (`shared/speed-menu`, `app-s
 - Actions that share a name but differ per page are registered by each page: Create on a list page (`EntityPage`) opens the editor, which adds a new tab; Create on the edit page (`EntityEditPage`) only adds a tab.
 - To add an action: add its name to `ActionName`, add an `app-<name>-action` in `shared/actions`, add a slot to the menu it belongs to, and register it from the page's `<page>-actions.ts` file next to the page (or in `core/` if it is app-wide).
 
+## Business logic lives in the API
+
+Calculations and business rules (prices, conversions, totals, validation beyond form fields) are done only by the API (`../UP`). The frontend shows what the API returns and never repeats or previews a calculation.
+
 ## Entity operations go only through the action menu
 
 Create, edit, save, delete and any other operation on an entity are done only through the footer action menu (`app-action-menu`, an Optimus speed dial), whose actions are registered with `ActionService.register` (`shared/actions/action.service.ts`). Do not add in-page buttons that perform these operations: not in empty states, forms, table rows or page toolbars.
@@ -126,12 +130,13 @@ To add images to an entity, give its service the three image calls (`ProductsSer
 
 ### Product prices
 
-A product has one price per currency (`prices: [{ currencyId, amount }]`). Exactly one currency is the base (`Currency.isBase`, set with the "Base currency" `ToggleField` in `CurrencyForm`, disabled on the current base because the base only moves when another currency is made base). The base price is required, the others are optional, and orders price items with the base price.
+A product has a price in every currency. Exactly one currency is the base (`Currency.isBase`, set with the "Base currency" `ToggleField` in `CurrencyForm`, disabled on the current base because the base only moves when another currency is made base). Every other currency has a `rate` (how much of it one base unit buys; the base's rate is 1, its field disabled). The API stores only the base price, which is required, and manual prices; every currency without a manual price gets `base × rate`, rounded to 2 decimals, returned with `isCalculated: true`. Orders price items with the base price.
 
 - `ProductsEditPage` loads all currencies once per visit with `ProductsService.currencies()` (an `httpResource` of `GET /api/currencies`, base first) and passes them to every `ProductForm` as `[currencies]`.
-- `ProductForm` builds its form only once currencies arrive (`form` is a `computed`, the template is inside `@if (form(); as form)`), so `EntityForm` sets the saved value against the full form. `prices` is a `FormRecord` with one number control per currency id, required only for the base, drawn as one `NumberField` per currency in `<app-form-section heading="Prices">`. With no currencies the section shows `EmptyState` and the form stays invalid.
-- `product-form-value.ts` maps a product to the form value (`toProductFormValue`, prices to a record by currency id) and back (`toCreateProductRequest` / `toUpdateProductRequest`, dropping empty amounts). `product-prices.ts` formats the list column.
-- The API refuses a missing base price (400), deleting the base currency or one used in prices (409) and moving the base to a currency some products have no price in (409); those reach the user as the usual request toast.
+- `ProductForm` builds its form only once currencies arrive (`form` is a `computed`, the template is inside `@if (form(); as form)`), so `EntityForm` sets the saved value against the full form. `prices` is a `FormRecord` with one number control per currency id, required only for the base, drawn as one `NumberField` per currency in `<app-form-section heading="Prices">`. A non-base field holds only a manual price; while empty it shows the price the API calculated (`isCalculated` prices of the loaded record, or of the copied one) as its placeholder, and clearing it goes back to the calculated price. The frontend never calculates prices: all price logic lives in the API. With no currencies the section shows `EmptyState` and the form stays invalid.
+- `product-form-value.ts` maps a product to the form value (`toProductFormValue`, manual prices to a record by currency id, calculated ones left out) and back (`toCreateProductRequest` / `toUpdateProductRequest`, dropping empty amounts). `product-prices.ts` formats the list column.
+- Adding a currency or changing a rate updates no products. Moving the base keeps every shown price: rates are entered against the current base, so the API gives each product without a manual price in the new base its converted price, keeps the old base price as a manual price and rescales all rates to the new base.
+- The API refuses a missing base price (400) and deleting the base currency or one used in manual prices (409); those reach the user as the usual request toast.
 
 ### Order items
 

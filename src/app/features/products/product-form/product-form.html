@@ -35,6 +35,7 @@
           [control]="form.controls.prices.controls[currency.id]"
           [min]="0"
           [fractionDigits]="2"
+          [placeholder]="calculatedPrices()[currency.id]"
           [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
         />
       } @empty {

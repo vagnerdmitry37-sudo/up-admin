@@ -4,7 +4,8 @@
     [formControl]="field.control()"
     mode="decimal"
     [minFractionDigits]="fractionDigits()"
-    [maxFractionDigits]="fractionDigits()"
+    [maxFractionDigits]="maxFractionDigits() ?? fractionDigits()"
+    [placeholder]="placeholder()"
     [min]="min()"
     fluid
     [invalid]="field.invalid()"

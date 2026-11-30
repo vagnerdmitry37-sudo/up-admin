@@ -25,7 +25,9 @@ export interface CompleteProductFormValue extends ProductFormValue {
 }
 
 const toPriceAmounts = (prices: ProductPrice[]): PriceAmounts =>
-  Object.fromEntries(prices.map((price) => [price.currencyId, price.amount]));
+  Object.fromEntries(
+    prices.filter((price) => !price.isCalculated).map((price) => [price.currencyId, price.amount]),
+  );
 
 const toPriceRequests = (amounts: PriceAmounts): ProductPriceRequest[] =>
   Object.entries(amounts).flatMap(([currencyId, amount]) =>
