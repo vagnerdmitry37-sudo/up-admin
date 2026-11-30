@@ -1,4 +1,4 @@
-<app-entity-form [form]="form" [value]="currency()" [copyOf]="copyValue()" [tabId]="tabId()">
+<app-entity-form [form]="form" [value]="currency()" [copyOf]="copyOf()" [tabId]="tabId()">
   <app-text-field
     label="Code"
     [control]="form.controls.code"
@@ -26,11 +26,5 @@
     [fractionDigits]="0"
     [maxFractionDigits]="6"
     [messages]="{ required: 'Enter a rate.', min: 'Enter a rate above 0.' }"
-  />
-
-  <app-toggle-field
-    label="Base currency"
-    [control]="form.controls.isBase"
-    [hint]="savedAsBase() ? 'To change it, make another currency the base.' : ''"
   />
 </app-entity-form>

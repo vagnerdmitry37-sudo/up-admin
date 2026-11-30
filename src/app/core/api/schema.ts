@@ -2316,6 +2316,82 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/currencies/base-currency': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateBaseCurrencyRequest'];
+          'text/json': components['schemas']['UpdateBaseCurrencyRequest'];
+          'application/*+json': components['schemas']['UpdateBaseCurrencyRequest'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['CurrencyResponse'];
+            'application/json': components['schemas']['CurrencyResponse'];
+            'text/json': components['schemas']['CurrencyResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/currencies/by-ids': {
     parameters: {
       query?: never;
@@ -2691,8 +2767,6 @@ export interface components {
       symbol: string;
       /** Format: double */
       rate: number;
-      /** @default false */
-      isBase: boolean;
     };
     CreateCustomerRequest: {
       name: string;
@@ -2929,6 +3003,10 @@ export interface components {
       value: components['schemas']['Theme'];
       label: string;
     };
+    UpdateBaseCurrencyRequest: {
+      /** Format: uuid */
+      currencyId: string;
+    };
     UpdateCurrencyRequest: {
       /** Format: uuid */
       id: string;
@@ -2937,8 +3015,6 @@ export interface components {
       symbol: string;
       /** Format: double */
       rate: number;
-      /** @default false */
-      isBase: boolean;
     };
     UpdateCustomerRequest: {
       /** Format: uuid */

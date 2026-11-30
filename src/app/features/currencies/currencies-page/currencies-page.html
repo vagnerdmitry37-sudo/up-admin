@@ -1,1 +1,17 @@
-<app-entity-page [api]="currenciesService.api" [columns]="columns" />
+@if (baseCurrency(); as baseCurrency) {
+  <app-entity-form [form]="form" [value]="baseCurrency" tabId="base-currency">
+    <app-select-field
+      label="Base currency"
+      [control]="form.controls.currencyId"
+      [options]="currencyOptions()"
+    />
+  </app-entity-form>
+}
+
+<app-form-section heading="Currencies">
+  <app-entity-page
+    [api]="currenciesService.api"
+    [columns]="columns"
+    (deleted)="currencies.reload()"
+  />
+</app-form-section>

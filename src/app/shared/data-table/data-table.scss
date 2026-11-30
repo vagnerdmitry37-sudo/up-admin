@@ -21,6 +21,10 @@
   }
 }
 
+tr:last-child > td {
+  border-bottom: none;
+}
+
 .end {
   text-align: end;
   white-space: nowrap;

@@ -26,6 +26,7 @@ export type Currency = Schema<'CurrencyResponse'>;
 export type CurrenciesPageResponse = Schema<'CurrenciesPageResponse'>;
 export type CreateCurrencyRequest = Schema<'CreateCurrencyRequest'>;
 export type UpdateCurrencyRequest = Schema<'UpdateCurrencyRequest'>;
+export type UpdateBaseCurrencyRequest = Schema<'UpdateBaseCurrencyRequest'>;
 export type Language = Schema<'LanguageResponse'>;
 export type LanguagesPageResponse = Schema<'LanguagesPageResponse'>;
 export type CreateLanguageRequest = Schema<'CreateLanguageRequest'>;
