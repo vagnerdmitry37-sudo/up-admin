@@ -1,0 +1,20 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Panel } from '@openng/optimus-ui/panel';
+
+@Component({
+  selector: 'app-form-section',
+  imports: [Panel],
+  template: `
+    <p-panel>
+      <ng-template #header>
+        <h3 class="heading">{{ heading() }}</h3>
+      </ng-template>
+      <ng-content />
+    </p-panel>
+  `,
+  styleUrl: './form-section.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class FormSection {
+  readonly heading = input.required<string>();
+}

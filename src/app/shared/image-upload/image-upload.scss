@@ -5,7 +5,8 @@
 
 p-fileupload {
   --p-fileupload-header-padding: 0;
-  --p-fileupload-content-padding: 1.125rem;
+  --p-fileupload-content-padding: 0;
+  --p-fileupload-border-color: transparent;
   --p-fileupload-content-gap: 0;
 }
 

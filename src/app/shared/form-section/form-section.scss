@@ -1,0 +1,20 @@
+:host {
+  display: block;
+  min-width: 0;
+  margin-bottom: 1lh;
+}
+
+p-panel {
+  --p-panel-border-color: var(--p-inputtext-border-color);
+  --p-panel-border-radius: var(--p-inputtext-border-radius);
+  --p-panel-header-padding: var(--p-iftalabel-top) var(--p-iftalabel-position-x) 0;
+  --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) var(--p-iftalabel-position-x);
+}
+
+.heading {
+  margin: 0;
+  line-height: 1;
+  font-size: var(--p-iftalabel-font-size);
+  font-weight: var(--p-iftalabel-font-weight);
+  color: var(--p-iftalabel-color);
+}

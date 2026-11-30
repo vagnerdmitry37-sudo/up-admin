@@ -17,6 +17,7 @@ import { PricesField } from '@shared/form-fields/prices-field/prices-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
+import { FormSection } from '@shared/form-section/form-section';
 import { ImageUpload, ImageWriter } from '@shared/image-upload/image-upload';
 import { ProductsService } from '../products.service';
 
@@ -30,6 +31,7 @@ export type ProductFormValue = CreateProductRequest;
     TextField,
     TextareaField,
     EntityForm,
+    FormSection,
     ImageUpload,
     EntityDraftPartDirective,
   ],

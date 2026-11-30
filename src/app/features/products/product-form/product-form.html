@@ -34,11 +34,13 @@
     }"
   />
 
-  <app-image-upload
-    [entityId]="product()?.id"
-    [savedImages]="product()?.images"
-    [writer]="imageWriter"
-    [active]="shown()"
-    [appEntityDraftPart]="imagesPart"
-  />
+  <app-form-section heading="Images">
+    <app-image-upload
+      [entityId]="product()?.id"
+      [savedImages]="product()?.images"
+      [writer]="imageWriter"
+      [active]="shown()"
+      [appEntityDraftPart]="imagesPart"
+    />
+  </app-form-section>
 </app-entity-form>

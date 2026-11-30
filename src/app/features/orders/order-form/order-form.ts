@@ -14,6 +14,7 @@ import { SearchField } from '@shared/form-fields/search-field/search-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { EntityList } from '@shared/entity/entity-list/entity-list';
+import { FormSection } from '@shared/form-section/form-section';
 import { orderItemColumns } from '../items/order-item-columns';
 import { registerOrderItemsActions } from '../items/order-items-actions';
 import { OrderItemsService } from '../items/order-items.service';
@@ -26,7 +27,7 @@ export interface OrderFormValue {
 
 @Component({
   selector: 'app-order-form',
-  imports: [SearchField, SelectField, EntityForm, EntityList],
+  imports: [SearchField, SelectField, EntityForm, EntityList, FormSection],
   templateUrl: './order-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -15,11 +15,13 @@
   />
 
   @if (itemsApi(); as itemsApi) {
-    <app-entity-list
-      [api]="itemsApi"
-      [columns]="itemColumns()"
-      entity="item"
-      [(selection)]="selection"
-    />
+    <app-form-section heading="Items">
+      <app-entity-list
+        [api]="itemsApi"
+        [columns]="itemColumns()"
+        entity="item"
+        [(selection)]="selection"
+      />
+    </app-form-section>
   }
 </app-entity-form>
