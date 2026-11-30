@@ -1,11 +1,4 @@
-<app-entity-edit-page
-  [ids]="ids()"
-  [copy]="copy()"
-  [api]="ordersService.api"
-  [toCreate]="toCreateOrder"
-  [toUpdate]="toUpdateOrder"
-  [label]="orderNumber"
->
+<app-entity-edit-page [ids]="ids()" [copy]="copy()" [api]="ordersService.api" [label]="orderNumber">
   <ng-template let-order let-tabId="tabId" let-copyOf="copyOf" let-shown="shown">
     <app-order-form [order]="order" [copyOf]="copyOf" [tabId]="tabId" [shown]="shown" />
   </ng-template>

@@ -11,23 +11,20 @@ export interface StagedImage {
 
 export type GalleryImage = Image | StagedImage;
 
-const isStaged = (image: GalleryImage): image is StagedImage => 'stagedFile' in image;
+export const isStaged = (image: GalleryImage): image is StagedImage => 'stagedFile' in image;
 
-const isSaved = (image: GalleryImage): image is Image => !isStaged(image);
+export const isSaved = (image: GalleryImage): image is Image => !isStaged(image);
 
 export interface ImageGallery {
   images: Signal<readonly GalleryImage[]>;
-  saved: Signal<readonly Image[]>;
   stagedFiles: Signal<readonly File[]>;
   selection: Signal<readonly string[]>;
-  changed: Signal<boolean>;
   stage: (files: readonly File[]) => void;
   move: (from: number, to: number) => readonly GalleryImage[];
   restore: (images: readonly GalleryImage[]) => void;
   toggle: (id: string) => void;
   remove: (ids: readonly string[]) => void;
-  orderAfterUpload: (created: readonly Image[]) => string[];
-  reset: (saved: readonly Image[]) => void;
+  revokeUnused: () => void;
   dispose: () => void;
 }
 
@@ -46,10 +43,11 @@ export const imageGallery = (savedImages: () => readonly Image[] | undefined): I
   const objectUrls = new Set<string>();
   let stagedCount = 0;
 
-  const staged = computed(() => images().filter(isStaged));
-  const saved = computed(() => images().filter(isSaved));
-  const stagedFiles = computed(() => staged().map((image) => image.stagedFile));
-  const changed = computed(() => staged().length > 0);
+  const stagedFiles = computed(() =>
+    images()
+      .filter(isStaged)
+      .map((image) => image.stagedFile),
+  );
 
   const revokeUnused = () => {
     const shownUrls = new Set(images().map((image) => image.url));
@@ -86,24 +84,6 @@ export const imageGallery = (savedImages: () => readonly Image[] | undefined): I
   const remove = (ids: readonly string[]) => {
     images.update((current) => current.filter((image) => !ids.includes(image.id)));
     selection.update((selected) => selected.filter((id) => !ids.includes(id)));
-    revokeUnused();
-  };
-
-  const orderAfterUpload = (created: readonly Image[]) => {
-    const stagedImages = staged();
-    return images().flatMap((image) => {
-      if (!isStaged(image)) {
-        return [image.id];
-      }
-      const createdImage = created[stagedImages.indexOf(image)];
-      return createdImage ? [createdImage.id] : [];
-    });
-  };
-
-  const reset = (savedList: readonly Image[]) => {
-    images.set(savedList);
-    selection.set([]);
-    revokeUnused();
   };
 
   const dispose = () => {
@@ -113,17 +93,14 @@ export const imageGallery = (savedImages: () => readonly Image[] | undefined): I
 
   return {
     images: images.asReadonly(),
-    saved,
     stagedFiles,
     selection: selection.asReadonly(),
-    changed,
     stage,
     move,
     restore,
     toggle,
     remove,
-    orderAfterUpload,
-    reset,
+    revokeUnused,
     dispose,
   };
 };

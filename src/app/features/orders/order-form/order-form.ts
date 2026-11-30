@@ -18,10 +18,6 @@ import { registerOrderItemsActions } from '../items/order-items-actions';
 import { OrderItemsService } from '../items/order-items.service';
 import { OrdersService } from '../orders.service';
 
-export interface OrderFormValue {
-  customer: Customer;
-}
-
 @Component({
   selector: 'app-order-form',
   imports: [SearchField, EntityForm, EntityList, FormSection],

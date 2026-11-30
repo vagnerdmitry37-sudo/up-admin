@@ -6,7 +6,8 @@ import {
   ProductType,
   UpdateProductRequest,
 } from '@core/api/models';
-import { EntityUpdate } from '@shared/entity/entity-edit-page/entity-edit-page-actions';
+import { EntityUpdate } from '@core/entity-api';
+import { GalleryImage } from '@shared/image-upload/image-gallery';
 
 export type PriceAmounts = Record<string, number | null>;
 
@@ -16,6 +17,7 @@ export interface ProductFormValue {
   shortDescription: string;
   seoDescription: string;
   prices: PriceAmounts;
+  images: readonly GalleryImage[];
 }
 
 export interface CompleteProductFormValue extends ProductFormValue {
@@ -36,6 +38,7 @@ export const toProductFormValue = (product: ProductDetails): ProductFormValue =>
   shortDescription: product.shortDescription,
   seoDescription: product.seoDescription,
   prices: toPriceAmounts(product.prices),
+  images: [],
 });
 
 export const toCreateProductRequest = (value: CompleteProductFormValue): CreateProductRequest => ({

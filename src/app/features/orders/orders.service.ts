@@ -7,8 +7,9 @@ import {
   Order,
   UpdateOrderRequest,
 } from '@core/api/models';
-import { entityApi } from '@core/entity-api';
+import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
 import { map } from 'rxjs';
+import { OrderFormValue, toCreateOrderRequest, toUpdateOrderRequest } from './order-form-value';
 
 const MAX_CUSTOMER_OPTIONS = 20;
 
@@ -16,12 +17,17 @@ const MAX_CUSTOMER_OPTIONS = 20;
 export class OrdersService {
   private readonly apiClient = inject(ApiClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
-
-  readonly api = entityApi<Order, CreateOrderRequest, UpdateOrderRequest>(
+  private readonly ordersApi = entityApi<Order, CreateOrderRequest, UpdateOrderRequest>(
     this.apiClient,
     `${this.apiBaseUrl}/orders`,
     'order',
   );
+
+  readonly api: EntityApi<Order, OrderFormValue, EntityUpdate<OrderFormValue>> = {
+    ...this.ordersApi,
+    create: (values) => this.ordersApi.create(values.map(toCreateOrderRequest)),
+    update: (values) => this.ordersApi.update(values.map(toUpdateOrderRequest)),
+  };
 
   searchCustomers = (query: string) =>
     this.apiClient

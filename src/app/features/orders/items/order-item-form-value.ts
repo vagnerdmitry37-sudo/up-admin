@@ -4,6 +4,7 @@ import {
   Product,
   UpdateOrderItemRequest,
 } from '@core/api/models';
+import { EntityUpdate } from '@core/entity-api';
 
 export interface OrderItemFormValue {
   product: Product | null;
@@ -46,5 +47,5 @@ export const toCreateOrderItemRequest = (
 });
 
 export const toUpdateOrderItemRequest = (
-  value: CompleteOrderItemFormValue & { id: string },
+  value: EntityUpdate<CompleteOrderItemFormValue>,
 ): UpdateOrderItemRequest => ({ id: value.id, ...toCreateOrderItemRequest(value) });

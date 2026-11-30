@@ -50,8 +50,8 @@
         [entityId]="product()?.id"
         [savedImages]="product()?.images"
         [writer]="imageWriter"
+        [control]="form.controls.images"
         [active]="shown()"
-        [appEntityDraftPart]="imagesPart"
       />
     </app-form-section>
   </app-entity-form>

@@ -1,5 +1,4 @@
 import { Signal, computed, signal } from '@angular/core';
-import { EntityPatch } from '@core/entity-api';
 import { EntityTab } from './entity-tabs';
 
 export interface EntityTabModelOptions<T> {
@@ -21,7 +20,7 @@ export interface EntityTabModel<T> {
 
 export interface SavedEntityTab<T> {
   tabId: string;
-  entity: EntityPatch<T>;
+  entity: T;
 }
 
 export const entityTabModel = <T extends { id: string }>({
@@ -100,11 +99,10 @@ export const entityTabModel = <T extends { id: string }>({
       saved.find((each) => each.tabId === tabId)?.entity;
     tabs.update((current) =>
       current.map((tab) => {
-        const saved = savedEntityOf(tab.id);
-        if (!saved) {
+        const entity = savedEntityOf(tab.id);
+        if (!entity) {
           return tab;
         }
-        const entity = { ...tab.entity, ...saved } as T;
         return { id: entity.id, label: entityLabel(entity), entity };
       }),
     );

@@ -15,9 +15,7 @@ import { parseRouteIds } from '@shared/route-ids/route-ids';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
 import { entityTabModel } from '../entity-tabs/entity-tab-model';
 import { EntityTabContext, EntityTabs } from '../entity-tabs/entity-tabs';
-import { EntityUpdate, registerEntityEditPageActions } from './entity-edit-page-actions';
-
-const asRequest = <R>(value: unknown) => value as R;
+import { registerEntityEditPageActions } from './entity-edit-page-actions';
 
 @Component({
   selector: 'app-entity-edit-page',
@@ -26,7 +24,7 @@ const asRequest = <R>(value: unknown) => value as R;
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [EntityDrafts],
 })
-export class EntityEditPage<T extends { id: string }, C, U, V> implements OnInit {
+export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly entityName = injectRouteEntity();
 
@@ -34,8 +32,6 @@ export class EntityEditPage<T extends { id: string }, C, U, V> implements OnInit
   readonly copy = input<string>();
   readonly api = input.required<EntityEditApi<T, C, U>>();
   readonly label = input.required<(entity: T) => string>();
-  readonly toCreate = input<(value: V) => C>(asRequest);
-  readonly toUpdate = input<(value: EntityUpdate<V>) => U>(asRequest);
 
   protected readonly entityTemplate =
     contentChild.required<TemplateRef<EntityTabContext<T>>>(TemplateRef);
@@ -45,11 +41,11 @@ export class EntityEditPage<T extends { id: string }, C, U, V> implements OnInit
   });
 
   constructor() {
-    registerEntityEditPageActions<T, V>({
+    registerEntityEditPageActions<T>({
       entityName: this.entityName,
       tabModel: this.tabModel,
-      create: (values) => this.api().create(values.map(this.toCreate())),
-      update: (values) => this.api().update(values.map(this.toUpdate())),
+      create: (values) => this.api().create(values as C[]),
+      update: (values) => this.api().update(values as U[]),
     });
   }
 

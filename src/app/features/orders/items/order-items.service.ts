@@ -8,8 +8,13 @@ import {
   ProductsPageResponse,
   UpdateOrderItemRequest,
 } from '@core/api/models';
-import { entityApi } from '@core/entity-api';
+import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
 import { map } from 'rxjs';
+import {
+  CompleteOrderItemFormValue,
+  toCreateOrderItemRequest,
+  toUpdateOrderItemRequest,
+} from './order-item-form-value';
 
 const MAX_PRODUCT_OPTIONS = 20;
 
@@ -18,12 +23,20 @@ export class OrderItemsService {
   private readonly apiClient = inject(ApiClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  forOrder = (orderId: string) =>
-    entityApi<OrderItem, CreateOrderItemRequest, UpdateOrderItemRequest>(
+  forOrder = (
+    orderId: string,
+  ): EntityApi<OrderItem, CompleteOrderItemFormValue, EntityUpdate<CompleteOrderItemFormValue>> => {
+    const itemsApi = entityApi<OrderItem, CreateOrderItemRequest, UpdateOrderItemRequest>(
       this.apiClient,
       `${this.apiBaseUrl}/orders/${orderId}/items`,
       'item',
     );
+    return {
+      ...itemsApi,
+      create: (values) => itemsApi.create(values.map(toCreateOrderItemRequest)),
+      update: (values) => itemsApi.update(values.map(toUpdateOrderItemRequest)),
+    };
+  };
 
   searchProducts = (query: string) =>
     this.apiClient

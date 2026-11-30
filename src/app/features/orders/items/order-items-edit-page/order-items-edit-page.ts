@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { OrderItem } from '@core/api/models';
 import { EntityEditPage } from '@shared/entity/entity-edit-page/entity-edit-page';
 import { OrderItemForm } from '../order-item-form/order-item-form';
-import { toCreateOrderItemRequest, toUpdateOrderItemRequest } from '../order-item-form-value';
 import { OrderItemsService } from '../order-items.service';
 
 @Component({
@@ -19,7 +18,5 @@ export class OrderItemsEditPage {
   private readonly orderItemsService = inject(OrderItemsService);
 
   protected readonly itemsApi = computed(() => this.orderItemsService.forOrder(this.order()));
-  protected readonly toCreateItem = toCreateOrderItemRequest;
-  protected readonly toUpdateItem = toUpdateOrderItemRequest;
   protected readonly productName = (item: OrderItem) => item.productName;
 }

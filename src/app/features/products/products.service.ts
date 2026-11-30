@@ -10,8 +10,15 @@ import {
   UpdateImageOrderRequest,
   UpdateProductRequest,
 } from '@core/api/models';
-import { entityApi } from '@core/entity-api';
+import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
+import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
 import { firstValueFrom } from 'rxjs';
+import {
+  CompleteProductFormValue,
+  ProductFormValue,
+  toCreateProductRequest,
+  toUpdateProductRequest,
+} from './product-form-value';
 
 const MAX_CURRENCIES = 200;
 
@@ -20,19 +27,61 @@ export class ProductsService {
   private readonly apiClient = inject(ApiClient);
   private readonly apiBaseUrl = inject(API_BASE_URL);
   private readonly imagesUrl = `${this.apiBaseUrl}/images`;
+  private readonly productsApi = entityApi<
+    ProductDetails,
+    CreateProductRequest,
+    UpdateProductRequest,
+    Product
+  >(this.apiClient, `${this.apiBaseUrl}/products`, 'product');
 
-  readonly api = entityApi<ProductDetails, CreateProductRequest, UpdateProductRequest, Product>(
-    this.apiClient,
-    `${this.apiBaseUrl}/products`,
-    'product',
-  );
+  readonly api: EntityApi<
+    ProductDetails,
+    CompleteProductFormValue,
+    EntityUpdate<CompleteProductFormValue>,
+    Product
+  > = {
+    ...this.productsApi,
+    create: async (values) =>
+      this.withImages(
+        await this.productsApi.create(values.map(toCreateProductRequest)),
+        (_product, index) => values[index],
+      ),
+    update: async (values) =>
+      this.withImages(
+        await this.productsApi.update(values.map(toUpdateProductRequest)),
+        (product) => values.find((value) => value.id === product.id),
+      ),
+  };
+
+  readonly imageWriter: ImageWriter = {
+    upload: (productId, files) => this.uploadImages(productId, files),
+    delete: (ids) => this.deleteImages(ids),
+    reorder: (productId, imageIds) => this.updateImageOrder(productId, imageIds),
+  };
 
   currencies = () =>
     this.apiClient.resource<CurrenciesPageResponse>(
       () => `${this.apiBaseUrl}/currencies?rows=${MAX_CURRENCIES}`,
     );
 
-  deleteImages = (ids: string[]) =>
+  private async withImages(
+    products: ProductDetails[],
+    valueOf: (product: ProductDetails, index: number) => ProductFormValue | undefined,
+  ): Promise<ProductDetails[]> {
+    const uploads = await Promise.allSettled(
+      products.map((product, index) =>
+        saveStagedImages(valueOf(product, index)?.images ?? [], product.id, this.imageWriter),
+      ),
+    );
+    return products.map((product, index) => {
+      const upload = uploads[index];
+      return upload?.status === 'fulfilled' && upload.value
+        ? { ...product, images: upload.value }
+        : product;
+    });
+  }
+
+  private readonly deleteImages = (ids: string[]) =>
     firstValueFrom(
       this.apiClient.delete<void>(this.imagesUrl, {
         params: { ids },
@@ -40,12 +89,7 @@ export class ProductsService {
       }),
     );
 
-  getImages = (productIds: string[]) =>
-    this.apiClient.get<Image[]>(this.imagesUrl, {
-      params: { entityType: 'Product', entityIds: productIds },
-    });
-
-  updateImageOrder = (productId: string, imageIds: string[]) =>
+  private readonly updateImageOrder = (productId: string, imageIds: string[]) =>
     firstValueFrom(
       this.apiClient.put<Image[]>(`${this.imagesUrl}/order`, {
         entityType: 'Product',
@@ -54,7 +98,7 @@ export class ProductsService {
       } satisfies UpdateImageOrderRequest),
     );
 
-  uploadImages(productId: string, files: File[]): Promise<Image[]> {
+  private uploadImages(productId: string, files: File[]): Promise<Image[]> {
     const form = new FormData();
     form.append('entityType', 'Product');
     form.append('entityId', productId);

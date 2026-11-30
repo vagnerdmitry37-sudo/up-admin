@@ -3,22 +3,20 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  effect,
   inject,
   input,
+  untracked,
   viewChild,
 } from '@angular/core';
 import { AppMessageService } from '@core/app-message.service';
+import { FormControl } from '@angular/forms';
 import { Image } from '@core/api/models';
 import { FileUpload } from '@openng/optimus-ui/fileupload';
 import { ActionService } from '@shared/actions/action.service';
 import { AppMotion } from '@shared/motion/motion';
-import { GalleryImage, imageGallery, savedIdsOf } from './image-gallery';
-
-export interface ImageWriter {
-  upload: (entityId: string, files: File[]) => Promise<Image[]>;
-  delete: (imageIds: string[]) => Promise<unknown>;
-  reorder: (entityId: string, imageIds: string[]) => Promise<Image[]>;
-}
+import { GalleryImage, imageGallery, isStaged, savedIdsOf } from './image-gallery';
+import { ImageWriter } from './image-writer';
 
 interface FileRejection {
   text: string;
@@ -39,6 +37,7 @@ export class ImageUpload {
   readonly entityId = input<string>();
   readonly savedImages = input<Image[]>();
   readonly writer = input.required<ImageWriter>();
+  readonly control = input.required<FormControl<readonly GalleryImage[]>>();
   readonly active = input(true);
 
   private readonly appMessageService = inject(AppMessageService);
@@ -47,10 +46,16 @@ export class ImageUpload {
   protected readonly gallery = imageGallery(this.savedImages);
   protected readonly maxFileBytes = MAX_FILE_BYTES;
 
-  readonly changed = this.gallery.changed;
-
   constructor() {
     inject(DestroyRef).onDestroy(this.gallery.dispose);
+    effect(() => {
+      const control = this.control();
+      const images = this.gallery.images();
+      untracked(() => {
+        control.setValue(images.some(isStaged) ? images : []);
+        this.gallery.revokeUnused();
+      });
+    });
     inject(ActionService).register(() =>
       this.active() && this.gallery.selection().length > 0
         ? {
@@ -101,26 +106,6 @@ export class ImageUpload {
       throw error;
     }
   }
-
-  readonly save = async (entityId: string): Promise<Image[]> => {
-    const stagedFiles = this.gallery.stagedFiles();
-    if (stagedFiles.length === 0) {
-      return [...this.gallery.saved()];
-    }
-    const savedBefore = this.gallery.saved();
-    const created = await this.writer().upload(entityId, [...stagedFiles]);
-    const order = this.gallery.orderAfterUpload(created);
-    const uploadOrder = [
-      ...savedBefore.map((image) => image.id),
-      ...created.map((image) => image.id),
-    ];
-    const saved =
-      order.join() === uploadOrder.join()
-        ? [...savedBefore, ...created]
-        : await this.writer().reorder(entityId, order);
-    this.gallery.reset(saved);
-    return saved;
-  };
 
   private readonly deleteSelected = async () => {
     const selected = this.gallery.selection();
