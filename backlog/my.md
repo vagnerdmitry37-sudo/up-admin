@@ -7,5 +7,3 @@ format mony
 two same initial request in products page
 
 currency management
-
-empty state for the table

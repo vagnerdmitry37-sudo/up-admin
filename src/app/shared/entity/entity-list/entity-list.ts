@@ -27,10 +27,5 @@ export class EntityList<T extends { id: string }> {
     () => this.requestTracker.track(this.entity(), 'list')().loading,
   );
 
-  protected readonly entityPlural = computed(() => {
-    const entity = this.entity();
-    return entity.endsWith('y') ? `${entity.slice(0, -1)}ies` : `${entity}s`;
-  });
-
   readonly reload = () => this.lazyRows.reload();
 }

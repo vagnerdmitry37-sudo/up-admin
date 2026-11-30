@@ -19,7 +19,7 @@ const routes: Routes = [
       },
       {
         path: 'items',
-        title: 'Items',
+        title: 'Order items',
         data: { entity: 'item', upQueryParams: backToOrderTabs },
         loadComponent: () =>
           import('./items/order-items-edit-page/order-items-edit-page').then(
