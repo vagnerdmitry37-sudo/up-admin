@@ -1,47 +1,58 @@
-<app-entity-form [form]="form" [value]="product()" [copyOf]="copyOf()" [tabId]="tabId()">
-  <app-select-field
-    label="Type"
-    [control]="form.controls.type"
-    [options]="productTypes()"
-    [messages]="{ required: 'Select a type.' }"
-  />
-
-  <app-number-field
-    [label]="'Price'"
-    [control]="form.controls.price"
-    [min]="0"
-    [fractionDigits]="2"
-    [messages]="{ required: 'Enter 0 or more.', min: 'Enter 0 or more.' }"
-  />
-
-  <app-text-field
-    label="Name"
-    [control]="form.controls.name"
-    [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
-  />
-
-  <app-textarea-field
-    label="Short description"
-    [control]="form.controls.shortDescription"
-    [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
-  />
-
-  <app-textarea-field
-    label="SEO description"
-    [control]="form.controls.seoDescription"
-    [messages]="{
-      required: 'Enter an SEO description.',
-      maxlength: 'Use 160 characters or fewer.',
-    }"
-  />
-
-  <app-form-section heading="Images">
-    <app-image-upload
-      [entityId]="product()?.id"
-      [savedImages]="product()?.images"
-      [writer]="imageWriter"
-      [active]="shown()"
-      [appEntityDraftPart]="imagesPart"
+@if (form(); as form) {
+  <app-entity-form [form]="form" [value]="formValue()" [copyOf]="copyValue()" [tabId]="tabId()">
+    <app-select-field
+      label="Type"
+      [control]="form.controls.type"
+      [options]="productTypes()"
+      [messages]="{ required: 'Select a type.' }"
     />
-  </app-form-section>
-</app-entity-form>
+
+    <app-text-field
+      label="Name"
+      [control]="form.controls.name"
+      [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+    />
+
+    <app-textarea-field
+      label="Short description"
+      [control]="form.controls.shortDescription"
+      [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
+    />
+
+    <app-textarea-field
+      label="SEO description"
+      [control]="form.controls.seoDescription"
+      [messages]="{
+        required: 'Enter an SEO description.',
+        maxlength: 'Use 160 characters or fewer.',
+      }"
+    />
+
+    <app-form-section heading="Prices">
+      @for (currency of currencies(); track currency.id) {
+        <app-number-field
+          [label]="priceLabel(currency)"
+          [control]="form.controls.prices.controls[currency.id]"
+          [min]="0"
+          [fractionDigits]="2"
+          [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
+        />
+      } @empty {
+        <app-empty-state
+          heading="No currencies yet"
+          message="Add a currency on the Currencies page first."
+        />
+      }
+    </app-form-section>
+
+    <app-form-section heading="Images">
+      <app-image-upload
+        [entityId]="product()?.id"
+        [savedImages]="product()?.images"
+        [writer]="imageWriter"
+        [active]="shown()"
+        [appEntityDraftPart]="imagesPart"
+      />
+    </app-form-section>
+  </app-entity-form>
+}

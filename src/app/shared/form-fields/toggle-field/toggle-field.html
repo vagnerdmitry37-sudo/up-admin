@@ -1,0 +1,9 @@
+<div class="toggle">
+  <p-toggleswitch
+    [inputId]="field.inputId"
+    [formControl]="field.control()"
+    [ariaLabelledBy]="field.labelId"
+  />
+  <label [id]="field.labelId" [for]="field.inputId">{{ field.label() }}</label>
+</div>
+<small class="hint" [id]="field.errorId">{{ hint() }}</small>

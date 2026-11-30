@@ -3,6 +3,7 @@ import { ApiClient } from '@core/api-client';
 import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateProductRequest,
+  CurrenciesPageResponse,
   Image,
   Product,
   ProductDetails,
@@ -11,6 +12,8 @@ import {
 } from '@core/api/models';
 import { entityApi } from '@core/entity-api';
 import { firstValueFrom } from 'rxjs';
+
+const MAX_CURRENCIES = 200;
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
@@ -23,6 +26,11 @@ export class ProductsService {
     `${this.apiBaseUrl}/products`,
     'product',
   );
+
+  currencies = () =>
+    this.apiClient.resource<CurrenciesPageResponse>(
+      () => `${this.apiBaseUrl}/currencies?rows=${MAX_CURRENCIES}`,
+    );
 
   deleteImages = (ids: string[]) =>
     firstValueFrom(

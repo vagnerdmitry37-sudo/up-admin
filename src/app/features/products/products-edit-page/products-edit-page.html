@@ -2,9 +2,17 @@
   [ids]="ids()"
   [copy]="copy()"
   [api]="productsService.api"
+  [toCreate]="toCreateProduct"
+  [toUpdate]="toUpdateProduct"
   [label]="productName"
 >
   <ng-template let-product let-tabId="tabId" let-copyOf="copyOf" let-shown="shown">
-    <app-product-form [product]="product" [copyOf]="copyOf" [tabId]="tabId" [shown]="shown" />
+    <app-product-form
+      [product]="product"
+      [copyOf]="copyOf"
+      [tabId]="tabId"
+      [shown]="shown"
+      [currencies]="currencies.value()?.items"
+    />
   </ng-template>
 </app-entity-edit-page>

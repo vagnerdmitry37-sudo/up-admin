@@ -2201,6 +2201,17 @@ export interface paths {
             'text/json': components['schemas']['ProblemDetails'];
           };
         };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
       };
     };
     options?: never;
@@ -2581,6 +2592,8 @@ export interface components {
       code: string;
       name: string;
       symbol: string;
+      /** @default false */
+      isBase: boolean;
     };
     CreateCustomerRequest: {
       name: string;
@@ -2612,8 +2625,7 @@ export interface components {
       type: components['schemas']['ProductType'];
       name: string;
       seoDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
     };
@@ -2628,6 +2640,7 @@ export interface components {
       code: string;
       name: string;
       symbol: string;
+      isBase: boolean;
       /** Format: date-time */
       createdAt: string;
     };
@@ -2760,9 +2773,22 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
+    };
+    ProductPriceRequest: {
+      /** Format: uuid */
+      currencyId: string;
+      /** Format: double */
+      amount: number;
+    };
+    ProductPriceResponse: {
+      /** Format: uuid */
+      currencyId: string;
+      currencyCode: string;
+      currencySymbol: string;
+      /** Format: double */
+      amount: number;
     };
     ProductResponse: {
       /** Format: uuid */
@@ -2771,8 +2797,7 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceResponse'][];
     };
     /** @enum {unknown} */
     ProductSortField: 'Name' | 'Type' | 'Price' | null;
@@ -2801,6 +2826,8 @@ export interface components {
       code: string;
       name: string;
       symbol: string;
+      /** @default false */
+      isBase: boolean;
     };
     UpdateCustomerRequest: {
       /** Format: uuid */
@@ -2847,8 +2874,7 @@ export interface components {
       type: components['schemas']['ProductType'];
       name: string;
       seoDescription: string;
-      /** Format: double */
-      price: number;
+      prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
     };

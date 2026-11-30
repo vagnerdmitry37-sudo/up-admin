@@ -1,4 +1,4 @@
-<app-entity-form [form]="form" [value]="currency()" [copyOf]="copyOf()" [tabId]="tabId()">
+<app-entity-form [form]="form" [value]="currency()" [copyOf]="copyValue()" [tabId]="tabId()">
   <app-text-field
     label="Code"
     [control]="form.controls.code"
@@ -18,5 +18,11 @@
     label="Symbol"
     [control]="form.controls.symbol"
     [messages]="{ required: 'Enter a symbol.', maxlength: 'Use 5 characters or fewer.' }"
+  />
+
+  <app-toggle-field
+    label="Base currency"
+    [control]="form.controls.isBase"
+    [hint]="savedAsBase() ? 'To change it, make another currency the base.' : ''"
   />
 </app-entity-form>

@@ -22,7 +22,7 @@ const productOptionOf = (item: OrderItem): Product => ({
   id: item.productId,
   type: item.productType,
   name: item.productName,
-  price: item.unitPrice,
+  prices: [],
   seoDescription: '',
   shortDescription: '',
 });
