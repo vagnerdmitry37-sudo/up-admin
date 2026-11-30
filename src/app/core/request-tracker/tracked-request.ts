@@ -1,6 +1,14 @@
 import { HttpErrorResponse } from '@angular/common/http';
 
-export const ENTITY_NAMES = ['product', 'order', 'customer', 'currency', 'image', 'item'] as const;
+export const ENTITY_NAMES = [
+  'product',
+  'order',
+  'customer',
+  'currency',
+  'language',
+  'image',
+  'item',
+] as const;
 
 export type EntityName = (typeof ENTITY_NAMES)[number];
 

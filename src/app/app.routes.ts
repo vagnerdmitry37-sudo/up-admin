@@ -45,6 +45,12 @@ export const routes: Routes = [
         loadChildren: () => import('@features/currencies/currencies.routes'),
       },
       {
+        path: 'languages',
+        title: 'Languages',
+        data: { entity: 'language', icon: OpenngIcons.LANGUAGE, menu: true },
+        loadChildren: () => import('@features/languages/languages.routes'),
+      },
+      {
         path: '**',
         title: 'Page not found',
         data: { icon: OpenngIcons.QUESTION_CIRCLE },

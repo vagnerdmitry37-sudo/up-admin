@@ -1,0 +1,22 @@
+<app-entity-form [form]="form" [value]="language()" [copyOf]="copyOf()" [tabId]="tabId()">
+  <app-text-field
+    label="Code"
+    [control]="form.controls.code"
+    [messages]="{
+      required: 'Enter a code.',
+      pattern: 'Use two small letters, such as en.',
+    }"
+  />
+
+  <app-text-field
+    label="Name"
+    [control]="form.controls.name"
+    [messages]="{ required: 'Enter a name.', maxlength: 'Use 100 characters or fewer.' }"
+  />
+
+  <app-text-field
+    label="Native name"
+    [control]="form.controls.nativeName"
+    [messages]="{ required: 'Enter the native name.', maxlength: 'Use 100 characters or fewer.' }"
+  />
+</app-entity-form>
