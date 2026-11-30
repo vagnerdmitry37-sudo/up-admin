@@ -47,15 +47,15 @@ All loading state comes from `RequestTracker` (`core/request-tracker/request-tra
 
 - All HTTP goes through `core/api-client.ts` (`ApiClient`); nothing else injects `HttpClient` (ESLint, specs excepted). `resource(url)` wraps `httpResource`.
 - `core/request-tracker/request-tracker.interceptor.ts` (registered first in `app.config.ts`, so it sees the outcome after auth refresh and retry) passes every request (including `httpResource`) through `RequestTracker.record(url, request)`, which only the interceptor calls: every failure is reported, but only tracked requests are counted and keep an error. A request ends when it completes, fails or is unsubscribed.
-- A request that a UI piece needs to watch is tracked: `api.get(url, { track: { entity: 'product', operation: 'list' } })`. A `TrackedRequest` (`core/request-tracker/tracked-request.ts`) is an `EntityName` (from `ENTITY_NAMES`: `'product' | 'order' | 'customer' | 'image' | 'item'`) and a `RequestOperation` (`'list' | 'get' | 'delete' | 'save'`), kept as two fields, never glued into a string; add an operation to `RequestOperation` together with the code that reads it. Every entity service tracks the same requests, because they all come from `entityApi` (see Entity API): `list`, `get`, `delete`, and `save` for both `create` and `update`, which take arrays.
+- A request that a UI piece needs to watch is tracked: `api.get(url, { track: { entity: 'product', operation: 'list' } })`. A `TrackedRequest` (`core/request-tracker/tracked-request.ts`) is an `EntityName` (from `ENTITY_NAMES`: `'product' | 'order' | 'customer' | 'currency' | 'image' | 'item'`) and a `RequestOperation` (`'list' | 'get' | 'delete' | 'save'`), kept as two fields, never glued into a string; add an operation to `RequestOperation` together with the code that reads it. Every entity service tracks the same requests, because they all come from `entityApi` (see Entity API): `list`, `get`, `delete`, and `save` for both `create` and `update`, which take arrays.
 - Each tracked request is `loading` while running, then `succeeded` or `failed`. A cancelled request (unsubscribed, for example after leaving the page) is not an outcome: it only stops counting and keeps the previous one. A new request with the same entity and operation clears its previous error.
 - Read it only with `requestTracker.track(entity, operation)`, which returns `Signal<RequestState>`: `{ loading: boolean, error: HttpErrorResponse | null }`, read inside a `computed`, template or `effect`. `error` is the latest failed run of that request, or `null`. Untracked requests are never counted. A watcher of several requests (the navigation ring) builds their `track` signals once in a field and combines them. HTTP codes are not separate statuses: they are read from the error.
 
-## Entity features are mirrors: orders, products, customers
+## Entity features are mirrors: orders, products, customers, currencies
 
-`src/app/features/orders`, `src/app/features/products` and `src/app/features/customers` are the same feature built for three entities, on the shared components in `shared/entity`. They must stay structurally identical. Any change to one of them is applied to all three in the same change, unless the entity truly cannot support it; in that case say so explicitly to the user instead of silently diverging.
+`src/app/features/orders`, `src/app/features/products`, `src/app/features/customers` and `src/app/features/currencies` are the same feature built for four entities, on the shared components in `shared/entity`. They must stay structurally identical. Any change to one of them is applied to all four in the same change, unless the entity truly cannot support it; in that case say so explicitly to the user instead of silently diverging.
 
-### Shared shape (`<entity>` = order | product | customer)
+### Shared shape (`<entity>` = order | product | customer | currency; the plural of currency is currencies)
 
 | Piece        | Location               | Convention                                                                                                                                                                                                                                                                                                                                                                                                |
 | ------------ | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -76,9 +76,9 @@ Selected IDs travel as the `ids` query param (`/products/editor?ids=1,2`), bound
 ### Developer steps for any change touching one entity feature
 
 1. Make the change in the entity you were asked about.
-2. Apply the equivalent change to the other two entities: routes, list page, edit page, service, form, templates, styles.
+2. Apply the equivalent change to the other three entities: routes, list page, edit page, service, form, templates, styles.
 3. Keep names parallel (`CustomersPage` / `CustomersEditPage`, `productName` / `orderNumber` / `customerName`, and so on).
-4. Search all three features for the old name, path or pattern to confirm nothing was left behind.
+4. Search all four features for the old name, path or pattern to confirm nothing was left behind.
 5. Report which entity could not follow and why, if any.
 
 ### Known gaps between the three (close them, do not copy them)
@@ -87,7 +87,7 @@ Selected IDs travel as the `ids` query param (`/products/editor?ids=1,2`), bound
 
 ### Entity API
 
-Products, orders, customers and order items have one API shape, on the server and here: `list(first, rows)` → `{ items, totalRecords }`, `get(ids)` (`by-ids`), `create(requests[])` and `update(requests[])` returning the saved records, and `delete(ids)`. `entityApi(apiClient, url, entity)` (`core/entity-api.ts`) builds all five on `ApiClient` with tracking, so services never write them by hand. `EntityApi<T, C, U, L>` is split for the pages that use it: `EntityListApi` (`list`, `delete`) for lists and `EntityEditApi` (`get`, `create`, `update`) for editors. `EntityPatch<T>` (also there) is what `create` and `update` return.
+Products, orders, customers, currencies and order items have one API shape, on the server and here: `list(first, rows)` → `{ items, totalRecords }`, `get(ids)` (`by-ids`), `create(requests[])` and `update(requests[])` returning the saved records, and `delete(ids)`. `entityApi(apiClient, url, entity)` (`core/entity-api.ts`) builds all five on `ApiClient` with tracking, so services never write them by hand. `EntityApi<T, C, U, L>` is split for the pages that use it: `EntityListApi` (`list`, `delete`) for lists and `EntityEditApi` (`get`, `create`, `update`) for editors. `EntityPatch<T>` (also there) is what `create` and `update` return.
 
 ### List page logic lives in `EntityPage`
 
