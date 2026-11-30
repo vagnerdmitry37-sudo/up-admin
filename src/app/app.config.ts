@@ -14,6 +14,7 @@ import { requestTrackerInterceptor } from '@core/request-tracker/request-tracker
 import { provideBackAction } from '@core/back-action';
 import { NoirPreset } from '@core/noir-preset';
 import { SessionService } from '@core/session.service';
+import { DARK_THEME_CLASS, provideTheme } from '@core/theme';
 import { MessageService } from '@openng/optimus-ui/api';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import { routes } from './app.routes';
@@ -25,7 +26,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     provideHttpClient(withInterceptors([requestTrackerInterceptor, authInterceptor])),
-    provideOptimus({ theme: { preset: NoirPreset } }),
+    provideOptimus({
+      theme: { preset: NoirPreset, options: { darkModeSelector: `.${DARK_THEME_CLASS}` } },
+    }),
+    provideTheme(),
     MessageService,
     provideBackAction(),
     provideAppInitializer(() => inject(SessionService).restore()),

@@ -10,7 +10,7 @@ interface ControlState {
 
 let nextId = 0;
 
-@Directive({ selector: '[appFormField]' })
+@Directive({ selector: '[appFormField]', host: { class: 'app-form-field' } })
 export class FormField {
   readonly label = input.required<string>();
   readonly control = input.required<FormControl<unknown>>();

@@ -9,6 +9,10 @@ p-panel {
   --p-panel-border-radius: var(--p-inputtext-border-radius);
   --p-panel-header-padding: var(--p-iftalabel-top) var(--p-iftalabel-position-x) 0;
   --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) var(--p-iftalabel-position-x);
+
+  &:has(.p-panel-content > .app-form-field:last-child) {
+    --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) 0;
+  }
 }
 
 .heading {

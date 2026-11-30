@@ -51,6 +51,13 @@ export const routes: Routes = [
         loadChildren: () => import('@features/languages/languages.routes'),
       },
       {
+        path: 'settings',
+        title: 'Settings',
+        data: { icon: OpenngIcons.COG, menu: true },
+        loadComponent: () =>
+          import('@features/settings/settings-page/settings-page').then((m) => m.SettingsPage),
+      },
+      {
         path: '**',
         title: 'Page not found',
         data: { icon: OpenngIcons.QUESTION_CIRCLE },

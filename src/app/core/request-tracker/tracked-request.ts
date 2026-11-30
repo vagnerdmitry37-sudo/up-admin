@@ -6,6 +6,7 @@ export const ENTITY_NAMES = [
   'customer',
   'currency',
   'language',
+  'setting',
   'image',
   'item',
 ] as const;
