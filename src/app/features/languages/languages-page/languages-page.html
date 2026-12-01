@@ -1,1 +1,17 @@
-<app-entity-page [api]="languagesService.api" [columns]="columns" />
+@if (defaultLanguage(); as defaultLanguage) {
+  <app-entity-form [form]="form" [value]="defaultLanguage" tabId="default-language">
+    <app-select-field
+      label="Default language"
+      [control]="form.controls.languageId"
+      [options]="languageOptions()"
+    />
+  </app-entity-form>
+}
+
+<app-form-section heading="Languages">
+  <app-entity-page
+    [api]="languagesService.api"
+    [columns]="columns"
+    (deleted)="languages.reload()"
+  />
+</app-form-section>

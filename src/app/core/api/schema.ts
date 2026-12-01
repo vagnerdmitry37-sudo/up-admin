@@ -1358,8 +1358,106 @@ export interface paths {
             'text/json': components['schemas']['ProblemDetails'];
           };
         };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
       };
     };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/languages/default-language': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateDefaultLanguageRequest'];
+          'text/json': components['schemas']['UpdateDefaultLanguageRequest'];
+          'application/*+json': components['schemas']['UpdateDefaultLanguageRequest'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['LanguageResponse'];
+            'application/json': components['schemas']['LanguageResponse'];
+            'text/json': components['schemas']['LanguageResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -2801,6 +2899,7 @@ export interface components {
       prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
+      translations?: components['schemas']['ProductTranslationRequest'][];
     };
     CurrenciesPageResponse: {
       items: components['schemas']['CurrencyResponse'][];
@@ -2870,6 +2969,7 @@ export interface components {
       code: string;
       name: string;
       nativeName: string;
+      isDefault: boolean;
       /** Format: date-time */
       createdAt: string;
     };
@@ -2949,6 +3049,7 @@ export interface components {
       seoDescription: string;
       shortDescription: string;
       prices: components['schemas']['ProductPriceResponse'][];
+      translations: components['schemas']['ProductTranslationResponse'][];
       images: components['schemas']['ImageResponse'][];
     };
     ProductPriceRequest: {
@@ -2981,6 +3082,22 @@ export interface components {
       items: components['schemas']['ProductResponse'][];
       /** Format: int32 */
       totalRecords: number;
+    };
+    ProductTranslationRequest: {
+      /** Format: uuid */
+      languageId: string;
+      name: string;
+      seoDescription: string;
+      /** @default  */
+      shortDescription: string;
+    };
+    ProductTranslationResponse: {
+      /** Format: uuid */
+      languageId: string;
+      languageCode: string;
+      name: string;
+      shortDescription: string;
+      seoDescription: string;
     };
     /** @enum {unknown} */
     ProductType: 'GroupExcursion' | 'IndividualExcursion' | 'IndividualTransfer' | 'GroupTransfer';
@@ -3023,6 +3140,10 @@ export interface components {
       email: string;
       phone: string;
     };
+    UpdateDefaultLanguageRequest: {
+      /** Format: uuid */
+      languageId: string;
+    };
     UpdateImageOrderRequest: {
       entityType: components['schemas']['ImageEntityType'];
       /** Format: uuid */
@@ -3064,6 +3185,7 @@ export interface components {
       prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
+      translations?: components['schemas']['ProductTranslationRequest'][];
     };
     UpdateUserSettingsRequest: {
       theme: components['schemas']['Theme'];

@@ -7,26 +7,38 @@
       [messages]="{ required: 'Select a type.' }"
     />
 
-    <app-text-field
-      label="Name"
-      [control]="form.controls.name"
-      [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
-    />
+    <app-form-section heading="Texts">
+      @if (languageOptions().length > 0) {
+        <app-select-field
+          label="Language"
+          [control]="textsLanguage()"
+          [options]="languageOptions()"
+        />
+      }
 
-    <app-textarea-field
-      label="Short description"
-      [control]="form.controls.shortDescription"
-      [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
-    />
+      @if (texts(); as texts) {
+        <app-text-field
+          label="Name"
+          [control]="texts.controls.name"
+          [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+        />
 
-    <app-textarea-field
-      label="SEO description"
-      [control]="form.controls.seoDescription"
-      [messages]="{
-        required: 'Enter an SEO description.',
-        maxlength: 'Use 160 characters or fewer.',
-      }"
-    />
+        <app-textarea-field
+          label="Short description"
+          [control]="texts.controls.shortDescription"
+          [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
+        />
+
+        <app-textarea-field
+          label="SEO description"
+          [control]="texts.controls.seoDescription"
+          [messages]="{
+            required: 'Enter an SEO description.',
+            maxlength: 'Use 160 characters or fewer.',
+          }"
+        />
+      }
+    </app-form-section>
 
     <app-form-section heading="Prices">
       @for (currency of currencies(); track currency.id) {

@@ -16,5 +16,6 @@ export class ProductsEditPage {
 
   protected readonly productsService = inject(ProductsService);
   protected readonly currencies = this.productsService.currencies();
+  protected readonly languages = this.productsService.languages();
   protected readonly productName = (product: ProductDetails) => product.name;
 }

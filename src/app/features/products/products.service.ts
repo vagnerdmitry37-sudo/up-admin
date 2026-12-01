@@ -5,6 +5,7 @@ import {
   CreateProductRequest,
   CurrenciesPageResponse,
   Image,
+  LanguagesPageResponse,
   Product,
   ProductDetails,
   UpdateImageOrderRequest,
@@ -21,6 +22,7 @@ import {
 } from './product-form-value';
 
 const MAX_CURRENCIES = 200;
+const MAX_LANGUAGES = 100;
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
@@ -62,6 +64,11 @@ export class ProductsService {
   currencies = () =>
     this.apiClient.resource<CurrenciesPageResponse>(
       () => `${this.apiBaseUrl}/currencies?rows=${MAX_CURRENCIES}`,
+    );
+
+  languages = () =>
+    this.apiClient.resource<LanguagesPageResponse>(
+      () => `${this.apiBaseUrl}/languages?rows=${MAX_LANGUAGES}`,
     );
 
   private async withImages(

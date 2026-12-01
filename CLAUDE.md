@@ -87,7 +87,7 @@ Selected IDs travel as the `ids` query param (`/products/editor?ids=1,2`), bound
 
 ### Known gaps between the three (close them, do not copy them)
 
-- None open. Intended differences: only products have images and only orders have items, so only the products and orders edit pages take `let-shown="shown"` from the tab context and pass it to their form (for `ImageUpload`'s `active` and the item actions); only orders have the `editor/items` child route and the `items/` subfolder; only the currencies list page has more than `<app-entity-page>` (the base currency select and its Save, see Product prices).
+- None open. Intended differences: only products have images and only orders have items, so only the products and orders edit pages take `let-shown="shown"` from the tab context and pass it to their form (for `ImageUpload`'s `active` and the item actions); only orders have the `editor/items` child route and the `items/` subfolder; only the currencies and languages list pages have more than `<app-entity-page>` (the base currency and default language selects and their Save, see Product prices and Product translations).
 
 ### Entity API
 
@@ -137,6 +137,14 @@ A product has a price in every currency. Exactly one currency is the base (`Curr
 - `product-form-value.ts` maps a product to the form value (`toProductFormValue`, manual prices to a record by currency id, calculated ones left out) and back (`toCreateProductRequest` / `toUpdateProductRequest`, dropping empty amounts). `product-prices.ts` formats the list column.
 - Adding a currency or changing a rate updates no products. Moving the base keeps every shown price: rates are entered against the current base, so the API gives each product without a manual price in the new base its converted price, keeps the old base price as a manual price and rescales all rates to the new base.
 - The API refuses a missing base price (400) and deleting the base currency or one used in manual prices (409); those reach the user as the usual request toast.
+
+### Product translations
+
+A product's name, short description and SEO description exist in every language. Exactly one language is the default (`Language.isDefault`): the product's own `name`, `shortDescription` and `seoDescription` are its default-language text, and every other language has an optional translation (`ProductDetails.translations`, one per `languageId`). The first language created becomes the default; after that it moves only through `PUT /api/languages/default-language` (`{ languageId }`, `LanguagesService.updateDefaultLanguage`, tracked language `save`), which swaps each product's texts and is refused (409) while any product has no translation in the new language. The Languages list page shows a "Default language" `SelectField` above the table, built and saved like the base currency select (`languages-page-actions.ts`).
+
+- `ProductsEditPage` loads all languages once per visit with `ProductsService.languages()` (default first) and passes them to every `ProductForm` as `[languages]`; the form is built once both currencies and languages arrive.
+- `ProductForm` draws the texts in `<app-form-section heading="Texts">`: a Language select at the top (a control outside the form, so choosing a language is not a change), then Name, Short description and SEO description of the chosen language. The default language shows the form's own fields; every other language shows its group in the `translations` `FormRecord`. A translation is optional: while all three fields are empty it is not sent; once any is filled, name and SEO description are required (`requiresNameAndSeoWhenTranslated`).
+- `product-form-value.ts` maps `translations` to a record by language id and back, sending only translations with text. Update replaces the whole set, so clearing all fields of a language removes its translation.
 
 ### Order items
 
