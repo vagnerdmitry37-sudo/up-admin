@@ -39,15 +39,22 @@
 }
 
 .content {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
   width: 100%;
   max-width: var(--app-page-max-width);
   margin: 0 auto;
+}
+
+.scroll {
+  height: 100%;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
   padding: var(--app-page-gutter-y) var(--app-page-gutter-x);
 }
 

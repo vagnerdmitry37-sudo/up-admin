@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { SessionService } from '@core/session.service';
+import { ScrollPanel } from '@openng/optimus-ui/scrollpanel';
 import { Toast } from '@openng/optimus-ui/toast';
 import { Toolbar } from '@openng/optimus-ui/toolbar';
 import { NavMenu } from './nav-menu/nav-menu';
@@ -8,7 +9,7 @@ import { ActionMenu } from './action-menu/action-menu';
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, Toolbar, NavMenu, Toast, ActionMenu],
+  imports: [RouterOutlet, ScrollPanel, Toolbar, NavMenu, Toast, ActionMenu],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
