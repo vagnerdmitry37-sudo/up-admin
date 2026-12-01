@@ -1,16 +1,36 @@
-<button
-  type="button"
-  pButton
-  pRipple
-  severity="secondary"
-  [rounded]="true"
-  size="small"
-  [disabled]="disabled()"
-  [attr.aria-label]="label()"
-  (click)="pressed.emit()"
->
-  @for (shown of [{ icon: icon() }]; track shown.icon) {
-    <span pButtonIcon [class]="shown.icon" [appMotion]="iconMotion()"></span>
-  }
-</button>
+@if (link() === undefined) {
+  <button
+    type="button"
+    pButton
+    pRipple
+    severity="secondary"
+    [rounded]="true"
+    size="small"
+    [disabled]="disabled()"
+    [attr.aria-label]="label()"
+    (click)="pressed.emit()"
+  >
+    @for (shown of [{ icon: icon() }]; track shown.icon) {
+      <span pButtonIcon [class]="shown.icon" [appMotion]="iconMotion()"></span>
+    }
+  </button>
+} @else {
+  <a
+    class="link"
+    pButton
+    pRipple
+    severity="secondary"
+    [rounded]="true"
+    size="small"
+    [routerLink]="disabled() ? null : link()"
+    [class.p-disabled]="disabled()"
+    [attr.aria-disabled]="disabled()"
+    [attr.tabindex]="disabled() ? -1 : null"
+    [attr.aria-label]="label()"
+  >
+    @for (shown of [{ icon: icon() }]; track shown.icon) {
+      <span pButtonIcon [class]="shown.icon" [appMotion]="iconMotion()"></span>
+    }
+  </a>
+}
 <ng-content />

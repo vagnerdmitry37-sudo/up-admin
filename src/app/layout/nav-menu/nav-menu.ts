@@ -31,7 +31,7 @@ interface ActionSlot extends MenuItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavMenu {
-  private readonly actions = inject(ActionService).actions;
+  protected readonly actions = inject(ActionService).actions;
   private readonly router = inject(Router);
   private readonly requestTracker = inject(RequestTracker);
 
@@ -65,7 +65,6 @@ export class NavMenu {
 
   private readonly current = currentItem(this.router, this.items);
 
-  protected readonly actionOf = (name: ActionName) => this.actions()[name];
   protected readonly icon = computed(() => {
     const currentItemIcon = this.current()?.icon || OpenngIcons.QUESTION_CIRCLE;
     return this.open() ? OpenngIcons.TIMES : currentItemIcon;

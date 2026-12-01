@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { OpenngIcons } from '@openng/optimus-ui/api';
-import { Action } from '@shared/actions/action.service';
+import { RunAction } from '@shared/actions/action.service';
 import { ImmediateAction } from '@shared/actions/immediate-action/immediate-action';
 
 @Component({
@@ -10,7 +10,7 @@ import { ImmediateAction } from '@shared/actions/immediate-action/immediate-acti
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BackAction {
-  readonly action = input.required<Action>();
+  readonly action = input.required<RunAction>();
 
   protected readonly label = 'Back';
   protected readonly icon = OpenngIcons.ARROW_LEFT;

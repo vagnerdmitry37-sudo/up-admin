@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { OpenngIcons } from '@openng/optimus-ui/api';
-import { Action } from '@shared/actions/action.service';
+import { RunAction } from '@shared/actions/action.service';
 import { ConfirmedAction } from '@shared/actions/confirmed-action/confirmed-action';
 
 @Component({
@@ -10,7 +10,7 @@ import { ConfirmedAction } from '@shared/actions/confirmed-action/confirmed-acti
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DeleteAction {
-  readonly action = input.required<Action>();
+  readonly action = input.required<RunAction>();
 
   protected readonly label = 'Delete';
   protected readonly icon = OpenngIcons.TRASH;

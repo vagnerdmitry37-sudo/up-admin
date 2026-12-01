@@ -9,10 +9,9 @@
   (pressed)="menu.toggle($event)"
 >
   <ng-template #item let-slot>
-    @let action = actionOf(slot.name);
-    @if (action) {
-      @switch (slot.name) {
-        @case ('back') {
+    @switch (slot.name) {
+      @case ('back') {
+        @if (actions().back; as action) {
           <app-back-action [action]="action" />
         }
       }

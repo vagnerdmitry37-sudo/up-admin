@@ -2,5 +2,6 @@
   [label]="label()"
   [icon]="icon()"
   [disabled]="action().disabled?.() ?? false"
-  (pressed)="handleClick()"
+  [link]="link()"
+  (pressed)="run()"
 />

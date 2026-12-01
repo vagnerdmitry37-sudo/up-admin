@@ -1,15 +1,29 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
+import { UrlTree } from '@angular/router';
 import { TrackedRequest } from '@core/request-tracker/tracked-request';
 
-export type ActionName = 'create' | 'edit' | 'save' | 'delete' | 'back';
-
-export interface Action {
+export interface RunAction {
   run: () => unknown;
   disabled?: () => boolean;
   request?: TrackedRequest;
 }
 
-export type Actions = Partial<Record<ActionName, Action | null>>;
+export interface LinkAction {
+  link: () => UrlTree | null;
+  disabled?: () => boolean;
+}
+
+export type Action = RunAction | LinkAction;
+
+export interface Actions {
+  create?: LinkAction | null;
+  edit?: LinkAction | null;
+  save?: RunAction | null;
+  delete?: RunAction | null;
+  back?: RunAction | null;
+}
+
+export type ActionName = keyof Actions;
 
 export type ActionLayer = () => Actions;
 

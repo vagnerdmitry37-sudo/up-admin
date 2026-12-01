@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ActionButton } from '@shared/actions/action-button/action-button';
 import { Action } from '@shared/actions/action.service';
 
@@ -13,5 +13,13 @@ export class ImmediateAction {
   readonly icon = input.required<string>();
   readonly action = input.required<Action>();
 
-  protected readonly handleClick = () => this.action().run();
+  protected readonly link = computed(() => {
+    const action = this.action();
+    return 'link' in action ? action.link() : undefined;
+  });
+
+  protected readonly run = () => {
+    const action = this.action();
+    return 'run' in action ? action.run() : undefined;
+  };
 }

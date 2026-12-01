@@ -52,31 +52,31 @@ describe('registerEntityPageActions', () => {
     actionService = TestBed.inject(ActionService);
   });
 
-  it('opens an empty editor on Create when nothing is selected', async () => {
-    await actionService.actions().create?.run();
+  const linkOf = (name: 'create' | 'edit') => {
+    const link = actionService.actions()[name]?.link();
+    return link ? router.serializeUrl(link) : link;
+  };
 
-    expect(router.url).toBe('/products/editor');
+  it('links Create to an empty editor when nothing is selected', () => {
+    expect(linkOf('create')).toBe('/products/editor');
   });
 
-  it('opens a copy of the selected record on Create', async () => {
+  it('links Create to a copy of the selected record', () => {
     listPage.selectedId.set('1');
 
-    await actionService.actions().create?.run();
-
-    expect(router.url).toBe('/products/editor?copy=1');
+    expect(linkOf('create')).toBe('/products/editor?copy=1');
   });
 
-  it('disables Edit and Delete while nothing is selected, and Edit opens the selected record', async () => {
+  it('disables Edit and Delete while nothing is selected, and links Edit to the selected record', () => {
     const { edit, delete: remove } = actionService.actions();
     expect(edit?.disabled?.()).toBe(true);
     expect(remove?.disabled?.()).toBe(true);
+    expect(linkOf('edit')).toBeNull();
 
     listPage.selectedId.set('1');
     expect(edit?.disabled?.()).toBe(false);
     expect(remove?.disabled?.()).toBe(false);
-
-    await edit?.run();
-    expect(router.url).toBe('/products/editor?id=1');
+    expect(linkOf('edit')).toBe('/products/editor?id=1');
   });
 
   it('deletes the selected record, then runs afterDelete', async () => {

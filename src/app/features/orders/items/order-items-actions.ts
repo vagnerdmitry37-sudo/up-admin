@@ -22,20 +22,20 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
   const cannotEdit = computed(() => cannotCreate() || nothingSelected());
   const cannotDelete = computed(() => orderUnsaved() || nothingSelected());
 
-  const openItemEditor = (itemQueryParams: Record<string, string> = {}) =>
-    router.navigate(['items'], {
+  const itemEditorLink = (itemQueryParams: Record<string, string> = {}) =>
+    router.createUrlTree(['items'], {
       relativeTo: route.parent,
       queryParams: { order: options.orderId(), ...itemQueryParams },
     });
 
-  const createOrCopy = () => {
+  const createOrCopyLink = () => {
     const id = options.selectedId();
-    return openItemEditor(id ? { copy: id } : {});
+    return itemEditorLink(id ? { copy: id } : {});
   };
 
-  const editSelected = () => {
+  const editSelectedLink = () => {
     const id = options.selectedId();
-    return id ? openItemEditor({ id }) : undefined;
+    return id ? itemEditorLink({ id }) : null;
   };
 
   const deleteSelected = async () => {
@@ -48,8 +48,8 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
   };
 
   inject(ActionService).register(() => ({
-    create: { run: createOrCopy, disabled: cannotCreate },
-    edit: { run: editSelected, disabled: cannotEdit },
+    create: { link: createOrCopyLink, disabled: cannotCreate },
+    edit: { link: editSelectedLink, disabled: cannotEdit },
     delete: {
       run: deleteSelected,
       disabled: cannotDelete,

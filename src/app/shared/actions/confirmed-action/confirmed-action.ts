@@ -10,7 +10,7 @@ import {
 import { RequestTracker } from '@core/request-tracker/request-tracker';
 import { RequestState } from '@core/request-tracker/tracked-request';
 import { ActionButton } from '@shared/actions/action-button/action-button';
-import { Action } from '@shared/actions/action.service';
+import { RunAction } from '@shared/actions/action.service';
 import { ButtonRing } from '@shared/button-ring/button-ring';
 import { Hold } from '@shared/hold/hold';
 import { HoldRing } from '@shared/hold-ring/hold-ring';
@@ -30,7 +30,7 @@ const IDLE: RequestState = { loading: false, error: null };
 export class ConfirmedAction {
   readonly label = input.required<string>();
   readonly icon = input.required<string>();
-  readonly action = input.required<Action>();
+  readonly action = input.required<RunAction>();
   readonly holdDuration = input(HOLD_MS);
 
   private readonly requestTracker = inject(RequestTracker);

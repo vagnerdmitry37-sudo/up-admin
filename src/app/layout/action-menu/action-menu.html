@@ -8,19 +8,24 @@
   (pressed)="toggle()"
 >
   <ng-template #item let-slot>
-    @let action = actionOf(slot.name);
-    @if (action) {
-      @switch (slot.name) {
-        @case ('create') {
+    @switch (slot.name) {
+      @case ('create') {
+        @if (actions().create; as action) {
           <app-create-action [action]="action" />
         }
-        @case ('edit') {
+      }
+      @case ('edit') {
+        @if (actions().edit; as action) {
           <app-edit-action [action]="action" />
         }
-        @case ('delete') {
+      }
+      @case ('delete') {
+        @if (actions().delete; as action) {
           <app-delete-action [action]="action" />
         }
-        @case ('save') {
+      }
+      @case ('save') {
+        @if (actions().save; as action) {
           <app-save-action [action]="action" />
         }
       }

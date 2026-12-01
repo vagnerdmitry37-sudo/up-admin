@@ -18,7 +18,7 @@ interface ActionSlot extends MenuItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActionMenu {
-  private readonly actions = inject(ActionService).actions;
+  protected readonly actions = inject(ActionService).actions;
 
   protected readonly openIcon = OpenngIcons.PLUS;
   protected readonly closeIcon = OpenngIcons.TIMES;
@@ -30,8 +30,6 @@ export class ActionMenu {
     { name: 'save' },
     { name: 'delete' },
   ];
-
-  protected readonly actionOf = (name: ActionName) => this.actions()[name];
 
   protected readonly toggle = () => this.actionsVisible.update((visible) => !visible);
 }
