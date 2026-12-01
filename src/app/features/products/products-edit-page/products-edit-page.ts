@@ -17,9 +17,9 @@ export class ProductsEditPage {
   protected readonly productsService = inject(ProductsService);
   protected readonly currencies = this.productsService.currencies();
   protected readonly languages = this.productsService.languages();
-  private readonly defaultLanguageId = computed(
-    () => this.languages.value()?.items.find((language) => language.isDefault)?.id ?? '',
+  private readonly defaultLanguageCode = computed(
+    () => this.languages.value()?.items.find((language) => language.isDefault)?.code ?? '',
   );
   protected readonly productName = (product: ProductDetails) =>
-    product.name[this.defaultLanguageId()] ?? '';
+    product.name[this.defaultLanguageCode()] ?? '';
 }

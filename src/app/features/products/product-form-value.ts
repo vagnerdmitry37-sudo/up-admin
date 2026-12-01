@@ -55,15 +55,15 @@ const toPriceRequests = (amounts: PriceAmounts): ProductPriceRequest[] =>
 const toProductTexts = (product: ProductDetails): ProductTexts => {
   const { from, to } = product.individualTransfer ?? EMPTY_INDIVIDUAL_TRANSFER;
   const localizedTexts = [product.name, product.shortDescription, product.seoDescription, from, to];
-  const languageIds = new Set(localizedTexts.flatMap((text) => Object.keys(text)));
+  const languageCodes = new Set(localizedTexts.flatMap((text) => Object.keys(text)));
   return Object.fromEntries(
-    [...languageIds].map((languageId) => [
-      languageId,
+    [...languageCodes].map((languageCode) => [
+      languageCode,
       {
-        name: product.name[languageId] ?? '',
-        shortDescription: product.shortDescription[languageId] ?? '',
-        seoDescription: product.seoDescription[languageId] ?? '',
-        individualTransfer: { from: from[languageId] ?? '', to: to[languageId] ?? '' },
+        name: product.name[languageCode] ?? '',
+        shortDescription: product.shortDescription[languageCode] ?? '',
+        seoDescription: product.seoDescription[languageCode] ?? '',
+        individualTransfer: { from: from[languageCode] ?? '', to: to[languageCode] ?? '' },
       },
     ]),
   );
@@ -74,9 +74,9 @@ const toLocalizedText = (
   textOf: (languageTexts: ProductLanguageTexts) => string,
 ): LocalizedText =>
   Object.fromEntries(
-    Object.entries(texts).flatMap(([languageId, languageTexts]) => {
+    Object.entries(texts).flatMap(([languageCode, languageTexts]) => {
       const text = textOf(languageTexts);
-      return text ? [[languageId, text]] : [];
+      return text ? [[languageCode, text]] : [];
     }),
   );
 

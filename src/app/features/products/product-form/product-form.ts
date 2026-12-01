@@ -55,11 +55,11 @@ const setRequired = (field: FormControl<string>, required: boolean) => {
 };
 
 const requiresTextsInUsedLanguages =
-  (defaultLanguageId: string | undefined): ValidatorFn =>
+  (defaultLanguageCode: string | undefined): ValidatorFn =>
   (control) => {
     const form = control as ProductTextsForm;
     const isIndividualTransfer = form.controls.type.value === INDIVIDUAL_TRANSFER;
-    for (const [languageId, texts] of Object.entries(form.controls.texts.controls)) {
+    for (const [languageCode, texts] of Object.entries(form.controls.texts.controls)) {
       const { name, shortDescription, seoDescription, individualTransfer } = texts.controls;
       const typeFields = Object.values(individualTransfer.controls);
       const shownFields = [
@@ -69,7 +69,7 @@ const requiresTextsInUsedLanguages =
         ...(isIndividualTransfer ? typeFields : []),
       ];
       const used =
-        languageId === defaultLanguageId || shownFields.some((field) => field.value !== '');
+        languageCode === defaultLanguageCode || shownFields.some((field) => field.value !== '');
       for (const field of [name, seoDescription]) {
         setRequired(field, used);
       }
@@ -125,20 +125,20 @@ export class ProductForm {
   protected readonly languageOptions = computed(() =>
     (this.languages() ?? []).map((language) => ({
       label: `${language.code} · ${language.name}${language.isDefault ? ' (default)' : ''}`,
-      value: language.id,
+      value: language.code,
     })),
   );
   protected readonly textsLanguage = computed(() =>
-    this.formBuilder.control(this.languages()?.find((language) => language.isDefault)?.id ?? ''),
+    this.formBuilder.control(this.languages()?.find((language) => language.isDefault)?.code ?? ''),
   );
-  private readonly textsLanguageId = toSignal(
+  private readonly textsLanguageCode = toSignal(
     toObservable(this.textsLanguage).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
     ),
     { initialValue: '' },
   );
   protected readonly texts = computed(
-    () => this.form()?.controls.texts.controls[this.textsLanguageId()],
+    () => this.form()?.controls.texts.controls[this.textsLanguageCode()],
   );
 
   private readonly type = toSignal(
@@ -195,9 +195,9 @@ export class ProductForm {
       { validators: currencies.some((currency) => currency.isBase) ? [] : [requiresBaseCurrency] },
     );
     const texts = this.formBuilder.record<LanguageTextsGroup>(
-      Object.fromEntries(languages.map((language) => [language.id, this.languageTextsGroup()])),
+      Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
     );
-    const defaultLanguageId = languages.find((language) => language.isDefault)?.id;
+    const defaultLanguageCode = languages.find((language) => language.isDefault)?.code;
     return this.formBuilder.group(
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
@@ -205,7 +205,7 @@ export class ProductForm {
         prices,
         images: this.formBuilder.control<readonly GalleryImage[]>([]),
       },
-      { validators: [requiresTextsInUsedLanguages(defaultLanguageId)] },
+      { validators: [requiresTextsInUsedLanguages(defaultLanguageCode)] },
     );
   }
 

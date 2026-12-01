@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
 import { Language } from '@core/api/models';
 import { TextField } from '@shared/form-fields/text-field/text-field';
@@ -28,4 +28,12 @@ export class LanguageForm {
     name: ['', [Validators.required, Validators.maxLength(100)]],
     nativeName: ['', [Validators.required, Validators.maxLength(100)]],
   });
+
+  constructor() {
+    effect(() => {
+      if (this.language()) {
+        this.form.controls.code.disable();
+      }
+    });
+  }
 }
