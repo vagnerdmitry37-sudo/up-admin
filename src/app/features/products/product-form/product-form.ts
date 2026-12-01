@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
   FormGroup,
+  FormRecord,
   NonNullableFormBuilder,
   ValidatorFn,
   Validators,
@@ -19,22 +20,29 @@ import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
 import { ImageUpload } from '@shared/image-upload/image-upload';
 import { of, startWith, switchMap } from 'rxjs';
-import { hasText, toProductFormValue } from '../product-form-value';
-import { pricingTypeLabel, typeHasRoute } from '../product-types';
+import {
+  IndividualTransferFields,
+  IndividualTransferGroup,
+} from '../individual-transfer-fields/individual-transfer-fields';
+import { toProductFormValue } from '../product-form-value';
+import { INDIVIDUAL_TRANSFER, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
-type RouteGroup = FormGroup<{
-  from: FormControl<string>;
-  to: FormControl<string>;
-}>;
-
-type TextsGroup = FormGroup<{
+type LanguageTextsGroup = FormGroup<{
   name: FormControl<string>;
   shortDescription: FormControl<string>;
   seoDescription: FormControl<string>;
-  route: RouteGroup;
+  individualTransfer: IndividualTransferGroup;
 }>;
 
+type ProductTextsForm = FormGroup<{
+  type: FormControl<ProductType | null>;
+  texts: FormRecord<LanguageTextsGroup>;
+}>;
+
+const NAME_MAX_LENGTH = 200;
+const SHORT_DESCRIPTION_MAX_LENGTH = 200;
+const SEO_DESCRIPTION_MAX_LENGTH = 160;
 const ROUTE_LOCATION_MAX_LENGTH = 200;
 
 const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
@@ -46,23 +54,31 @@ const setRequired = (field: FormControl<string>, required: boolean) => {
   }
 };
 
-const requiresNameAndSeoWhenTranslated: ValidatorFn = (control) => {
-  const group = control as TextsGroup;
-  const translated = hasText(group.getRawValue());
-  for (const field of [group.controls.name, group.controls.seoDescription]) {
-    setRequired(field, translated);
-  }
-  return null;
-};
-
-const requiresWholeRouteWhenStarted: ValidatorFn = (control) => {
-  const group = control as RouteGroup;
-  const started = Boolean(group.controls.from.value || group.controls.to.value);
-  for (const field of [group.controls.from, group.controls.to]) {
-    setRequired(field, started);
-  }
-  return null;
-};
+const requiresTextsInUsedLanguages =
+  (defaultLanguageId: string | undefined): ValidatorFn =>
+  (control) => {
+    const form = control as ProductTextsForm;
+    const isIndividualTransfer = form.controls.type.value === INDIVIDUAL_TRANSFER;
+    for (const [languageId, texts] of Object.entries(form.controls.texts.controls)) {
+      const { name, shortDescription, seoDescription, individualTransfer } = texts.controls;
+      const typeFields = Object.values(individualTransfer.controls);
+      const shownFields = [
+        name,
+        shortDescription,
+        seoDescription,
+        ...(isIndividualTransfer ? typeFields : []),
+      ];
+      const used =
+        languageId === defaultLanguageId || shownFields.some((field) => field.value !== '');
+      for (const field of [name, seoDescription]) {
+        setRequired(field, used);
+      }
+      for (const field of typeFields) {
+        setRequired(field, used && isIndividualTransfer);
+      }
+    }
+    return null;
+  };
 
 @Component({
   selector: 'app-product-form',
@@ -75,6 +91,7 @@ const requiresWholeRouteWhenStarted: ValidatorFn = (control) => {
     FormSection,
     ImageUpload,
     EmptyState,
+    IndividualTransferFields,
   ],
   templateUrl: './product-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -120,10 +137,9 @@ export class ProductForm {
     ),
     { initialValue: '' },
   );
-  protected readonly texts = computed(() => {
-    const form = this.form();
-    return form?.controls.translations.controls[this.textsLanguageId()] ?? form;
-  });
+  protected readonly texts = computed(
+    () => this.form()?.controls.texts.controls[this.textsLanguageId()],
+  );
 
   private readonly type = toSignal(
     toObservable(this.form).pipe(
@@ -133,7 +149,7 @@ export class ProductForm {
     ),
     { initialValue: null },
   );
-  protected readonly hasRoute = computed(() => typeHasRoute(this.productTypes(), this.type()));
+  protected readonly isIndividualTransfer = computed(() => this.type() === INDIVIDUAL_TRANSFER);
   protected readonly pricesHeading = computed(() => {
     const label = pricingTypeLabel(
       this.productTypes(),
@@ -156,6 +172,15 @@ export class ProductForm {
     ),
   );
 
+  constructor() {
+    effect(() => {
+      const typeControl = this.form()?.controls.type;
+      if (typeControl && this.product()) {
+        typeControl.disable();
+      }
+    });
+  }
+
   private productForm(currencies: Currency[], languages: Language[]) {
     const prices = this.formBuilder.record<FormControl<number | null>>(
       Object.fromEntries(
@@ -169,54 +194,29 @@ export class ProductForm {
       ),
       { validators: currencies.some((currency) => currency.isBase) ? [] : [requiresBaseCurrency] },
     );
-    const translations = this.formBuilder.record<TextsGroup>(
-      Object.fromEntries(
-        languages
-          .filter((language) => !language.isDefault)
-          .map((language) => [language.id, this.translationGroup()]),
-      ),
+    const texts = this.formBuilder.record<LanguageTextsGroup>(
+      Object.fromEntries(languages.map((language) => [language.id, this.languageTextsGroup()])),
     );
+    const defaultLanguageId = languages.find((language) => language.isDefault)?.id;
     return this.formBuilder.group(
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
-        name: ['', [Validators.required, Validators.maxLength(200)]],
-        shortDescription: ['', [Validators.maxLength(200)]],
-        seoDescription: ['', [Validators.required, Validators.maxLength(160)]],
-        route: this.routeGroup([]),
+        texts,
         prices,
-        translations,
         images: this.formBuilder.control<readonly GalleryImage[]>([]),
       },
-      { validators: [this.requiresRouteForRouteType] },
+      { validators: [requiresTextsInUsedLanguages(defaultLanguageId)] },
     );
   }
 
-  private readonly requiresRouteForRouteType: ValidatorFn = (control) => {
-    const form = control as FormGroup<{ type: FormControl<ProductType | null>; route: RouteGroup }>;
-    const required = typeHasRoute(this.productTypes(), form.controls.type.value);
-    for (const field of [form.controls.route.controls.from, form.controls.route.controls.to]) {
-      setRequired(field, required);
-    }
-    return null;
-  };
-
-  private readonly routeGroup = (validators: ValidatorFn[]): RouteGroup =>
-    this.formBuilder.group(
-      {
+  private readonly languageTextsGroup = (): LanguageTextsGroup =>
+    this.formBuilder.group({
+      name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
+      shortDescription: ['', [Validators.maxLength(SHORT_DESCRIPTION_MAX_LENGTH)]],
+      seoDescription: ['', [Validators.maxLength(SEO_DESCRIPTION_MAX_LENGTH)]],
+      individualTransfer: this.formBuilder.group({
         from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
         to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
-      },
-      { validators },
-    );
-
-  private readonly translationGroup = (): TextsGroup =>
-    this.formBuilder.group(
-      {
-        name: ['', [Validators.maxLength(200)]],
-        shortDescription: ['', [Validators.maxLength(200)]],
-        seoDescription: ['', [Validators.maxLength(160)]],
-        route: this.routeGroup([requiresWholeRouteWhenStarted]),
-      },
-      { validators: [requiresNameAndSeoWhenTranslated] },
-    );
+      }),
+    });
 }

@@ -1,32 +1,38 @@
 import {
   CreateProductRequest,
+  IndividualTransfer,
   ProductDetails,
   ProductPrice,
   ProductPriceRequest,
-  ProductTranslation,
-  ProductTranslationRequest,
   ProductType,
-  TransferRoute,
   UpdateProductRequest,
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
+import { INDIVIDUAL_TRANSFER } from './product-types';
 
 export type PriceAmounts = Record<string, number | null>;
 
-export interface ProductTexts {
+type LocalizedText = Record<string, string>;
+
+export interface IndividualTransferTexts {
+  from: string;
+  to: string;
+}
+
+export interface ProductLanguageTexts {
   name: string;
   shortDescription: string;
   seoDescription: string;
-  route: TransferRoute;
+  individualTransfer: IndividualTransferTexts;
 }
 
-export type ProductTranslations = Record<string, ProductTexts>;
+export type ProductTexts = Record<string, ProductLanguageTexts>;
 
-export interface ProductFormValue extends ProductTexts {
+export interface ProductFormValue {
   type: ProductType | null;
+  texts: ProductTexts;
   prices: PriceAmounts;
-  translations: ProductTranslations;
   images: readonly GalleryImage[];
 }
 
@@ -34,12 +40,7 @@ export interface CompleteProductFormValue extends ProductFormValue {
   type: ProductType;
 }
 
-const EMPTY_ROUTE: TransferRoute = { from: '', to: '' };
-
-const hasRoute = (route: TransferRoute) => Boolean(route.from || route.to);
-
-export const hasText = (texts: ProductTexts) =>
-  Boolean(texts.name || texts.shortDescription || texts.seoDescription || hasRoute(texts.route));
+const EMPTY_INDIVIDUAL_TRANSFER: IndividualTransfer = { from: {}, to: {} };
 
 const toPriceAmounts = (prices: ProductPrice[]): PriceAmounts =>
   Object.fromEntries(
@@ -51,50 +52,58 @@ const toPriceRequests = (amounts: PriceAmounts): ProductPriceRequest[] =>
     amount === null ? [] : [{ currencyId, amount }],
   );
 
-const toProductTranslations = (translations: ProductTranslation[]): ProductTranslations =>
-  Object.fromEntries(
-    translations.map(({ languageId, name, shortDescription, seoDescription, route }) => [
+const toProductTexts = (product: ProductDetails): ProductTexts => {
+  const { from, to } = product.individualTransfer ?? EMPTY_INDIVIDUAL_TRANSFER;
+  const localizedTexts = [product.name, product.shortDescription, product.seoDescription, from, to];
+  const languageIds = new Set(localizedTexts.flatMap((text) => Object.keys(text)));
+  return Object.fromEntries(
+    [...languageIds].map((languageId) => [
       languageId,
-      { name, shortDescription, seoDescription, route: route ?? EMPTY_ROUTE },
+      {
+        name: product.name[languageId] ?? '',
+        shortDescription: product.shortDescription[languageId] ?? '',
+        seoDescription: product.seoDescription[languageId] ?? '',
+        individualTransfer: { from: from[languageId] ?? '', to: to[languageId] ?? '' },
+      },
     ]),
   );
+};
 
-const toRouteRequest = (route: TransferRoute, withRoute: boolean) =>
-  withRoute && hasRoute(route) ? route : null;
-
-const toTranslationRequests = (
-  translations: ProductTranslations,
-  withRoute: boolean,
-): ProductTranslationRequest[] =>
-  Object.entries(translations).flatMap(([languageId, texts]) =>
-    hasText(texts) ? [{ languageId, ...texts, route: toRouteRequest(texts.route, withRoute) }] : [],
+const toLocalizedText = (
+  texts: ProductTexts,
+  textOf: (languageTexts: ProductLanguageTexts) => string,
+): LocalizedText =>
+  Object.fromEntries(
+    Object.entries(texts).flatMap(([languageId, languageTexts]) => {
+      const text = textOf(languageTexts);
+      return text ? [[languageId, text]] : [];
+    }),
   );
+
+const toIndividualTransferRequest = (value: CompleteProductFormValue) =>
+  value.type === INDIVIDUAL_TRANSFER
+    ? {
+        from: toLocalizedText(value.texts, (texts) => texts.individualTransfer.from),
+        to: toLocalizedText(value.texts, (texts) => texts.individualTransfer.to),
+      }
+    : null;
 
 export const toProductFormValue = (product: ProductDetails): ProductFormValue => ({
   type: product.type,
-  name: product.name,
-  shortDescription: product.shortDescription,
-  seoDescription: product.seoDescription,
-  route: product.route ?? EMPTY_ROUTE,
+  texts: toProductTexts(product),
   prices: toPriceAmounts(product.prices),
-  translations: toProductTranslations(product.translations),
   images: [],
 });
 
-export const toCreateProductRequest = (
-  value: CompleteProductFormValue,
-  withRoute: boolean,
-): CreateProductRequest => ({
+export const toCreateProductRequest = (value: CompleteProductFormValue): CreateProductRequest => ({
   type: value.type,
-  name: value.name,
-  shortDescription: value.shortDescription,
-  seoDescription: value.seoDescription,
-  route: toRouteRequest(value.route, withRoute),
+  name: toLocalizedText(value.texts, (texts) => texts.name),
+  shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
+  seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
   prices: toPriceRequests(value.prices),
-  translations: toTranslationRequests(value.translations, withRoute),
+  individualTransfer: toIndividualTransferRequest(value),
 });
 
 export const toUpdateProductRequest = (
   value: EntityUpdate<CompleteProductFormValue>,
-  withRoute: boolean,
-): UpdateProductRequest => ({ id: value.id, ...toCreateProductRequest(value, withRoute) });
+): UpdateProductRequest => ({ id: value.id, ...toCreateProductRequest(value) });

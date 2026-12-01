@@ -1,0 +1,17 @@
+<app-text-field
+  label="From"
+  [control]="group().controls.from"
+  [messages]="{
+    required: 'Enter where the transfer starts.',
+    maxlength: 'Use 200 characters or fewer.',
+  }"
+/>
+
+<app-text-field
+  label="To"
+  [control]="group().controls.to"
+  [messages]="{
+    required: 'Enter where the transfer ends.',
+    maxlength: 'Use 200 characters or fewer.',
+  }"
+/>

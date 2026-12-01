@@ -1,7 +1,6 @@
 import { PricingTypeOption, ProductType, ProductTypeOption } from '@core/api/models';
 
-export const typeHasRoute = (productTypes: ProductTypeOption[], type: ProductType | null) =>
-  productTypes.some((option) => option.value === type && option.hasRoute);
+export const INDIVIDUAL_TRANSFER: ProductType = 'IndividualTransfer';
 
 export const pricingTypeLabel = (
   productTypes: ProductTypeOption[],

@@ -2894,13 +2894,17 @@ export interface components {
     };
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
-      name: string;
-      seoDescription: string;
+      name: {
+        [key: string]: string;
+      };
+      seoDescription: {
+        [key: string]: string;
+      };
+      shortDescription: {
+        [key: string]: string;
+      };
       prices: components['schemas']['ProductPriceRequest'][];
-      /** @default  */
-      shortDescription: string;
-      route?: null | components['schemas']['TransferRouteRequest'];
-      translations?: components['schemas']['ProductTranslationRequest'][];
+      individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
     CurrenciesPageResponse: {
       items: components['schemas']['CurrencyResponse'][];
@@ -2962,6 +2966,22 @@ export interface components {
       sortOrder: number;
       fileName: string;
       url: string;
+    };
+    IndividualTransferRequest: {
+      from: {
+        [key: string]: string;
+      };
+      to: {
+        [key: string]: string;
+      };
+    };
+    IndividualTransferResponse: {
+      from: {
+        [key: string]: string;
+      };
+      to: {
+        [key: string]: string;
+      };
     };
     JsonElement: unknown;
     LanguageResponse: {
@@ -3052,12 +3072,17 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
-      name: string;
-      seoDescription: string;
-      shortDescription: string;
-      route: null | components['schemas']['TransferRouteResponse'];
+      name: {
+        [key: string]: string;
+      };
+      seoDescription: {
+        [key: string]: string;
+      };
+      shortDescription: {
+        [key: string]: string;
+      };
+      individualTransfer: null | components['schemas']['IndividualTransferResponse'];
       prices: components['schemas']['ProductPriceResponse'][];
-      translations: components['schemas']['ProductTranslationResponse'][];
       images: components['schemas']['ImageResponse'][];
     };
     ProductPriceRequest: {
@@ -3082,7 +3107,6 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
-      route: null | components['schemas']['TransferRouteResponse'];
       prices: components['schemas']['ProductPriceResponse'][];
     };
     /** @enum {unknown} */
@@ -3092,31 +3116,12 @@ export interface components {
       /** Format: int32 */
       totalRecords: number;
     };
-    ProductTranslationRequest: {
-      /** Format: uuid */
-      languageId: string;
-      name: string;
-      seoDescription: string;
-      /** @default  */
-      shortDescription: string;
-      route?: null | components['schemas']['TransferRouteRequest'];
-    };
-    ProductTranslationResponse: {
-      /** Format: uuid */
-      languageId: string;
-      languageCode: string;
-      name: string;
-      shortDescription: string;
-      seoDescription: string;
-      route: null | components['schemas']['TransferRouteResponse'];
-    };
     /** @enum {unknown} */
     ProductType: 'GroupExcursion' | 'IndividualExcursion' | 'IndividualTransfer' | 'GroupTransfer';
     ProductTypeOption: {
       value: components['schemas']['ProductType'];
       label: string;
       pricingType: components['schemas']['PricingType'];
-      hasRoute: boolean;
     };
     ReferenceDataResponse: {
       productTypes: components['schemas']['ProductTypeOption'][];
@@ -3133,14 +3138,6 @@ export interface components {
     ThemeOption: {
       value: components['schemas']['Theme'];
       label: string;
-    };
-    TransferRouteRequest: {
-      from: string;
-      to: string;
-    };
-    TransferRouteResponse: {
-      from: string;
-      to: string;
     };
     UpdateBaseCurrencyRequest: {
       /** Format: uuid */
@@ -3202,13 +3199,17 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
-      name: string;
-      seoDescription: string;
+      name: {
+        [key: string]: string;
+      };
+      seoDescription: {
+        [key: string]: string;
+      };
+      shortDescription: {
+        [key: string]: string;
+      };
       prices: components['schemas']['ProductPriceRequest'][];
-      /** @default  */
-      shortDescription: string;
-      route?: null | components['schemas']['TransferRouteRequest'];
-      translations?: components['schemas']['ProductTranslationRequest'][];
+      individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
     UpdateUserSettingsRequest: {
       theme: components['schemas']['Theme'];

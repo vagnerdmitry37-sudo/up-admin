@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { ProductDetails } from '@core/api/models';
 import { EntityEditPage } from '@shared/entity/entity-edit-page/entity-edit-page';
 import { ProductForm } from '../product-form/product-form';
@@ -17,5 +17,9 @@ export class ProductsEditPage {
   protected readonly productsService = inject(ProductsService);
   protected readonly currencies = this.productsService.currencies();
   protected readonly languages = this.productsService.languages();
-  protected readonly productName = (product: ProductDetails) => product.name;
+  private readonly defaultLanguageId = computed(
+    () => this.languages.value()?.items.find((language) => language.isDefault)?.id ?? '',
+  );
+  protected readonly productName = (product: ProductDetails) =>
+    product.name[this.defaultLanguageId()] ?? '';
 }

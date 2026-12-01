@@ -38,24 +38,8 @@
           }"
         />
 
-        @if (hasRoute()) {
-          <app-text-field
-            label="From"
-            [control]="texts.controls.route.controls.from"
-            [messages]="{
-              required: 'Enter where the transfer starts.',
-              maxlength: 'Use 200 characters or fewer.',
-            }"
-          />
-
-          <app-text-field
-            label="To"
-            [control]="texts.controls.route.controls.to"
-            [messages]="{
-              required: 'Enter where the transfer ends.',
-              maxlength: 'Use 200 characters or fewer.',
-            }"
-          />
+        @if (isIndividualTransfer()) {
+          <app-individual-transfer-fields [group]="texts.controls.individualTransfer" />
         }
       }
     </app-form-section>
