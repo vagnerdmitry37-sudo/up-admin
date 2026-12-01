@@ -37,10 +37,30 @@
             maxlength: 'Use 160 characters or fewer.',
           }"
         />
+
+        @if (hasRoute()) {
+          <app-text-field
+            label="From"
+            [control]="texts.controls.route.controls.from"
+            [messages]="{
+              required: 'Enter where the transfer starts.',
+              maxlength: 'Use 200 characters or fewer.',
+            }"
+          />
+
+          <app-text-field
+            label="To"
+            [control]="texts.controls.route.controls.to"
+            [messages]="{
+              required: 'Enter where the transfer ends.',
+              maxlength: 'Use 200 characters or fewer.',
+            }"
+          />
+        }
       }
     </app-form-section>
 
-    <app-form-section heading="Prices">
+    <app-form-section [heading]="pricesHeading()">
       @for (currency of currencies(); track currency.id) {
         <app-number-field
           [label]="priceLabel(currency)"

@@ -11,5 +11,6 @@ export class ReferenceDataService {
   );
 
   readonly productTypes = computed(() => this.referenceData.value()?.productTypes ?? []);
+  readonly pricingTypes = computed(() => this.referenceData.value()?.pricingTypes ?? []);
   readonly themes = computed(() => this.referenceData.value()?.themes ?? []);
 }

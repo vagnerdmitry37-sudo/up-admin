@@ -8,10 +8,12 @@ import {
   LanguagesPageResponse,
   Product,
   ProductDetails,
+  ProductType,
   UpdateImageOrderRequest,
   UpdateProductRequest,
 } from '@core/api/models';
 import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
+import { ReferenceDataService } from '@core/reference-data.service';
 import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -20,6 +22,7 @@ import {
   toCreateProductRequest,
   toUpdateProductRequest,
 } from './product-form-value';
+import { typeHasRoute } from './product-types';
 
 const MAX_CURRENCIES = 200;
 const MAX_LANGUAGES = 100;
@@ -45,15 +48,22 @@ export class ProductsService {
     ...this.productsApi,
     create: async (values) =>
       this.withImages(
-        await this.productsApi.create(values.map(toCreateProductRequest)),
+        await this.productsApi.create(
+          values.map((value) => toCreateProductRequest(value, this.hasRoute(value.type))),
+        ),
         (_product, index) => values[index],
       ),
     update: async (values) =>
       this.withImages(
-        await this.productsApi.update(values.map(toUpdateProductRequest)),
+        await this.productsApi.update(
+          values.map((value) => toUpdateProductRequest(value, this.hasRoute(value.type))),
+        ),
         (product) => values.find((value) => value.id === product.id),
       ),
   };
+
+  private readonly productTypes = inject(ReferenceDataService).productTypes;
+  private readonly hasRoute = (type: ProductType) => typeHasRoute(this.productTypes(), type);
 
   readonly imageWriter: ImageWriter = {
     upload: (productId, files) => this.uploadImages(productId, files),

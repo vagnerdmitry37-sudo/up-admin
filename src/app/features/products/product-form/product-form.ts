@@ -18,26 +18,48 @@ import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field
 import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
 import { ImageUpload } from '@shared/image-upload/image-upload';
-import { startWith, switchMap } from 'rxjs';
+import { of, startWith, switchMap } from 'rxjs';
 import { hasText, toProductFormValue } from '../product-form-value';
+import { pricingTypeLabel, typeHasRoute } from '../product-types';
 import { ProductsService } from '../products.service';
+
+type RouteGroup = FormGroup<{
+  from: FormControl<string>;
+  to: FormControl<string>;
+}>;
 
 type TextsGroup = FormGroup<{
   name: FormControl<string>;
   shortDescription: FormControl<string>;
   seoDescription: FormControl<string>;
+  route: RouteGroup;
 }>;
 
+const ROUTE_LOCATION_MAX_LENGTH = 200;
+
 const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
+
+const setRequired = (field: FormControl<string>, required: boolean) => {
+  const missing = required && field.value === '';
+  if (missing !== field.hasError('required')) {
+    field.setErrors(missing ? { required: true } : null);
+  }
+};
 
 const requiresNameAndSeoWhenTranslated: ValidatorFn = (control) => {
   const group = control as TextsGroup;
   const translated = hasText(group.getRawValue());
   for (const field of [group.controls.name, group.controls.seoDescription]) {
-    const missing = translated && field.value === '';
-    if (missing !== field.hasError('required')) {
-      field.setErrors(missing ? { required: true } : null);
-    }
+    setRequired(field, translated);
+  }
+  return null;
+};
+
+const requiresWholeRouteWhenStarted: ValidatorFn = (control) => {
+  const group = control as RouteGroup;
+  const started = Boolean(group.controls.from.value || group.controls.to.value);
+  for (const field of [group.controls.from, group.controls.to]) {
+    setRequired(field, started);
   }
   return null;
 };
@@ -67,7 +89,8 @@ export class ProductForm {
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly productTypes = inject(ReferenceDataService).productTypes;
+  private readonly referenceDataService = inject(ReferenceDataService);
+  protected readonly productTypes = this.referenceDataService.productTypes;
   protected readonly form = computed(() => {
     const currencies = this.currencies();
     const languages = this.languages();
@@ -100,6 +123,24 @@ export class ProductForm {
   protected readonly texts = computed(() => {
     const form = this.form();
     return form?.controls.translations.controls[this.textsLanguageId()] ?? form;
+  });
+
+  private readonly type = toSignal(
+    toObservable(this.form).pipe(
+      switchMap((form) =>
+        form ? form.controls.type.valueChanges.pipe(startWith(form.controls.type.value)) : of(null),
+      ),
+    ),
+    { initialValue: null },
+  );
+  protected readonly hasRoute = computed(() => typeHasRoute(this.productTypes(), this.type()));
+  protected readonly pricesHeading = computed(() => {
+    const label = pricingTypeLabel(
+      this.productTypes(),
+      this.referenceDataService.pricingTypes(),
+      this.type(),
+    );
+    return label ? `Prices · ${label}` : 'Prices';
   });
 
   protected readonly imageWriter = inject(ProductsService).imageWriter;
@@ -135,16 +176,38 @@ export class ProductForm {
           .map((language) => [language.id, this.translationGroup()]),
       ),
     );
-    return this.formBuilder.group({
-      type: this.formBuilder.control<ProductType | null>(null, Validators.required),
-      name: ['', [Validators.required, Validators.maxLength(200)]],
-      shortDescription: ['', [Validators.maxLength(200)]],
-      seoDescription: ['', [Validators.required, Validators.maxLength(160)]],
-      prices,
-      translations,
-      images: this.formBuilder.control<readonly GalleryImage[]>([]),
-    });
+    return this.formBuilder.group(
+      {
+        type: this.formBuilder.control<ProductType | null>(null, Validators.required),
+        name: ['', [Validators.required, Validators.maxLength(200)]],
+        shortDescription: ['', [Validators.maxLength(200)]],
+        seoDescription: ['', [Validators.required, Validators.maxLength(160)]],
+        route: this.routeGroup([]),
+        prices,
+        translations,
+        images: this.formBuilder.control<readonly GalleryImage[]>([]),
+      },
+      { validators: [this.requiresRouteForRouteType] },
+    );
   }
+
+  private readonly requiresRouteForRouteType: ValidatorFn = (control) => {
+    const form = control as FormGroup<{ type: FormControl<ProductType | null>; route: RouteGroup }>;
+    const required = typeHasRoute(this.productTypes(), form.controls.type.value);
+    for (const field of [form.controls.route.controls.from, form.controls.route.controls.to]) {
+      setRequired(field, required);
+    }
+    return null;
+  };
+
+  private readonly routeGroup = (validators: ValidatorFn[]): RouteGroup =>
+    this.formBuilder.group(
+      {
+        from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
+        to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
+      },
+      { validators },
+    );
 
   private readonly translationGroup = (): TextsGroup =>
     this.formBuilder.group(
@@ -152,6 +215,7 @@ export class ProductForm {
         name: ['', [Validators.maxLength(200)]],
         shortDescription: ['', [Validators.maxLength(200)]],
         seoDescription: ['', [Validators.maxLength(160)]],
+        route: this.routeGroup([requiresWholeRouteWhenStarted]),
       },
       { validators: [requiresNameAndSeoWhenTranslated] },
     );

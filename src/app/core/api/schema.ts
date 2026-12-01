@@ -2899,6 +2899,7 @@ export interface components {
       prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
+      route?: null | components['schemas']['TransferRouteRequest'];
       translations?: components['schemas']['ProductTranslationRequest'][];
     };
     CurrenciesPageResponse: {
@@ -3033,6 +3034,12 @@ export interface components {
       value: components['schemas']['OrderStatus'];
       label: string;
     };
+    /** @enum {unknown} */
+    PricingType: 'PerPerson' | 'PerGroup' | 'PerVehicle';
+    PricingTypeOption: {
+      value: components['schemas']['PricingType'];
+      label: string;
+    };
     ProblemDetails: {
       type?: null | string;
       title?: null | string;
@@ -3048,6 +3055,7 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
+      route: null | components['schemas']['TransferRouteResponse'];
       prices: components['schemas']['ProductPriceResponse'][];
       translations: components['schemas']['ProductTranslationResponse'][];
       images: components['schemas']['ImageResponse'][];
@@ -3074,6 +3082,7 @@ export interface components {
       name: string;
       seoDescription: string;
       shortDescription: string;
+      route: null | components['schemas']['TransferRouteResponse'];
       prices: components['schemas']['ProductPriceResponse'][];
     };
     /** @enum {unknown} */
@@ -3090,6 +3099,7 @@ export interface components {
       seoDescription: string;
       /** @default  */
       shortDescription: string;
+      route?: null | components['schemas']['TransferRouteRequest'];
     };
     ProductTranslationResponse: {
       /** Format: uuid */
@@ -3098,15 +3108,19 @@ export interface components {
       name: string;
       shortDescription: string;
       seoDescription: string;
+      route: null | components['schemas']['TransferRouteResponse'];
     };
     /** @enum {unknown} */
     ProductType: 'GroupExcursion' | 'IndividualExcursion' | 'IndividualTransfer' | 'GroupTransfer';
     ProductTypeOption: {
       value: components['schemas']['ProductType'];
       label: string;
+      pricingType: components['schemas']['PricingType'];
+      hasRoute: boolean;
     };
     ReferenceDataResponse: {
       productTypes: components['schemas']['ProductTypeOption'][];
+      pricingTypes: components['schemas']['PricingTypeOption'][];
       orderStatuses: components['schemas']['OrderStatusOption'][];
       themes: components['schemas']['ThemeOption'][];
     };
@@ -3119,6 +3133,14 @@ export interface components {
     ThemeOption: {
       value: components['schemas']['Theme'];
       label: string;
+    };
+    TransferRouteRequest: {
+      from: string;
+      to: string;
+    };
+    TransferRouteResponse: {
+      from: string;
+      to: string;
     };
     UpdateBaseCurrencyRequest: {
       /** Format: uuid */
@@ -3185,6 +3207,7 @@ export interface components {
       prices: components['schemas']['ProductPriceRequest'][];
       /** @default  */
       shortDescription: string;
+      route?: null | components['schemas']['TransferRouteRequest'];
       translations?: components['schemas']['ProductTranslationRequest'][];
     };
     UpdateUserSettingsRequest: {

@@ -26,6 +26,7 @@ const productOptionOf = (item: OrderItem): Product => ({
   prices: [],
   seoDescription: '',
   shortDescription: '',
+  route: null,
 });
 
 export const toOrderItemFormValue = (item: OrderItem): OrderItemFormValue => ({
