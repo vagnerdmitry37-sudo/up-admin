@@ -2,14 +2,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, model } fr
 import { EntityListApi } from '@core/entity-api';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
 import { EntityName } from '@core/request-tracker/tracked-request';
-import { TableColumn } from '@shared/data-table/data-table';
+import { DataTable, TableColumn } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
-import { EntityTable } from '../entity-table/entity-table';
 
 @Component({
   selector: 'app-entity-list',
-  imports: [EmptyState, EntityTable],
+  imports: [EmptyState, DataTable],
   templateUrl: './entity-list.html',
   styleUrl: './entity-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,7 +19,7 @@ export class EntityList<T extends { id: string }> {
   readonly api = input.required<EntityListApi<T>>();
   readonly columns = input.required<TableColumn<T>[]>();
   readonly entity = input.required<EntityName>();
-  readonly selection = model<T[]>([]);
+  readonly selection = model<T | undefined>();
 
   protected readonly lazyRows = lazyRows<T>(() => this.api().list);
   protected readonly loading = computed(

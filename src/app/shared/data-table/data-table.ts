@@ -47,7 +47,7 @@ export class DataTable<T extends object> {
   readonly dataKey = input('id');
   readonly lazy = input(false);
   readonly loading = input(false);
-  readonly selection = model<T[]>([]);
+  readonly selection = model<T | undefined>();
   readonly lazyLoad = output<TableRange>();
 
   protected readonly shownRows = computed(() =>

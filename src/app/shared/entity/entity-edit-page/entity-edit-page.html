@@ -1,6 +1,3 @@
-<app-entity-tabs
-  [tabs]="tabModel.tabs()"
-  [template]="entityTemplate()"
-  [shown]="tabModel.shownId()"
-  (showTab)="tabModel.show($event)"
-/>
+@if (context(); as context) {
+  <ng-container [ngTemplateOutlet]="entityTemplate()" [ngTemplateOutletContext]="context" />
+}

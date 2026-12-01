@@ -19,7 +19,6 @@ export interface CurrencyFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CurrencyForm {
-  readonly tabId = input<string>();
   readonly currency = input<Currency>();
   readonly copyOf = input<Currency>();
 

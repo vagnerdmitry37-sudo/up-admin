@@ -1,5 +1,5 @@
-<app-entity-edit-page [ids]="ids()" [copy]="copy()" [api]="ordersService.api" [label]="orderNumber">
-  <ng-template let-order let-tabId="tabId" let-copyOf="copyOf" let-shown="shown">
-    <app-order-form [order]="order" [copyOf]="copyOf" [tabId]="tabId" [shown]="shown" />
+<app-entity-edit-page [id]="id()" [copy]="copy()" [api]="ordersService.api">
+  <ng-template let-order let-copyOf="copyOf">
+    <app-order-form [order]="order" [copyOf]="copyOf" />
   </ng-template>
 </app-entity-edit-page>

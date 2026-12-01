@@ -4,7 +4,7 @@
     message="Use the Create action in the menu below to add the first one."
   />
 } @else {
-  <app-entity-table
+  <app-data-table
     [rows]="lazyRows.rows() ?? []"
     [columns]="columns()"
     [lazy]="true"

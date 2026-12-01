@@ -1,10 +1,5 @@
-<app-entity-edit-page
-  [ids]="ids()"
-  [copy]="copy()"
-  [api]="languagesService.api"
-  [label]="languageName"
->
-  <ng-template let-language let-tabId="tabId" let-copyOf="copyOf">
-    <app-language-form [language]="language" [copyOf]="copyOf" [tabId]="tabId" />
+<app-entity-edit-page [id]="id()" [copy]="copy()" [api]="languagesService.api">
+  <ng-template let-language let-copyOf="copyOf">
+    <app-language-form [language]="language" [copyOf]="copyOf" />
   </ng-template>
 </app-entity-edit-page>

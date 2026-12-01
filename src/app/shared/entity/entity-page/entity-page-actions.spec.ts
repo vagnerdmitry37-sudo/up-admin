@@ -10,12 +10,12 @@ const afterDelete = vi.fn();
 
 @Component({ template: '' })
 class ListPage {
-  readonly selectedIds = signal<string[]>([]);
+  readonly selectedId = signal<string | undefined>(undefined);
 
   constructor() {
     registerEntityPageActions({
       entityName: 'product',
-      selectedIds: this.selectedIds,
+      selectedId: this.selectedId,
       deleteEntities: () => deleteEntities,
       afterDelete,
     });
@@ -58,38 +58,38 @@ describe('registerEntityPageActions', () => {
     expect(router.url).toBe('/products/editor');
   });
 
-  it('opens copies of the selected records on Create', async () => {
-    listPage.selectedIds.set(['1', '2']);
+  it('opens a copy of the selected record on Create', async () => {
+    listPage.selectedId.set('1');
 
     await actionService.actions().create?.run();
 
-    expect(router.url).toBe('/products/editor?copy=1,2');
+    expect(router.url).toBe('/products/editor?copy=1');
   });
 
-  it('disables Edit and Delete while nothing is selected, and Edit opens the selected records', async () => {
+  it('disables Edit and Delete while nothing is selected, and Edit opens the selected record', async () => {
     const { edit, delete: remove } = actionService.actions();
     expect(edit?.disabled?.()).toBe(true);
     expect(remove?.disabled?.()).toBe(true);
 
-    listPage.selectedIds.set(['1', '2']);
+    listPage.selectedId.set('1');
     expect(edit?.disabled?.()).toBe(false);
     expect(remove?.disabled?.()).toBe(false);
 
     await edit?.run();
-    expect(router.url).toBe('/products/editor?ids=1,2');
+    expect(router.url).toBe('/products/editor?id=1');
   });
 
-  it('deletes the selected records, then runs afterDelete', async () => {
-    listPage.selectedIds.set(['1', '2']);
+  it('deletes the selected record, then runs afterDelete', async () => {
+    listPage.selectedId.set('2');
 
     await actionService.actions().delete?.run();
 
-    expect(deleteEntities).toHaveBeenCalledExactlyOnceWith(['1', '2']);
+    expect(deleteEntities).toHaveBeenCalledExactlyOnceWith(['2']);
     expect(afterDelete).toHaveBeenCalledOnce();
   });
 
   it('does not run afterDelete when Delete fails', async () => {
-    listPage.selectedIds.set(['1']);
+    listPage.selectedId.set('1');
     deleteEntities.mockRejectedValue(new Error('Conflict'));
 
     await expect(actionService.actions().delete?.run()).rejects.toThrow('Conflict');

@@ -20,7 +20,6 @@ const MAX_PASSENGERS = 100;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderItemForm {
-  readonly tabId = input<string>();
   readonly item = input<OrderItem>();
   readonly copyOf = input<OrderItem>();
 

@@ -17,7 +17,6 @@ export interface LanguageFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageForm {
-  readonly tabId = input<string>();
   readonly language = input<Language>();
   readonly copyOf = input<Language>();
 

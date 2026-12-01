@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { Customer } from '@core/api/models';
 import { EntityEditPage } from '@shared/entity/entity-edit-page/entity-edit-page';
 import { CustomerForm } from '../customer-form/customer-form';
 import { CustomersService } from '../customers.service';
@@ -11,9 +10,8 @@ import { CustomersService } from '../customers.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomersEditPage {
-  readonly ids = input<string>();
+  readonly id = input<string>();
   readonly copy = input<string>();
 
   protected readonly customersService = inject(CustomersService);
-  protected readonly customerName = (customer: Customer) => customer.name;
 }

@@ -97,8 +97,6 @@ const requiresTextsInUsedLanguages =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductForm {
-  readonly tabId = input<string>();
-  readonly shown = input(true);
   readonly product = input<ProductDetails>();
   readonly copyOf = input<ProductDetails>();
   readonly currencies = input<Currency[]>();

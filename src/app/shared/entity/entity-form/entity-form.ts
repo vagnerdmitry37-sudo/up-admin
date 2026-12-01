@@ -25,7 +25,6 @@ export class EntityForm {
   readonly form = input.required<FormGroup>();
   readonly value = input<object>();
   readonly copyOf = input<object>();
-  readonly tabId = input<string>();
 
   private readonly entityDrafts = inject(EntityDrafts, { optional: true });
   private readonly savedValue = signal<unknown>(undefined);
@@ -63,13 +62,11 @@ export class EntityForm {
 
     effect((onCleanup) => {
       const form = this.form();
-      const tabId = this.tabId();
       const { entityDrafts } = this;
-      if (entityDrafts && tabId !== undefined) {
+      if (entityDrafts) {
         onCleanup(
           untracked(() =>
             entityDrafts.register({
-              tabId,
               form,
               changed: this.changed,
               valid: this.valid,

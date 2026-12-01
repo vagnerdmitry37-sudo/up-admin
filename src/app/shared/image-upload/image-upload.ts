@@ -38,7 +38,6 @@ export class ImageUpload {
   readonly savedImages = input<Image[]>();
   readonly writer = input.required<ImageWriter>();
   readonly control = input.required<FormControl<readonly GalleryImage[]>>();
-  readonly active = input(true);
 
   private readonly appMessageService = inject(AppMessageService);
   private readonly fileUpload = viewChild(FileUpload);
@@ -57,7 +56,7 @@ export class ImageUpload {
       });
     });
     inject(ActionService).register(() =>
-      this.active() && this.gallery.selection().length > 0
+      this.gallery.selection().length > 0
         ? {
             delete: {
               run: this.deleteSelected,

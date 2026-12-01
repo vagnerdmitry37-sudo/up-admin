@@ -8,7 +8,7 @@ export interface SettingsPageActionsOptions {
 
 export const registerSettingsPageActions = (page: SettingsPageActionsOptions) => {
   const entityDrafts = inject(EntityDrafts);
-  const cannotSave = computed(() => !entityDrafts.hasChanges() || !entityDrafts.allChangesValid());
+  const cannotSave = computed(() => !entityDrafts.canSave());
 
   inject(ActionService).register(() => ({
     save: {

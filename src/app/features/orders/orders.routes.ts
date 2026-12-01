@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { UpQueryParams } from '@core/back-action';
 
-const backToOrderTabs: UpQueryParams = ({ orders }) => ({ ids: orders });
+const backToOrder: UpQueryParams = ({ order }) => ({ id: order });
 
 const routes: Routes = [
   {
@@ -20,7 +20,7 @@ const routes: Routes = [
       {
         path: 'items',
         title: 'Order items',
-        data: { entity: 'item', upQueryParams: backToOrderTabs },
+        data: { entity: 'item', upQueryParams: backToOrder },
         loadComponent: () =>
           import('./items/order-items-edit-page/order-items-edit-page').then(
             (m) => m.OrderItemsEditPage,

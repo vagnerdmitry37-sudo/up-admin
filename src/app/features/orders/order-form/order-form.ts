@@ -25,8 +25,6 @@ import { OrdersService } from '../orders.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderForm {
-  readonly tabId = input<string>();
-  readonly shown = input(true);
   readonly order = input<Order>();
   readonly copyOf = input<Order>();
 
@@ -44,16 +42,15 @@ export class OrderForm {
     const orderId = this.order()?.id;
     return orderId ? this.orderItemsService.forOrder(orderId) : undefined;
   });
-  protected readonly selection = signal<OrderItem[]>([]);
+  protected readonly selection = signal<OrderItem | undefined>(undefined);
 
   constructor() {
     registerOrderItemsActions({
       orderId: () => this.order()?.id,
       itemsApi: this.itemsApi,
-      selectedIds: () => this.selection().map((item) => item.id),
-      active: this.shown,
+      selectedId: () => this.selection()?.id,
       afterDelete: () => {
-        this.selection.set([]);
+        this.selection.set(undefined);
         this.itemList()?.reload();
       },
     });

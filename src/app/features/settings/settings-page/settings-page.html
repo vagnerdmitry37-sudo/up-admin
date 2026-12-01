@@ -1,5 +1,5 @@
 @if (settings(); as settings) {
-  <app-entity-form [form]="form" [value]="settings" tabId="settings">
+  <app-entity-form [form]="form" [value]="settings">
     <app-select-field label="Theme" [control]="form.controls.theme" [options]="themes()" />
   </app-entity-form>
 }

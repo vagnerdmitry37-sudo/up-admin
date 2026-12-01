@@ -26,18 +26,18 @@ export class EntityPage<T extends { id: string }> {
   readonly api = input.required<EntityListApi<T>>();
   readonly columns = input.required<TableColumn<T>[]>();
 
-  readonly selection = model<T[]>([]);
+  readonly selection = model<T | undefined>();
   readonly deleted = output<void>();
   private readonly entityList = viewChild.required(EntityList);
-  protected readonly selectedIds = computed(() => this.selection().map(({ id }) => id));
+  protected readonly selectedId = computed(() => this.selection()?.id);
 
   constructor() {
     registerEntityPageActions({
       entityName: this.entityName,
-      selectedIds: this.selectedIds,
+      selectedId: this.selectedId,
       deleteEntities: () => this.api().delete,
       afterDelete: () => {
-        this.selection.set([]);
+        this.selection.set(undefined);
         this.entityList().reload();
         this.deleted.emit();
       },

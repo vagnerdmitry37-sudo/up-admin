@@ -8,7 +8,7 @@ export interface CurrenciesPageActionsOptions {
 
 export const registerCurrenciesPageActions = (page: CurrenciesPageActionsOptions) => {
   const entityDrafts = inject(EntityDrafts);
-  const cannotSave = computed(() => !entityDrafts.hasChanges() || !entityDrafts.allChangesValid());
+  const cannotSave = computed(() => !entityDrafts.canSave());
 
   inject(ActionService).register(() => ({
     save: {
