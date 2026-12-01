@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateCurrencyRequest,
-  CurrenciesPageResponse,
   Currency,
   UpdateBaseCurrencyRequest,
   UpdateCurrencyRequest,
@@ -24,8 +24,7 @@ export class CurrenciesService {
     'currency',
   );
 
-  currencies = () =>
-    this.apiClient.resource<CurrenciesPageResponse>(() => `${this.url}?rows=${MAX_CURRENCIES}`);
+  currencies = () => rxResource({ stream: () => this.api.list(0, MAX_CURRENCIES) });
 
   updateBaseCurrency = (request: UpdateBaseCurrencyRequest) =>
     firstValueFrom(

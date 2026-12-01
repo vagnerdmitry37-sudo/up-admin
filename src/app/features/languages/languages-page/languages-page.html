@@ -9,9 +9,5 @@
 }
 
 <app-form-section heading="Languages">
-  <app-entity-page
-    [api]="languagesService.api"
-    [columns]="columns"
-    (deleted)="languages.reload()"
-  />
+  <app-entity-page [api]="listApi()" [columns]="columns" (deleted)="languages.reload()" />
 </app-form-section>

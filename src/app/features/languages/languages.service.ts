@@ -1,10 +1,10 @@
 import { Injectable, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateLanguageRequest,
   Language,
-  LanguagesPageResponse,
   UpdateDefaultLanguageRequest,
   UpdateLanguageRequest,
 } from '@core/api/models';
@@ -24,8 +24,7 @@ export class LanguagesService {
     'language',
   );
 
-  languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(() => `${this.url}?rows=${MAX_LANGUAGES}`);
+  languages = () => rxResource({ stream: () => this.api.list(0, MAX_LANGUAGES) });
 
   updateDefaultLanguage = (request: UpdateDefaultLanguageRequest) =>
     firstValueFrom(
