@@ -1,3 +1,5 @@
+$quill-toolbar-padding: 8px;
+
 :host {
   display: flex;
   flex-direction: column;
@@ -5,10 +7,72 @@
   min-width: 0;
 }
 
+.frame {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--p-iftalabel-top);
+  border: 1px solid var(--p-inputtext-border-color);
+  border-radius: var(--p-inputtext-border-radius);
+  background: var(--p-inputtext-background);
+  box-shadow: var(--p-inputtext-shadow);
+  transition: border-color var(--p-inputtext-transition-duration);
+
+  &:hover {
+    border-color: var(--p-inputtext-hover-border-color);
+  }
+
+  &:focus-within {
+    border-color: var(--p-inputtext-focus-border-color);
+
+    .label {
+      color: var(--p-iftalabel-focus-color);
+    }
+  }
+
+  &.invalid {
+    border-color: var(--p-inputtext-invalid-border-color);
+
+    .label {
+      color: var(--p-iftalabel-invalid-color);
+    }
+  }
+}
+
 .label {
+  padding: 0 var(--p-iftalabel-position-x);
+  line-height: 1;
   font-size: var(--p-iftalabel-font-size);
   font-weight: var(--p-iftalabel-font-weight);
   color: var(--p-iftalabel-color);
+  transition: color var(--p-iftalabel-transition-duration);
+}
+
+p-editor {
+  --p-editor-toolbar-border-color: transparent;
+  --p-editor-content-border-color: transparent;
+  --p-editor-toolbar-background: transparent;
+  --p-editor-content-background: transparent;
+}
+
+.ql-formats {
+  margin-inline-start: calc(var(--p-iftalabel-position-x) - #{$quill-toolbar-padding});
+}
+
+.ql-formats .ql-header {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.375rem;
+  border: 1px solid var(--p-inputtext-border-color);
+  border-radius: var(--p-inputtext-border-radius);
+  transition: border-color var(--p-inputtext-transition-duration);
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--p-inputtext-hover-border-color);
+  }
 }
 
 .error {

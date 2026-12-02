@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Editor, EditorInitEvent } from '@openng/optimus-ui/editor';
+import { EditorPassThrough } from '@openng/optimus-ui/types/editor';
 import { FormField, formFieldHost } from '../form-field';
 
 const HEADING_FORMAT = 'header';
@@ -16,6 +17,7 @@ const HEADING_FORMAT = 'header';
 export class EditorField {
   protected readonly field = inject(FormField);
   protected readonly formats = [HEADING_FORMAT];
+  protected readonly passThrough: EditorPassThrough = { toolbar: { style: { paddingBottom: '0' } } };
 
   protected readonly labelEditor = ({ editor }: EditorInitEvent) => {
     const root = (editor as { root: HTMLElement }).root;
