@@ -2892,6 +2892,9 @@ export interface components {
       shortDescription: {
         [key: string]: string;
       };
+      plan: {
+        [key: string]: string;
+      };
       prices: components['schemas']['ProductPriceRequest'][];
       individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
@@ -3070,6 +3073,9 @@ export interface components {
       shortDescription: {
         [key: string]: string;
       };
+      plan: {
+        [key: string]: string;
+      };
       individualTransfer: null | components['schemas']['IndividualTransferResponse'];
       prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
@@ -3194,6 +3200,9 @@ export interface components {
         [key: string]: string;
       };
       shortDescription: {
+        [key: string]: string;
+      };
+      plan: {
         [key: string]: string;
       };
       prices: components['schemas']['ProductPriceRequest'][];

@@ -41,6 +41,8 @@
         @if (isIndividualTransfer()) {
           <app-individual-transfer-fields [group]="texts.controls.individualTransfer" />
         }
+
+        <app-editor-field label="Plan" [control]="texts.controls.plan" />
       }
     </app-form-section>
 

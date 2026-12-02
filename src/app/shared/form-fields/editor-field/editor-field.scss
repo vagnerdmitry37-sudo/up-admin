@@ -1,0 +1,17 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--p-iftalabel-font-size);
+  font-weight: var(--p-iftalabel-font-weight);
+  color: var(--p-iftalabel-color);
+}
+
+.error {
+  min-height: 1lh;
+  color: var(--p-form-field-invalid-border-color);
+}

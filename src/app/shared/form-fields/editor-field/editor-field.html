@@ -1,0 +1,9 @@
+<span class="label" [id]="field.labelId">{{ field.label() }}</span>
+<p-editor [formControl]="field.control()" [formats]="formats" (onInit)="labelEditor($event)">
+  <ng-template #header>
+    <span class="ql-formats">
+      <button type="button" class="ql-header" value="3" aria-label="Heading"></button>
+    </span>
+  </ng-template>
+</p-editor>
+<small class="error" [id]="field.errorId" aria-live="polite">{{ field.message() }}</small>

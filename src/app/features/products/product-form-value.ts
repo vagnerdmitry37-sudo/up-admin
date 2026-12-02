@@ -24,6 +24,7 @@ export interface ProductLanguageTexts {
   name: string;
   shortDescription: string;
   seoDescription: string;
+  plan: string | null;
   individualTransfer: IndividualTransferTexts;
 }
 
@@ -54,7 +55,14 @@ const toPriceRequests = (amounts: PriceAmounts): ProductPriceRequest[] =>
 
 const toProductTexts = (product: ProductDetails): ProductTexts => {
   const { from, to } = product.individualTransfer ?? EMPTY_INDIVIDUAL_TRANSFER;
-  const localizedTexts = [product.name, product.shortDescription, product.seoDescription, from, to];
+  const localizedTexts = [
+    product.name,
+    product.shortDescription,
+    product.seoDescription,
+    product.plan,
+    from,
+    to,
+  ];
   const languageCodes = new Set(localizedTexts.flatMap((text) => Object.keys(text)));
   return Object.fromEntries(
     [...languageCodes].map((languageCode) => [
@@ -63,6 +71,7 @@ const toProductTexts = (product: ProductDetails): ProductTexts => {
         name: product.name[languageCode] ?? '',
         shortDescription: product.shortDescription[languageCode] ?? '',
         seoDescription: product.seoDescription[languageCode] ?? '',
+        plan: product.plan[languageCode] ?? '',
         individualTransfer: { from: from[languageCode] ?? '', to: to[languageCode] ?? '' },
       },
     ]),
@@ -71,7 +80,7 @@ const toProductTexts = (product: ProductDetails): ProductTexts => {
 
 const toLocalizedText = (
   texts: ProductTexts,
-  textOf: (languageTexts: ProductLanguageTexts) => string,
+  textOf: (languageTexts: ProductLanguageTexts) => string | null,
 ): LocalizedText =>
   Object.fromEntries(
     Object.entries(texts).flatMap(([languageCode, languageTexts]) => {
@@ -100,6 +109,7 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
+  plan: toLocalizedText(value.texts, (texts) => texts.plan),
   prices: toPriceRequests(value.prices),
   individualTransfer: toIndividualTransferRequest(value),
 });
