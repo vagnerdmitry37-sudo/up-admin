@@ -13,6 +13,7 @@ import { ReferenceDataService } from '@core/reference-data.service';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
+import { SearchField } from '@shared/form-fields/search-field/search-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
@@ -25,8 +26,8 @@ import {
   IndividualTransferFields,
   IndividualTransferGroup,
 } from '../individual-transfer-fields/individual-transfer-fields';
-import { ProductFormValue, toProductFormValue } from '../product-form-value';
-import { INDIVIDUAL_TRANSFER, pricingTypeLabel } from '../product-types';
+import { MeetingPointOption, ProductFormValue, toProductFormValue } from '../product-form-value';
+import { INDIVIDUAL_TRANSFER, maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
 type LanguageTextsGroup = FormGroup<{
@@ -40,6 +41,11 @@ type LanguageTextsGroup = FormGroup<{
 type ProductTextsForm = FormGroup<{
   type: FormControl<ProductType | null>;
   texts: FormRecord<LanguageTextsGroup>;
+}>;
+
+type ProductMeetingPointsForm = FormGroup<{
+  type: FormControl<ProductType | null>;
+  meetingPoints: FormControl<MeetingPointOption[]>;
 }>;
 
 const NAME_MAX_LENGTH = 200;
@@ -84,10 +90,24 @@ const requiresTextsInUsedLanguages =
     return null;
   };
 
+const limitsMeetingPoints =
+  (maxFor: (type: ProductType | null) => number | null): ValidatorFn =>
+  (control) => {
+    const form = control as ProductMeetingPointsForm;
+    const field = form.controls.meetingPoints;
+    const max = maxFor(form.controls.type.value);
+    const tooMany = max !== null && field.value.length > max;
+    if (tooMany !== field.hasError('maxMeetingPoints')) {
+      field.setErrors(tooMany ? { maxMeetingPoints: true } : null);
+    }
+    return null;
+  };
+
 @Component({
   selector: 'app-product-form',
   imports: [
     NumberField,
+    SearchField,
     SelectField,
     TextField,
     TextareaField,
@@ -119,12 +139,18 @@ export class ProductForm {
   });
   protected readonly formValue = computed(() => {
     const product = this.product();
-    return product ? toProductFormValue(product) : undefined;
+    return product ? toProductFormValue(product, this.defaultLanguageCode()) : undefined;
   });
   protected readonly copyValue = computed((): ProductFormValue | undefined => {
     const copyOf = this.copyOf();
-    return copyOf ? { ...toProductFormValue(copyOf), status: NEW_PRODUCT_STATUS } : undefined;
+    return copyOf
+      ? { ...toProductFormValue(copyOf, this.defaultLanguageCode()), status: NEW_PRODUCT_STATUS }
+      : undefined;
   });
+
+  private readonly defaultLanguageCode = computed(
+    () => this.languages()?.find((language) => language.isDefault)?.code ?? '',
+  );
 
   protected readonly languageOptions = computed(() =>
     (this.languages() ?? []).map((language) => ({
@@ -163,7 +189,17 @@ export class ProductForm {
     return label ? `Prices · ${label}` : 'Prices';
   });
 
-  protected readonly imageWriter = inject(ProductsService).imageWriter;
+  private readonly maxMeetingPoints = computed(() =>
+    maxMeetingPoints(this.productTypes(), this.type()),
+  );
+  protected readonly meetingPointsMessages = computed(() => ({
+    maxMeetingPoints: `Select at most ${this.maxMeetingPoints()} meeting point for this type.`,
+  }));
+  protected readonly meetingPointLabel = (meetingPoint: MeetingPointOption) => meetingPoint.name;
+
+  private readonly productsService = inject(ProductsService);
+  protected readonly imageWriter = this.productsService.imageWriter;
+  protected readonly searchMeetingPoints = this.productsService.searchMeetingPoints;
 
   protected readonly priceLabel = (currency: Currency) =>
     `${currency.code} ${currency.symbol}${currency.isBase ? ' (base)' : ''}`;
@@ -207,10 +243,16 @@ export class ProductForm {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
         status: this.formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
         texts,
+        meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
         prices,
         images: this.formBuilder.control<readonly GalleryImage[]>([]),
       },
-      { validators: [requiresTextsInUsedLanguages(defaultLanguageCode)] },
+      {
+        validators: [
+          requiresTextsInUsedLanguages(defaultLanguageCode),
+          limitsMeetingPoints((type) => maxMeetingPoints(this.productTypes(), type)),
+        ],
+      },
     );
   }
 

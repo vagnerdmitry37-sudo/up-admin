@@ -6,6 +6,7 @@ import {
   CurrenciesPageResponse,
   Image,
   LanguagesPageResponse,
+  MeetingPointsPageResponse,
   Product,
   ProductDetails,
   UpdateImageOrderRequest,
@@ -13,9 +14,10 @@ import {
 } from '@core/api/models';
 import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
 import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
-import { firstValueFrom } from 'rxjs';
+import { Observable, firstValueFrom, map } from 'rxjs';
 import {
   CompleteProductFormValue,
+  MeetingPointOption,
   ProductFormValue,
   toCreateProductRequest,
   toUpdateProductRequest,
@@ -23,6 +25,7 @@ import {
 
 const MAX_CURRENCIES = 200;
 const MAX_LANGUAGES = 100;
+const MAX_MEETING_POINT_OPTIONS = 20;
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
@@ -65,6 +68,13 @@ export class ProductsService {
     this.apiClient.resource<CurrenciesPageResponse>(
       () => `${this.apiBaseUrl}/currencies?rows=${MAX_CURRENCIES}`,
     );
+
+  searchMeetingPoints = (query: string): Observable<MeetingPointOption[]> =>
+    this.apiClient
+      .get<MeetingPointsPageResponse>(`${this.apiBaseUrl}/meeting-points`, {
+        params: { globalFilter: query, rows: MAX_MEETING_POINT_OPTIONS },
+      })
+      .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
 
   languages = () =>
     this.apiClient.resource<LanguagesPageResponse>(

@@ -1,0 +1,54 @@
+@if (form(); as form) {
+  <app-entity-form [form]="form" [value]="formValue()" [copyOf]="copyValue()">
+    <app-form-section heading="Texts">
+      @if (languageOptions().length > 0) {
+        <app-select-field
+          label="Language"
+          [control]="textsLanguage()"
+          [options]="languageOptions()"
+        />
+      }
+
+      @if (texts(); as texts) {
+        <app-text-field
+          label="Name"
+          [control]="texts.controls.name"
+          [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+        />
+
+        <app-textarea-field
+          label="Description"
+          [control]="texts.controls.description"
+          [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+        />
+      }
+    </app-form-section>
+
+    <app-form-section heading="Map">
+      <app-text-field
+        label="Map link"
+        [control]="form.controls.mapUrl"
+        [messages]="{
+          required: 'Paste the Google Maps link.',
+          pattern: 'Paste a link that starts with https://.',
+          maxlength: 'Use 2000 characters or fewer.',
+        }"
+      />
+
+      @if (meetingPoint()?.mapUrl; as mapUrl) {
+        <a pButton [text]="true" [href]="mapUrl" target="_blank" rel="noopener noreferrer"
+          >Open map link</a
+        >
+      }
+    </app-form-section>
+
+    <app-form-section heading="Images">
+      <app-image-upload
+        [entityId]="meetingPoint()?.id"
+        [savedImages]="meetingPoint()?.images"
+        [writer]="imageWriter"
+        [control]="form.controls.images"
+      />
+    </app-form-section>
+  </app-entity-form>
+}

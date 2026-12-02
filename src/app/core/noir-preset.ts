@@ -121,6 +121,11 @@ export const NoirPreset = definePreset(Aura, {
         }
       `,
     },
+    editor: {
+      content: {
+        background: '{form.field.background}',
+      },
+    },
     textarea: {
       css: `
         .p-textarea {

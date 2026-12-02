@@ -53,6 +53,17 @@
       }
     </app-form-section>
 
+    <app-form-section heading="Meeting points">
+      <app-search-field
+        label="Meeting points"
+        [control]="form.controls.meetingPoints"
+        [search]="searchMeetingPoints"
+        [optionLabel]="meetingPointLabel"
+        [multiple]="true"
+        [messages]="meetingPointsMessages()"
+      />
+    </app-form-section>
+
     <app-form-section [heading]="pricesHeading()">
       @for (currency of currencies(); track currency.id) {
         <app-number-field

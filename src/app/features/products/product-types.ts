@@ -10,3 +10,6 @@ export const pricingTypeLabel = (
   const pricingType = productTypes.find((option) => option.value === type)?.pricingType;
   return pricingTypes.find((option) => option.value === pricingType)?.label;
 };
+
+export const maxMeetingPoints = (productTypes: ProductTypeOption[], type: ProductType | null) =>
+  productTypes.find((option) => option.value === type)?.maxMeetingPoints ?? null;

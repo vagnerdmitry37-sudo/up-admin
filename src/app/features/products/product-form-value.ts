@@ -1,6 +1,7 @@
 import {
   CreateProductRequest,
   IndividualTransfer,
+  MeetingPointDetails,
   ProductDetails,
   ProductPrice,
   ProductPriceRequest,
@@ -31,10 +32,16 @@ export interface ProductLanguageTexts {
 
 export type ProductTexts = Record<string, ProductLanguageTexts>;
 
+export interface MeetingPointOption {
+  id: string;
+  name: string;
+}
+
 export interface ProductFormValue {
   type: ProductType | null;
   status: ProductStatus;
   texts: ProductTexts;
+  meetingPoints: MeetingPointOption[];
   prices: PriceAmounts;
   images: readonly GalleryImage[];
 }
@@ -99,10 +106,24 @@ const toIndividualTransferRequest = (value: CompleteProductFormValue) =>
       }
     : null;
 
-export const toProductFormValue = (product: ProductDetails): ProductFormValue => ({
+const toMeetingPointOption = (
+  meetingPoint: MeetingPointDetails,
+  languageCode: string,
+): MeetingPointOption => ({
+  id: meetingPoint.id,
+  name: meetingPoint.name[languageCode] ?? Object.values(meetingPoint.name)[0] ?? '',
+});
+
+export const toProductFormValue = (
+  product: ProductDetails,
+  defaultLanguageCode: string,
+): ProductFormValue => ({
   type: product.type,
   status: product.status,
   texts: toProductTexts(product),
+  meetingPoints: product.meetingPoints.map((meetingPoint) =>
+    toMeetingPointOption(meetingPoint, defaultLanguageCode),
+  ),
   prices: toPriceAmounts(product.prices),
   images: [],
 });
@@ -115,6 +136,7 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
   plan: toLocalizedText(value.texts, (texts) => texts.plan),
   prices: toPriceRequests(value.prices),
+  meetingPointIds: value.meetingPoints.map((meetingPoint) => meetingPoint.id),
   individualTransfer: toIndividualTransferRequest(value),
 });
 

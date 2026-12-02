@@ -1119,6 +1119,313 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/meeting-points': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: {
+          first?: number;
+          rows?: number;
+          globalFilter?: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['MeetingPointsPageResponse'];
+            'application/json': components['schemas']['MeetingPointsPageResponse'];
+            'text/json': components['schemas']['MeetingPointsPageResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateMeetingPointRequest'][];
+          'text/json': components['schemas']['UpdateMeetingPointRequest'][];
+          'application/*+json': components['schemas']['UpdateMeetingPointRequest'][];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['MeetingPointDetailsResponse'][];
+            'application/json': components['schemas']['MeetingPointDetailsResponse'][];
+            'text/json': components['schemas']['MeetingPointDetailsResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['CreateMeetingPointRequest'][];
+          'text/json': components['schemas']['CreateMeetingPointRequest'][];
+          'application/*+json': components['schemas']['CreateMeetingPointRequest'][];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['MeetingPointDetailsResponse'][];
+            'application/json': components['schemas']['MeetingPointDetailsResponse'][];
+            'text/json': components['schemas']['MeetingPointDetailsResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    delete: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/meeting-points/by-ids': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['MeetingPointDetailsResponse'][];
+            'application/json': components['schemas']['MeetingPointDetailsResponse'][];
+            'text/json': components['schemas']['MeetingPointDetailsResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/languages': {
     parameters: {
       query?: never;
@@ -2865,6 +3172,15 @@ export interface components {
       name: string;
       nativeName: string;
     };
+    CreateMeetingPointRequest: {
+      name: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+      mapUrl: string;
+    };
     CreateOrderItemRequest: {
       /** Format: uuid */
       productId: string;
@@ -2897,6 +3213,7 @@ export interface components {
         [key: string]: string;
       };
       prices: components['schemas']['ProductPriceRequest'][];
+      meetingPointIds: string[];
       individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
     CurrenciesPageResponse: {
@@ -2948,7 +3265,7 @@ export interface components {
     /** Format: binary */
     IFormFile: string;
     /** @enum {unknown} */
-    ImageEntityType: 'Product';
+    ImageEntityType: 'Product' | 'MeetingPoint';
     ImageResponse: {
       /** Format: uuid */
       id: string;
@@ -2995,6 +3312,29 @@ export interface components {
     LoginRequest: {
       email: string;
       password: string;
+    };
+    MeetingPointDetailsResponse: {
+      /** Format: uuid */
+      id: string;
+      name: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+      mapUrl: string;
+      images: components['schemas']['ImageResponse'][];
+    };
+    MeetingPointResponse: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      mapUrl: string;
+    };
+    MeetingPointsPageResponse: {
+      items: components['schemas']['MeetingPointResponse'][];
+      /** Format: int32 */
+      totalRecords: number;
     };
     MeResponse: {
       /** Format: uuid */
@@ -3081,6 +3421,7 @@ export interface components {
       individualTransfer: null | components['schemas']['IndividualTransferResponse'];
       prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
+      meetingPoints: components['schemas']['MeetingPointDetailsResponse'][];
     };
     ProductPriceRequest: {
       /** Format: uuid */
@@ -3126,6 +3467,8 @@ export interface components {
       value: components['schemas']['ProductType'];
       label: string;
       pricingType: components['schemas']['PricingType'];
+      /** Format: int32 */
+      maxMeetingPoints: null | number;
     };
     ReferenceDataResponse: {
       productTypes: components['schemas']['ProductTypeOption'][];
@@ -3180,6 +3523,17 @@ export interface components {
       name: string;
       nativeName: string;
     };
+    UpdateMeetingPointRequest: {
+      /** Format: uuid */
+      id: string;
+      name: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+      mapUrl: string;
+    };
     UpdateOrderItemRequest: {
       /** Format: uuid */
       id: string;
@@ -3217,6 +3571,7 @@ export interface components {
         [key: string]: string;
       };
       prices: components['schemas']['ProductPriceRequest'][];
+      meetingPointIds: string[];
       individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
     UpdateUserSettingsRequest: {
