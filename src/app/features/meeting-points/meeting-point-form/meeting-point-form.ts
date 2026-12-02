@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { DomSanitizer } from '@angular/platform-browser';
 import {
   FormControl,
   FormGroup,
@@ -9,7 +10,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Language, MeetingPointDetails } from '@core/api/models';
-import { ButtonDirective } from '@openng/optimus-ui/button';
+import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
@@ -17,7 +18,7 @@ import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field
 import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
 import { ImageUpload } from '@shared/image-upload/image-upload';
-import { startWith, switchMap } from 'rxjs';
+import { EMPTY, startWith, switchMap } from 'rxjs';
 import { MeetingPointFormValue, toMeetingPointFormValue } from '../meeting-point-form-value';
 import { MeetingPointsService } from '../meeting-points.service';
 
@@ -49,7 +50,6 @@ const requiresNameInUsedLanguages =
 @Component({
   selector: 'app-meeting-point-form',
   imports: [
-    ButtonDirective,
     EntityForm,
     FormSection,
     ImageUpload,
@@ -58,6 +58,7 @@ const requiresNameInUsedLanguages =
     TextareaField,
   ],
   templateUrl: './meeting-point-form.html',
+  styleUrl: './meeting-point-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MeetingPointForm {
@@ -66,6 +67,7 @@ export class MeetingPointForm {
   readonly languages = input<Language[]>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
+  private readonly sanitizer = inject(DomSanitizer);
 
   protected readonly imageWriter = inject(MeetingPointsService).imageWriter;
 
@@ -97,6 +99,22 @@ export class MeetingPointForm {
     ),
     { initialValue: '' },
   );
+  protected readonly mapUrl = toSignal(
+    toObservable(this.form).pipe(
+      switchMap((form) => {
+        const mapUrlControl = form?.controls.mapUrl;
+        return mapUrlControl
+          ? mapUrlControl.valueChanges.pipe(startWith(mapUrlControl.value))
+          : EMPTY;
+      }),
+    ),
+    { initialValue: '' },
+  );
+
+  protected readonly mapPreviewUrl = computed(() =>
+  this.sanitizer.bypassSecurityTrustResourceUrl(this.mapUrl())
+);
+
   protected readonly texts = computed(
     () => this.form()?.controls.texts.controls[this.textsLanguageCode()],
   );

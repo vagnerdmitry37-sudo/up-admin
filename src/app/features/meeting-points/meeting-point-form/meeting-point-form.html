@@ -35,10 +35,14 @@
         }"
       />
 
-      @if (meetingPoint()?.mapUrl; as mapUrl) {
-        <a pButton [text]="true" [href]="mapUrl" target="_blank" rel="noopener noreferrer"
-          >Open map link</a
-        >
+      @if (mapPreviewUrl(); as mapPreviewUrl) {
+        <iframe
+          class="map-preview"
+          title="Map preview"
+          [src]="mapPreviewUrl"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
       }
     </app-form-section>
 

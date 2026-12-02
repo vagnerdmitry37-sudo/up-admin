@@ -1,0 +1,12 @@
+.map-preview {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 20rem;
+  border: 1px solid var(--p-inputtext-border-color);
+  border-radius: var(--p-inputtext-border-radius);
+}
+
+.map-placeholder {
+  display: flex;
+}
