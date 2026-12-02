@@ -22,10 +22,7 @@
     severity="secondary"
     [rounded]="true"
     size="small"
-    [routerLink]="disabled() ? null : link()"
-    [class.p-disabled]="disabled()"
-    [attr.aria-disabled]="disabled()"
-    [attr.tabindex]="disabled() ? -1 : null"
+    [routerLink]="link()"
     [attr.aria-label]="label()"
   >
     @for (shown of [{ icon: icon() }]; track shown.icon) {

@@ -67,15 +67,12 @@ describe('registerEntityPageActions', () => {
     expect(linkOf('create')).toBe('/products/editor?copy=1');
   });
 
-  it('disables Edit and Delete while nothing is selected, and links Edit to the selected record', () => {
-    const { edit, delete: remove } = actionService.actions();
-    expect(edit?.disabled?.()).toBe(true);
-    expect(remove?.disabled?.()).toBe(true);
-    expect(linkOf('edit')).toBeNull();
+  it('hides Edit and Delete while nothing is selected, and links Edit to the selected record', () => {
+    expect(actionService.actions().edit).toBeNull();
+    expect(actionService.actions().delete).toBeNull();
 
     listPage.selectedId.set('1');
-    expect(edit?.disabled?.()).toBe(false);
-    expect(remove?.disabled?.()).toBe(false);
+    expect(actionService.actions().delete).toBeTruthy();
     expect(linkOf('edit')).toBe('/products/editor?id=1');
   });
 

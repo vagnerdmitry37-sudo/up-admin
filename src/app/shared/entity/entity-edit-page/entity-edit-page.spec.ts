@@ -84,7 +84,7 @@ describe('EntityEditPage', () => {
     await harness.fixture.whenStable();
   };
 
-  const saveDisabled = () => actionService.actions().save?.disabled?.();
+  const saveHidden = () => !actionService.actions().save;
 
   const save = async () => {
     await actionService.actions().save?.run();
@@ -124,12 +124,12 @@ describe('EntityEditPage', () => {
     actionService = TestBed.inject(ActionService);
   });
 
-  it('opens an empty form without id, with Save disabled and only Save registered', async () => {
+  it('opens an empty form without id, with Save hidden and only Save registered', async () => {
     await open('/products/editor');
 
     expect(nameInput()!.value).toBe('');
     expect(api.get).not.toHaveBeenCalled();
-    expect(saveDisabled()).toBe(true);
+    expect(saveHidden()).toBe(true);
     expect(actionService.actions().create).toBeUndefined();
   });
 
@@ -144,13 +144,13 @@ describe('EntityEditPage', () => {
     await open('/products/editor?id=1');
 
     await typeName('Bicycle');
-    expect(saveDisabled()).toBe(false);
+    expect(saveHidden()).toBe(false);
 
     await typeName('');
-    expect(saveDisabled()).toBe(true);
+    expect(saveHidden()).toBe(true);
 
     await typeName('Bike');
-    expect(saveDisabled()).toBe(true);
+    expect(saveHidden()).toBe(true);
   });
 
   it('creates a new record, then shows it under its new id', async () => {
@@ -162,7 +162,7 @@ describe('EntityEditPage', () => {
     expect(api.create).toHaveBeenCalledExactlyOnceWith([{ name: 'Scooter' }]);
     expect(api.update).not.toHaveBeenCalled();
     expect(router.url).toBe('/products/editor?id=9');
-    expect(saveDisabled()).toBe(true);
+    expect(saveHidden()).toBe(true);
 
     await typeName('E-scooter');
     await save();
@@ -180,7 +180,7 @@ describe('EntityEditPage', () => {
     expect(api.update).toHaveBeenCalledExactlyOnceWith([{ id: '1', name: 'Bicycle' }]);
     expect(api.create).not.toHaveBeenCalled();
     expect(router.url).toBe('/products/editor?id=1');
-    expect(saveDisabled()).toBe(true);
+    expect(saveHidden()).toBe(true);
   });
 
   it('opens a copy as a changed new record that Save creates', async () => {
@@ -188,7 +188,7 @@ describe('EntityEditPage', () => {
 
     expect(api.get).toHaveBeenCalledExactlyOnceWith(['2']);
     expect(nameInput()!.value).toBe('Car');
-    expect(saveDisabled()).toBe(false);
+    expect(saveHidden()).toBe(false);
 
     await save();
 

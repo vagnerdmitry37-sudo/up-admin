@@ -4,13 +4,13 @@ import { TrackedRequest } from '@core/request-tracker/tracked-request';
 
 export interface RunAction {
   run: () => unknown;
-  disabled?: () => boolean;
   request?: TrackedRequest;
+  visible?: () => boolean;
 }
 
 export interface LinkAction {
   link: () => UrlTree | null;
-  disabled?: () => boolean;
+  visible?: () => boolean;
 }
 
 export type Action = RunAction | LinkAction;
@@ -27,12 +27,20 @@ export type ActionName = keyof Actions;
 
 export type ActionLayer = () => Actions;
 
+const withoutHiddenActions = (actions: Actions): Actions =>
+  Object.fromEntries(
+    Object.entries(actions).map(([name, action]: [string, Action | null | undefined]) => [
+      name,
+      action?.visible?.() === false ? null : action,
+    ]),
+  );
+
 @Injectable({ providedIn: 'root' })
 export class ActionService {
   private readonly layers = signal<ActionLayer[]>([]);
 
   readonly actions = computed<Actions>(() =>
-    Object.assign({}, ...this.layers().map((layer) => layer())),
+    withoutHiddenActions(Object.assign({}, ...this.layers().map((layer) => layer()))),
   );
 
   register(layer: ActionLayer): void {

@@ -16,11 +16,11 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
   const route = inject(ActivatedRoute);
   const entityDrafts = inject(EntityDrafts);
 
-  const orderUnsaved = computed(() => !options.orderId());
-  const nothingSelected = computed(() => !options.selectedId());
-  const cannotCreate = computed(() => orderUnsaved() || entityDrafts.hasChanges());
-  const cannotEdit = computed(() => cannotCreate() || nothingSelected());
-  const cannotDelete = computed(() => orderUnsaved() || nothingSelected());
+  const orderSaved = computed(() => Boolean(options.orderId()));
+  const hasSelection = computed(() => Boolean(options.selectedId()));
+  const canCreate = computed(() => orderSaved() && !entityDrafts.hasChanges());
+  const canEdit = computed(() => canCreate() && hasSelection());
+  const canDelete = computed(() => orderSaved() && hasSelection());
 
   const itemEditorLink = (itemQueryParams: Record<string, string> = {}) =>
     router.createUrlTree(['items'], {
@@ -48,12 +48,12 @@ export function registerOrderItemsActions(options: OrderItemsActionsOptions): vo
   };
 
   inject(ActionService).register(() => ({
-    create: { link: createOrCopyLink, disabled: cannotCreate },
-    edit: { link: editSelectedLink, disabled: cannotEdit },
+    create: { link: createOrCopyLink, visible: canCreate },
+    edit: { link: editSelectedLink, visible: canEdit },
     delete: {
       run: deleteSelected,
-      disabled: cannotDelete,
       request: { entity: 'item', operation: 'delete' },
+      visible: canDelete,
     },
   }));
 }

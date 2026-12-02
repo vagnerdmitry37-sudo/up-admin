@@ -42,8 +42,8 @@ export function registerEntityEditPageActions<T extends { id: string }>(
   inject(ActionService).register(() => ({
     save: {
       run: save,
-      disabled: () => !entityDrafts.canSave(),
       request: { entity: page.entityName, operation: 'save' },
+      visible: entityDrafts.canSave,
     },
   }));
 }

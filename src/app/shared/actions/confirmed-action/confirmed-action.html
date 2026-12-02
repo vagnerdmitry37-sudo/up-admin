@@ -7,7 +7,7 @@
   [label]="label()"
   [icon]="look()?.icon ?? icon()"
   [iconMotion]="look()?.motion ?? 'icon-swap'"
-  [disabled]="!look() && ((action().disabled?.() ?? false) || loading())"
+  [disabled]="!look() && loading()"
   [attr.aria-busy]="loading()"
   [class.motion-alarm]="look()?.alarm"
 >

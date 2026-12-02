@@ -13,7 +13,7 @@ export interface EntityPageActionsOptions {
 export function registerEntityPageActions(page: EntityPageActionsOptions): void {
   const router = inject(Router);
   const route = inject(ActivatedRoute);
-  const nothingSelected = computed(() => !page.selectedId());
+  const hasSelection = computed(() => Boolean(page.selectedId()));
 
   const editorLink = (queryParams?: Record<string, string>) =>
     router.createUrlTree(['editor'], { relativeTo: route, queryParams });
@@ -38,11 +38,11 @@ export function registerEntityPageActions(page: EntityPageActionsOptions): void 
 
   inject(ActionService).register(() => ({
     create: { link: createOrCopyLink },
-    edit: { link: editSelectedLink, disabled: nothingSelected },
+    edit: { link: editSelectedLink, visible: hasSelection },
     delete: {
       run: deleteSelected,
-      disabled: nothingSelected,
       request: { entity: page.entityName, operation: 'delete' },
+      visible: hasSelection,
     },
   }));
 }

@@ -55,16 +55,13 @@ export class ImageUpload {
         this.gallery.revokeUnused();
       });
     });
-    inject(ActionService).register(() =>
-      this.gallery.selection().length > 0
-        ? {
-            delete: {
-              run: this.deleteSelected,
-              request: { entity: 'image', operation: 'delete' },
-            },
-          }
-        : {},
-    );
+    inject(ActionService).register(() => ({
+      delete: {
+        run: this.deleteSelected,
+        request: { entity: 'image', operation: 'delete' },
+        visible: () => this.gallery.selection().length > 0,
+      },
+    }));
   }
 
   protected readonly isSelected = (image: GalleryImage) =>

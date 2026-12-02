@@ -46,9 +46,7 @@ export class ConfirmedAction {
 
   protected readonly look = outcomeLook(this.outcome, () => this.ring().spinning());
 
-  protected readonly blocked = computed(
-    () => Boolean(this.look()) || this.loading() || (this.action().disabled?.() ?? false),
-  );
+  protected readonly blocked = computed(() => Boolean(this.look()) || this.loading());
 
   protected async run(): Promise<void> {
     this.outcome.set(undefined);
