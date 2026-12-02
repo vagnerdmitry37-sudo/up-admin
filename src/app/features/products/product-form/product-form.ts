@@ -8,7 +8,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { Currency, Language, ProductDetails, ProductType } from '@core/api/models';
+import { Currency, Language, ProductDetails, ProductStatus, ProductType } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
@@ -25,7 +25,7 @@ import {
   IndividualTransferFields,
   IndividualTransferGroup,
 } from '../individual-transfer-fields/individual-transfer-fields';
-import { toProductFormValue } from '../product-form-value';
+import { ProductFormValue, toProductFormValue } from '../product-form-value';
 import { INDIVIDUAL_TRANSFER, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
@@ -46,6 +46,7 @@ const NAME_MAX_LENGTH = 200;
 const SHORT_DESCRIPTION_MAX_LENGTH = 200;
 const SEO_DESCRIPTION_MAX_LENGTH = 160;
 const ROUTE_LOCATION_MAX_LENGTH = 200;
+const NEW_PRODUCT_STATUS: ProductStatus = 'Draft';
 
 const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
 
@@ -110,6 +111,7 @@ export class ProductForm {
 
   private readonly referenceDataService = inject(ReferenceDataService);
   protected readonly productTypes = this.referenceDataService.productTypes;
+  protected readonly productStatuses = this.referenceDataService.productStatuses;
   protected readonly form = computed(() => {
     const currencies = this.currencies();
     const languages = this.languages();
@@ -119,9 +121,9 @@ export class ProductForm {
     const product = this.product();
     return product ? toProductFormValue(product) : undefined;
   });
-  protected readonly copyValue = computed(() => {
+  protected readonly copyValue = computed((): ProductFormValue | undefined => {
     const copyOf = this.copyOf();
-    return copyOf ? toProductFormValue(copyOf) : undefined;
+    return copyOf ? { ...toProductFormValue(copyOf), status: NEW_PRODUCT_STATUS } : undefined;
   });
 
   protected readonly languageOptions = computed(() =>
@@ -203,6 +205,7 @@ export class ProductForm {
     return this.formBuilder.group(
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
+        status: this.formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
         texts,
         prices,
         images: this.formBuilder.control<readonly GalleryImage[]>([]),

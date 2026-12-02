@@ -2883,6 +2883,7 @@ export interface components {
     };
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
+      status: components['schemas']['ProductStatus'];
       name: {
         [key: string]: string;
       };
@@ -3064,6 +3065,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
+      status: components['schemas']['ProductStatus'];
       name: {
         [key: string]: string;
       };
@@ -3099,6 +3101,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
+      status: components['schemas']['ProductStatus'];
       name: string;
       seoDescription: string;
       shortDescription: string;
@@ -3112,6 +3115,12 @@ export interface components {
       totalRecords: number;
     };
     /** @enum {unknown} */
+    ProductStatus: 'Draft' | 'Published' | 'Archived';
+    ProductStatusOption: {
+      value: components['schemas']['ProductStatus'];
+      label: string;
+    };
+    /** @enum {unknown} */
     ProductType: 'GroupExcursion' | 'IndividualExcursion' | 'IndividualTransfer' | 'GroupTransfer';
     ProductTypeOption: {
       value: components['schemas']['ProductType'];
@@ -3120,6 +3129,7 @@ export interface components {
     };
     ReferenceDataResponse: {
       productTypes: components['schemas']['ProductTypeOption'][];
+      productStatuses: components['schemas']['ProductStatusOption'][];
       pricingTypes: components['schemas']['PricingTypeOption'][];
       orderStatuses: components['schemas']['OrderStatusOption'][];
       themes: components['schemas']['ThemeOption'][];
@@ -3193,6 +3203,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
+      status: components['schemas']['ProductStatus'];
       name: {
         [key: string]: string;
       };

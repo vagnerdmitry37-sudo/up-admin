@@ -7,6 +7,13 @@
       [messages]="{ required: 'Select a type.' }"
     />
 
+    <app-select-field
+      label="Status"
+      [control]="form.controls.status"
+      [options]="productStatuses()"
+      [messages]="{ required: 'Select a status.' }"
+    />
+
     <app-form-section heading="Texts">
       @if (languageOptions().length > 0) {
         <app-select-field

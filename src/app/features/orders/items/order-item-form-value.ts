@@ -6,8 +6,10 @@ import {
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
 
+export type ProductOption = Pick<Product, 'id' | 'type' | 'name'>;
+
 export interface OrderItemFormValue {
-  product: Product | null;
+  product: ProductOption | null;
   startsAt: Date | null;
   passengers: number;
   pickupAddress: string;
@@ -15,17 +17,14 @@ export interface OrderItemFormValue {
 }
 
 export interface CompleteOrderItemFormValue extends OrderItemFormValue {
-  product: Product;
+  product: ProductOption;
   startsAt: Date;
 }
 
-const productOptionOf = (item: OrderItem): Product => ({
+const productOptionOf = (item: OrderItem): ProductOption => ({
   id: item.productId,
   type: item.productType,
   name: item.productName,
-  prices: [],
-  seoDescription: '',
-  shortDescription: '',
 });
 
 export const toOrderItemFormValue = (item: OrderItem): OrderItemFormValue => ({

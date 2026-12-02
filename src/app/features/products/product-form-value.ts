@@ -4,6 +4,7 @@ import {
   ProductDetails,
   ProductPrice,
   ProductPriceRequest,
+  ProductStatus,
   ProductType,
   UpdateProductRequest,
 } from '@core/api/models';
@@ -32,6 +33,7 @@ export type ProductTexts = Record<string, ProductLanguageTexts>;
 
 export interface ProductFormValue {
   type: ProductType | null;
+  status: ProductStatus;
   texts: ProductTexts;
   prices: PriceAmounts;
   images: readonly GalleryImage[];
@@ -99,6 +101,7 @@ const toIndividualTransferRequest = (value: CompleteProductFormValue) =>
 
 export const toProductFormValue = (product: ProductDetails): ProductFormValue => ({
   type: product.type,
+  status: product.status,
   texts: toProductTexts(product),
   prices: toPriceAmounts(product.prices),
   images: [],
@@ -106,6 +109,7 @@ export const toProductFormValue = (product: ProductDetails): ProductFormValue =>
 
 export const toCreateProductRequest = (value: CompleteProductFormValue): CreateProductRequest => ({
   type: value.type,
+  status: value.status,
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),

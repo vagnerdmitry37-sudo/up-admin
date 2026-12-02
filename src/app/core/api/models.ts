@@ -6,6 +6,7 @@ export type Product = Schema<'ProductResponse'>;
 export type ProductDetails = Schema<'ProductDetailsResponse'>;
 export type ProductType = Schema<'ProductType'>;
 export type ProductTypeOption = Schema<'ProductTypeOption'>;
+export type ProductStatus = Schema<'ProductStatus'>;
 export type PricingTypeOption = Schema<'PricingTypeOption'>;
 export type IndividualTransfer = Schema<'IndividualTransferResponse'>;
 export type ProductPrice = Schema<'ProductPriceResponse'>;

@@ -17,6 +17,7 @@ export class ProductsPage {
   protected readonly columns: TableColumn<Product>[] = [
     { header: 'Name', value: (product) => product.name },
     { header: 'Type', value: (product) => product.type },
+    { header: 'Status', value: (product) => product.status },
     { header: 'Prices', value: (product) => formatPrices(product.prices), align: 'end' },
   ];
 }
