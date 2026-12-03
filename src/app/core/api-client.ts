@@ -1,5 +1,6 @@
 import { HttpClient, HttpContext, HttpParams, httpResource } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
+import { API_BASE_URL } from '@core/api-base-url';
 import { TrackedRequest } from '@core/request-tracker/tracked-request';
 import { TRACKED_REQUEST } from '@core/request-tracker/request-tracker.interceptor';
 
@@ -20,18 +21,21 @@ const httpOptions = (options?: ApiRequestOptions) => {
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
   private readonly httpClient = inject(HttpClient);
+  private readonly apiBaseUrl = inject(API_BASE_URL);
 
-  readonly get = <T>(url: string, options?: ApiRequestOptions) =>
-    this.httpClient.get<T>(url, httpOptions(options));
+  private readonly apiUrl = (path: string) => `${this.apiBaseUrl}/${path}`;
 
-  readonly post = <T>(url: string, body: unknown, options?: ApiRequestOptions) =>
-    this.httpClient.post<T>(url, body, httpOptions(options));
+  readonly get = <T>(path: string, options?: ApiRequestOptions) =>
+    this.httpClient.get<T>(this.apiUrl(path), httpOptions(options));
 
-  readonly put = <T>(url: string, body: unknown, options?: ApiRequestOptions) =>
-    this.httpClient.put<T>(url, body, httpOptions(options));
+  readonly post = <T>(path: string, body: unknown, options?: ApiRequestOptions) =>
+    this.httpClient.post<T>(this.apiUrl(path), body, httpOptions(options));
 
-  readonly delete = <T>(url: string, options?: ApiRequestOptions) =>
-    this.httpClient.delete<T>(url, httpOptions(options));
+  readonly put = <T>(path: string, body: unknown, options?: ApiRequestOptions) =>
+    this.httpClient.put<T>(this.apiUrl(path), body, httpOptions(options));
 
-  readonly resource = <T>(url: () => string) => httpResource<T>(url);
+  readonly delete = <T>(path: string, options?: ApiRequestOptions) =>
+    this.httpClient.delete<T>(this.apiUrl(path), httpOptions(options));
+
+  readonly resource = <T>(path: () => string) => httpResource<T>(() => this.apiUrl(path()));
 }

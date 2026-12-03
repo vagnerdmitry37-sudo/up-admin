@@ -1,7 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { API_BASE_URL } from '@core/api-base-url';
 import { firstValueFrom } from 'rxjs';
 import { AccessToken } from './api/models';
 
@@ -11,7 +10,7 @@ const REJECTED_CREDENTIAL_STATUSES = [400, 401];
 @Injectable({ providedIn: 'root' })
 export class SessionService {
   private readonly api = inject(ApiClient);
-  private readonly authUrl = `${inject(API_BASE_URL)}/auth`;
+  private readonly authUrl = 'auth';
   private readonly token = signal<string | null>(null);
   private expiresAt: number | null = null;
   private refreshing: Promise<string | null> | null = null;

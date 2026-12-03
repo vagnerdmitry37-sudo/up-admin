@@ -24,8 +24,7 @@ export interface EntityApi<T, C, U, L = T> extends EntityListApi<L>, EntityEditA
 
 export const entityApi = <T, C, U, L = T>(
   apiClient: ApiClient,
-  url: string,
-  entity: EntityName,
+  { entity, url }: { entity: EntityName; url: string },
 ): EntityApi<T, C, U, L> => {
   const track = (operation: RequestOperation): TrackedRequest => ({ entity, operation });
 

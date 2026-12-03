@@ -114,6 +114,13 @@ export const NoirPreset = definePreset(Aura, {
         }
       `,
     },
+    autocomplete: {
+      css: `
+        .p-iftalabel .p-autocomplete-input-multiple:has(.p-autocomplete-chip) {
+          padding-inline-start: var(--p-iftalabel-position-x);
+        }
+      `,
+    },
     select: {
       css: `
         .p-select-label {

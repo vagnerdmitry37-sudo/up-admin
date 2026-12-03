@@ -1,6 +1,5 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateMeetingPointRequest,
   Image,
@@ -26,14 +25,13 @@ const IMAGE_ENTITY_TYPE: ImageEntityType = 'MeetingPoint';
 @Injectable({ providedIn: 'root' })
 export class MeetingPointsService {
   private readonly apiClient = inject(ApiClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
-  private readonly imagesUrl = `${this.apiBaseUrl}/images`;
+  private readonly imagesUrl = 'images';
   private readonly meetingPointsApi = entityApi<
     MeetingPointDetails,
     CreateMeetingPointRequest,
     UpdateMeetingPointRequest,
     MeetingPoint
-  >(this.apiClient, `${this.apiBaseUrl}/meeting-points`, 'meeting-point');
+  >(this.apiClient, { url: 'meeting-points', entity: 'meeting-point' });
 
   readonly api: EntityApi<
     MeetingPointDetails,
@@ -61,9 +59,7 @@ export class MeetingPointsService {
   };
 
   languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(
-      () => `${this.apiBaseUrl}/languages?rows=${MAX_LANGUAGES}`,
-    );
+    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`);
 
   private async withImages(
     meetingPoints: MeetingPointDetails[],

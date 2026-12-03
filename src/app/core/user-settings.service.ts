@@ -1,7 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
-import { API_BASE_URL } from '@core/api-base-url';
 import { SessionService } from '@core/session.service';
 import { firstValueFrom } from 'rxjs';
 import { UpdateUserSettingsRequest, UserSettings } from './api/models';
@@ -10,7 +9,7 @@ import { UpdateUserSettingsRequest, UserSettings } from './api/models';
 export class UserSettingsService {
   private readonly apiClient = inject(ApiClient);
   private readonly sessionService = inject(SessionService);
-  private readonly url = `${inject(API_BASE_URL)}/user-settings`;
+  private readonly url = 'user-settings';
 
   private readonly saved = rxResource({
     params: () => this.sessionService.isAuthenticated() || undefined,

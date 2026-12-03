@@ -1,6 +1,5 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateOrderItemRequest,
   OrderItem,
@@ -21,15 +20,13 @@ const MAX_PRODUCT_OPTIONS = 20;
 @Injectable({ providedIn: 'root' })
 export class OrderItemsService {
   private readonly apiClient = inject(ApiClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
 
   forOrder = (
     orderId: string,
   ): EntityApi<OrderItem, CompleteOrderItemFormValue, EntityUpdate<CompleteOrderItemFormValue>> => {
     const itemsApi = entityApi<OrderItem, CreateOrderItemRequest, UpdateOrderItemRequest>(
       this.apiClient,
-      `${this.apiBaseUrl}/orders/${orderId}/items`,
-      'item',
+      { url: `orders/${orderId}/items`, entity: 'item' },
     );
     return {
       ...itemsApi,
@@ -40,7 +37,7 @@ export class OrderItemsService {
 
   searchProducts = (query: string) =>
     this.apiClient
-      .get<ProductsPageResponse>(`${this.apiBaseUrl}/products`, {
+      .get<ProductsPageResponse>('products', {
         params: {
           globalFilter: query,
           rows: MAX_PRODUCT_OPTIONS,

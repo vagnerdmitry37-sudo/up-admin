@@ -1,6 +1,5 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateProductRequest,
   CurrenciesPageResponse,
@@ -30,14 +29,13 @@ const MAX_MEETING_POINT_OPTIONS = 20;
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
   private readonly apiClient = inject(ApiClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
-  private readonly imagesUrl = `${this.apiBaseUrl}/images`;
+  private readonly imagesUrl = 'images';
   private readonly productsApi = entityApi<
     ProductDetails,
     CreateProductRequest,
     UpdateProductRequest,
     Product
-  >(this.apiClient, `${this.apiBaseUrl}/products`, 'product');
+  >(this.apiClient, { url: 'products', entity: 'product' });
 
   readonly api: EntityApi<
     ProductDetails,
@@ -65,21 +63,17 @@ export class ProductsService {
   };
 
   currencies = () =>
-    this.apiClient.resource<CurrenciesPageResponse>(
-      () => `${this.apiBaseUrl}/currencies?rows=${MAX_CURRENCIES}`,
-    );
+    this.apiClient.resource<CurrenciesPageResponse>(() => `currencies?rows=${MAX_CURRENCIES}`);
 
   searchMeetingPoints = (query: string): Observable<MeetingPointOption[]> =>
     this.apiClient
-      .get<MeetingPointsPageResponse>(`${this.apiBaseUrl}/meeting-points`, {
+      .get<MeetingPointsPageResponse>('meeting-points', {
         params: { globalFilter: query, rows: MAX_MEETING_POINT_OPTIONS },
       })
       .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
 
   languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(
-      () => `${this.apiBaseUrl}/languages?rows=${MAX_LANGUAGES}`,
-    );
+    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`);
 
   private async withImages(
     products: ProductDetails[],

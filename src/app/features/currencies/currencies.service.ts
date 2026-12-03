@@ -1,7 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
-import { API_BASE_URL } from '@core/api-base-url';
 import {
   CreateCurrencyRequest,
   Currency,
@@ -16,13 +15,12 @@ const MAX_CURRENCIES = 200;
 @Injectable({ providedIn: 'root' })
 export class CurrenciesService {
   private readonly apiClient = inject(ApiClient);
-  private readonly url = `${inject(API_BASE_URL)}/currencies`;
+  private readonly url = 'currencies';
 
-  readonly api = entityApi<Currency, CreateCurrencyRequest, UpdateCurrencyRequest>(
-    this.apiClient,
-    this.url,
-    'currency',
-  );
+  readonly api = entityApi<Currency, CreateCurrencyRequest, UpdateCurrencyRequest>(this.apiClient, {
+    url: this.url,
+    entity: 'currency',
+  });
 
   currencies = () => rxResource({ stream: () => this.api.list(0, MAX_CURRENCIES) });
 
