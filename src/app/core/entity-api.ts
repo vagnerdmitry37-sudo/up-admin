@@ -12,6 +12,7 @@ export interface EntityListPage<L> {
 export interface EntityListApi<L> {
   readonly list: (first: number, rows: number) => Observable<EntityListPage<L>>;
   readonly delete: (ids: string[]) => Promise<void>;
+  readonly move: (id: string, targetId: string) => Promise<void>;
 }
 
 export interface EntityEditApi<T, C, U> {
@@ -38,5 +39,9 @@ export const entityApi = <T, C, U, L = T>(
       firstValueFrom(apiClient.put<T[]>(url, requests, { track: track('save') })),
     delete: (ids) =>
       firstValueFrom(apiClient.delete<void>(url, { params: { ids }, track: track('delete') })),
+    move: (id, targetId) =>
+      firstValueFrom(
+        apiClient.put<void>(`${url}/order`, { id, targetId }, { track: track('reorder') }),
+      ),
   };
 };

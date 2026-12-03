@@ -16,7 +16,6 @@ export type PlanStepTexts = Record<string, PlanStepLanguageTexts>;
 
 export interface PlanStepFormValue {
   icon: string;
-  sortOrder: number;
   texts: PlanStepTexts;
 }
 
@@ -46,7 +45,6 @@ const toLocalizedText = (
 
 export const toPlanStepFormValue = (step: ProductPlanStep): PlanStepFormValue => ({
   icon: step.icon,
-  sortOrder: step.sortOrder,
   texts: toPlanStepTexts(step),
 });
 
@@ -54,7 +52,6 @@ export const toCreatePlanStepRequest = (
   value: PlanStepFormValue,
 ): CreateProductPlanStepRequest => ({
   icon: value.icon,
-  sortOrder: value.sortOrder,
   title: toLocalizedText(value.texts, (texts) => texts.title),
   description: toLocalizedText(value.texts, (texts) => texts.description),
 });

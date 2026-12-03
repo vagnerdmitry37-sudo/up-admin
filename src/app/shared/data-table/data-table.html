@@ -14,16 +14,34 @@
   [virtualScrollOptions]="{ showLoader: false }"
   (onLazyLoad)="loadRange($event)"
   [tableStyle]="lazy() ? fixedTableLayout : undefined"
+  (onRowReorder)="emitRowMove($event)"
 >
   <ng-template #header>
     <tr [style.height.px]="rowHeight">
+      @if (reorderable()) {
+        <th class="handle" aria-label="Order"></th>
+      }
       @for (column of columns(); track column.header) {
         <th [class.end]="column.align === 'end'">{{ column.header }}</th>
       }
     </tr>
   </ng-template>
-  <ng-template #body let-row>
-    <tr [pSelectableRow]="row" [style.height.px]="rowHeight">
+  <ng-template #body let-row let-rowIndex="rowIndex">
+    <tr
+      [pSelectableRow]="row"
+      [pReorderableRow]="rowIndex"
+      [pReorderableRowDisabled]="!reorderable() || !row"
+      [style.height.px]="rowHeight"
+    >
+      @if (reorderable()) {
+        <td class="handle">
+          @if (row) {
+            <span class="pi pi-bars" pReorderableRowHandle aria-hidden="true"></span>
+          } @else {
+            <p-skeleton />
+          }
+        </td>
+      }
       @for (column of columns(); track column.header) {
         <td [class.end]="column.align === 'end'">{{ column.value(row) }}</td>
       }
@@ -36,6 +54,9 @@
   }
   <ng-template #loadingbody>
     <tr [style.height.px]="rowHeight">
+      @if (reorderable()) {
+        <td class="handle"><p-skeleton /></td>
+      }
       @for (column of columns(); track column.header) {
         <td><p-skeleton /></td>
       }

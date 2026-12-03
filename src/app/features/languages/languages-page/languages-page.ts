@@ -30,7 +30,7 @@ export class LanguagesPage {
   ];
 
   protected readonly languages = this.languagesService.languages();
-  protected readonly listApi = loadedListApi(this.languages, this.languagesService.api.delete);
+  protected readonly listApi = loadedListApi(this.languages, this.languagesService.api);
   private readonly items = computed(() =>
     this.languages.hasValue() ? this.languages.value().items : [],
   );

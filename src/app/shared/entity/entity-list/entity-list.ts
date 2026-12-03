@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, model } fr
 import { EntityListApi } from '@core/entity-api';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
 import { EntityName } from '@core/request-tracker/tracked-request';
-import { DataTable, TableColumn } from '@shared/data-table/data-table';
+import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
 
@@ -27,4 +27,14 @@ export class EntityList<T extends { id: string }> {
   );
 
   readonly reload = () => this.lazyRows.reload();
+
+  protected async move({ row, target }: TableRowMove<T>) {
+    try {
+      await this.api().move(row.id, target.id);
+    } finally {
+      if (this.requestTracker.track(this.entity(), 'reorder')().error) {
+        this.lazyRows.reload();
+      }
+    }
+  }
 }

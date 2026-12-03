@@ -17,13 +17,13 @@ const fakeResource = (state: {
   } as unknown as ResourceRef<EntityListPage<string> | undefined>;
 };
 
-const deleteEntities = () => Promise.resolve();
+const entityChanges = { delete: () => Promise.resolve(), move: () => Promise.resolve() };
 
 describe('loadedListApi', () => {
   it('pages the loaded items', async () => {
     const api = loadedListApi(
       fakeResource({ value: { items: ['a', 'b', 'c', 'd', 'e'], totalRecords: 5 } }),
-      deleteEntities,
+      entityChanges,
     );
 
     expect(await firstValueFrom(api().list(2, 2))).toEqual({ items: ['c', 'd'], totalRecords: 5 });
@@ -32,7 +32,7 @@ describe('loadedListApi', () => {
   it('waits while the items are loading', () => {
     const api = loadedListApi(
       fakeResource({ value: { items: ['a'], totalRecords: 1 }, isLoading: true }),
-      deleteEntities,
+      entityChanges,
     );
     const received = vi.fn();
 
@@ -43,7 +43,7 @@ describe('loadedListApi', () => {
 
   it('fails when loading failed', async () => {
     const error = new Error('No connection');
-    const api = loadedListApi(fakeResource({ error }), deleteEntities);
+    const api = loadedListApi(fakeResource({ error }), entityChanges);
 
     await expect(firstValueFrom(api().list(0, 10))).rejects.toBe(error);
   });

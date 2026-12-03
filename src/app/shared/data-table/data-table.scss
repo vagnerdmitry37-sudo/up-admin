@@ -29,3 +29,11 @@ tr:last-child > td {
   text-align: end;
   white-space: nowrap;
 }
+
+.handle {
+  width: 3rem;
+}
+
+[pReorderableRowHandle] {
+  cursor: grab;
+}

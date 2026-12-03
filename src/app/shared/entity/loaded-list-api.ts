@@ -4,7 +4,7 @@ import { NEVER, of, throwError } from 'rxjs';
 
 export const loadedListApi = <T>(
   loaded: ResourceRef<EntityListPage<T> | undefined>,
-  deleteEntities: EntityListApi<T>['delete'],
+  changes: Pick<EntityListApi<T>, 'delete' | 'move'>,
 ): Signal<EntityListApi<T>> =>
   computed(() => {
     const error = loaded.error();
@@ -18,5 +18,5 @@ export const loadedListApi = <T>(
       }
       return of({ items: items.slice(first, first + rows), totalRecords: items.length });
     };
-    return { list, delete: deleteEntities };
+    return { list, delete: changes.delete, move: changes.move };
   });

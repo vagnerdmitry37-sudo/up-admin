@@ -9,7 +9,6 @@ import {
 } from '@angular/forms';
 import { Language, ProductPlanStep } from '@core/api/models';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
-import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
@@ -26,9 +25,6 @@ type LanguageTextsGroup = FormGroup<{
 
 const TITLE_MAX_LENGTH = 200;
 const DESCRIPTION_MAX_LENGTH = 2000;
-const MIN_SORT_ORDER = 0;
-const MAX_SORT_ORDER = 1000;
-const NEW_STEP_SORT_ORDER = 1;
 
 const requiresTitleInUsedLanguages =
   (defaultLanguageCode: string | undefined): ValidatorFn =>
@@ -47,15 +43,7 @@ const requiresTitleInUsedLanguages =
 
 @Component({
   selector: 'app-plan-step-form',
-  imports: [
-    EntityForm,
-    LanguageTexts,
-    LanguageTextsSection,
-    NumberField,
-    SelectField,
-    TextField,
-    TextareaField,
-  ],
+  imports: [EntityForm, LanguageTexts, LanguageTextsSection, SelectField, TextField, TextareaField],
   templateUrl: './plan-step-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -67,7 +55,6 @@ export class PlanStepForm {
   private readonly formBuilder = inject(NonNullableFormBuilder);
 
   protected readonly iconOptions = planStepIconOptions;
-  protected readonly minSortOrder = MIN_SORT_ORDER;
 
   protected readonly form = computed(() => {
     const languages = this.languages();
@@ -85,11 +72,6 @@ export class PlanStepForm {
   private planStepForm(languages: Language[]) {
     return this.formBuilder.group({
       icon: this.formBuilder.control<string>(defaultPlanStepIcon, Validators.required),
-      sortOrder: this.formBuilder.control<number>(NEW_STEP_SORT_ORDER, [
-        Validators.required,
-        Validators.min(MIN_SORT_ORDER),
-        Validators.max(MAX_SORT_ORDER),
-      ]),
       texts: this.formBuilder.record<LanguageTextsGroup>(
         Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
         { validators: [requiresTitleInUsedLanguages(defaultLanguageCode(languages))] },

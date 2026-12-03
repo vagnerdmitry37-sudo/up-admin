@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { TableModule } from '@openng/optimus-ui/table';
-import { TableLazyLoadEvent } from '@openng/optimus-ui/types/table';
+import { TableLazyLoadEvent, TableRowReorderEvent } from '@openng/optimus-ui/types/table';
 
 const ROW_HEIGHT = 49;
 const SKELETON_ROW_COUNT = 5;
@@ -22,6 +22,11 @@ export interface TableColumn<T> {
   header: string;
   value: (row: T) => string | number;
   align?: 'start' | 'end';
+}
+
+export interface TableRowMove<T> {
+  row: T;
+  target: T;
 }
 
 export interface TableRange {
@@ -47,8 +52,10 @@ export class DataTable<T extends object> {
   readonly dataKey = input('id');
   readonly lazy = input(false);
   readonly loading = input(false);
+  readonly reorderable = input(false);
   readonly selection = model<T | undefined>();
   readonly lazyLoad = output<TableRange>();
+  readonly rowMoved = output<TableRowMove<T>>();
 
   protected readonly shownRows = computed(() =>
     this.loading() && this.rows().length === 0 ? skeletonRows : this.rows(),
@@ -65,6 +72,18 @@ export class DataTable<T extends object> {
   protected loadRange({ first, rows }: TableLazyLoadEvent) {
     if (rows) {
       this.lazyLoad.emit({ first: first ?? 0, rows });
+    }
+  }
+
+  protected emitRowMove({ dragIndex, dropIndex }: TableRowReorderEvent) {
+    if (dragIndex === undefined || dropIndex === undefined || dragIndex === dropIndex) {
+      return;
+    }
+    const rows = this.rows();
+    const row = rows[dropIndex];
+    const target = rows[dragIndex < dropIndex ? dropIndex - 1 : dropIndex + 1];
+    if (row && target) {
+      this.rowMoved.emit({ row, target });
     }
   }
 }

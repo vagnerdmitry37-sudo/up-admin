@@ -9,6 +9,8 @@
     [columns]="columns()"
     [lazy]="true"
     [loading]="loading()"
+    [reorderable]="true"
+    (rowMoved)="move($event)"
     (lazyLoad)="lazyRows.load($event)"
     [(selection)]="selection"
   />

@@ -15,7 +15,7 @@ export const ENTITY_NAMES = [
 
 export type EntityName = (typeof ENTITY_NAMES)[number];
 
-export type RequestOperation = 'list' | 'get' | 'delete' | 'save';
+export type RequestOperation = 'list' | 'get' | 'delete' | 'save' | 'reorder';
 
 export interface TrackedRequest {
   readonly entity: EntityName;

@@ -9,17 +9,6 @@
       [messages]="{ required: 'Select an icon.' }"
     />
 
-    <app-number-field
-      label="Order"
-      [control]="form.controls.sortOrder"
-      [min]="minSortOrder"
-      [messages]="{
-        required: 'Enter the order.',
-        min: 'Enter 0 or more.',
-        max: 'Use 1000 or less.',
-      }"
-    />
-
     <app-language-texts-section [languages]="languages()">
       <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
         <app-text-field

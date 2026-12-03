@@ -31,7 +31,7 @@ export class CurrenciesPage {
   ];
 
   protected readonly currencies = this.currenciesService.currencies();
-  protected readonly listApi = loadedListApi(this.currencies, this.currenciesService.api.delete);
+  protected readonly listApi = loadedListApi(this.currencies, this.currenciesService.api);
   private readonly items = computed(() =>
     this.currencies.hasValue() ? this.currencies.value().items : [],
   );
