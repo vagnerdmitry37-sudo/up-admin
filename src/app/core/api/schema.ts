@@ -3209,7 +3209,16 @@ export interface components {
       shortDescription: {
         [key: string]: string;
       };
+      description: {
+        [key: string]: string;
+      };
       plan: {
+        [key: string]: string;
+      };
+      included: {
+        [key: string]: string;
+      };
+      notIncluded: {
         [key: string]: string;
       };
       prices: components['schemas']['ProductPriceRequest'][];
@@ -3415,7 +3424,16 @@ export interface components {
       shortDescription: {
         [key: string]: string;
       };
+      description: {
+        [key: string]: string;
+      };
       plan: {
+        [key: string]: string;
+      };
+      included: {
+        [key: string]: string;
+      };
+      notIncluded: {
         [key: string]: string;
       };
       individualTransfer: null | components['schemas']['IndividualTransferResponse'];
@@ -3567,7 +3585,16 @@ export interface components {
       shortDescription: {
         [key: string]: string;
       };
+      description: {
+        [key: string]: string;
+      };
       plan: {
+        [key: string]: string;
+      };
+      included: {
+        [key: string]: string;
+      };
+      notIncluded: {
         [key: string]: string;
       };
       prices: components['schemas']['ProductPriceRequest'][];

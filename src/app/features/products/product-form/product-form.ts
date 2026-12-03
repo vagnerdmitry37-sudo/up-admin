@@ -37,7 +37,10 @@ type LanguageTextsGroup = FormGroup<{
   name: FormControl<string>;
   shortDescription: FormControl<string>;
   seoDescription: FormControl<string>;
+  description: FormControl<string | null>;
   plan: FormControl<string | null>;
+  included: FormControl<string | null>;
+  notIncluded: FormControl<string | null>;
   individualTransfer: IndividualTransferGroup;
 }>;
 
@@ -72,13 +75,25 @@ const requiresTextsInUsedLanguages =
     const form = control as ProductTextsForm;
     const isIndividualTransfer = form.controls.type.value === INDIVIDUAL_TRANSFER;
     for (const [languageCode, texts] of Object.entries(form.controls.texts.controls)) {
-      const { name, shortDescription, seoDescription, plan, individualTransfer } = texts.controls;
+      const {
+        name,
+        shortDescription,
+        seoDescription,
+        description,
+        plan,
+        included,
+        notIncluded,
+        individualTransfer,
+      } = texts.controls;
       const typeFields = Object.values(individualTransfer.controls);
       const shownFields = [
         name,
         shortDescription,
         seoDescription,
+        description,
         plan,
+        included,
+        notIncluded,
         ...(isIndividualTransfer ? typeFields : []),
       ];
       const used =
@@ -246,7 +261,10 @@ export class ProductForm {
       name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
       shortDescription: ['', [Validators.maxLength(SHORT_DESCRIPTION_MAX_LENGTH)]],
       seoDescription: ['', [Validators.maxLength(SEO_DESCRIPTION_MAX_LENGTH)]],
+      description: this.formBuilder.control<string | null>(''),
       plan: this.formBuilder.control<string | null>(''),
+      included: this.formBuilder.control<string | null>(''),
+      notIncluded: this.formBuilder.control<string | null>(''),
       individualTransfer: this.formBuilder.group({
         from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
         to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],

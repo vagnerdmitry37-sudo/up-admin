@@ -41,7 +41,13 @@
           <app-individual-transfer-fields [group]="texts.controls.individualTransfer" />
         }
 
+        <app-editor-field label="Description" [control]="texts.controls.description" />
+
         <app-editor-field label="Plan" [control]="texts.controls.plan" />
+
+        <app-editor-field label="Included" [control]="texts.controls.included" />
+
+        <app-editor-field label="Not included" [control]="texts.controls.notIncluded" />
       </ng-template>
     </app-language-texts-section>
 
