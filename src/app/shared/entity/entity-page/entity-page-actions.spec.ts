@@ -16,6 +16,7 @@ class ListPage {
     registerEntityPageActions({
       entityName: 'product',
       selectedId: this.selectedId,
+      editorQueryParams: () => ({}),
       deleteEntities: () => deleteEntities,
       afterDelete,
     });

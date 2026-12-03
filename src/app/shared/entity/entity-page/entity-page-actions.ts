@@ -6,6 +6,7 @@ import { ActionService } from '@shared/actions/action.service';
 export interface EntityPageActionsOptions {
   readonly entityName: EntityName;
   readonly selectedId: () => string | undefined;
+  readonly editorQueryParams: () => Record<string, string>;
   readonly deleteEntities: () => (ids: string[]) => Promise<void>;
   readonly afterDelete: () => void;
 }
@@ -16,7 +17,10 @@ export function registerEntityPageActions(page: EntityPageActionsOptions): void 
   const hasSelection = computed(() => Boolean(page.selectedId()));
 
   const editorLink = (queryParams?: Record<string, string>) =>
-    router.createUrlTree(['editor'], { relativeTo: route, queryParams });
+    router.createUrlTree(['editor'], {
+      relativeTo: route,
+      queryParams: { ...page.editorQueryParams(), ...queryParams },
+    });
 
   const createOrCopyLink = () => {
     const id = page.selectedId();

@@ -27,7 +27,6 @@ export interface ProductLanguageTexts {
   shortDescription: string;
   seoDescription: string;
   description: string | null;
-  plan: string | null;
   included: string | null;
   notIncluded: string | null;
   individualTransfer: IndividualTransferTexts;
@@ -73,7 +72,6 @@ const toProductTexts = (product: ProductDetails): ProductTexts => {
     product.shortDescription,
     product.seoDescription,
     product.description,
-    product.plan,
     product.included,
     product.notIncluded,
     from,
@@ -88,7 +86,6 @@ const toProductTexts = (product: ProductDetails): ProductTexts => {
         shortDescription: product.shortDescription[languageCode] ?? '',
         seoDescription: product.seoDescription[languageCode] ?? '',
         description: product.description[languageCode] ?? '',
-        plan: product.plan[languageCode] ?? '',
         included: product.included[languageCode] ?? '',
         notIncluded: product.notIncluded[languageCode] ?? '',
         individualTransfer: { from: from[languageCode] ?? '', to: to[languageCode] ?? '' },
@@ -147,7 +144,6 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
   description: toLocalizedText(value.texts, (texts) => texts.description),
-  plan: toLocalizedText(value.texts, (texts) => texts.plan),
   included: toLocalizedText(value.texts, (texts) => texts.included),
   notIncluded: toLocalizedText(value.texts, (texts) => texts.notIncluded),
   prices: toPriceRequests(value.prices),

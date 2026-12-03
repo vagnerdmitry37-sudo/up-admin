@@ -1,13 +1,44 @@
 <app-field-frame [labelFor]="false">
-  <p-select
-    [inputId]="field.inputId"
-    [ariaLabelledBy]="field.labelId"
-    [formControl]="field.control()"
-    [options]="options()"
-    optionLabel="label"
-    optionValue="value"
-    appendTo="body"
-    fluid
-    [invalid]="field.invalid()"
-  />
+  @if (withIcons()) {
+    <p-select
+      [inputId]="field.inputId"
+      [ariaLabelledBy]="field.labelId"
+      [formControl]="field.control()"
+      [options]="options()"
+      optionLabel="label"
+      optionValue="value"
+      appendTo="body"
+      [filter]="searchable()"
+      filterBy="label"
+      fluid
+      [invalid]="field.invalid()"
+    >
+      <ng-template #selectedItem let-option>
+        <span class="option">
+          <span [class]="option.icon" aria-hidden="true"></span>
+          {{ option.label }}
+        </span>
+      </ng-template>
+      <ng-template #item let-option>
+        <span class="option">
+          <span [class]="option.icon" aria-hidden="true"></span>
+          {{ option.label }}
+        </span>
+      </ng-template>
+    </p-select>
+  } @else {
+    <p-select
+      [inputId]="field.inputId"
+      [ariaLabelledBy]="field.labelId"
+      [formControl]="field.control()"
+      [options]="options()"
+      optionLabel="label"
+      optionValue="value"
+      appendTo="body"
+      [filter]="searchable()"
+      filterBy="label"
+      fluid
+      [invalid]="field.invalid()"
+    />
+  }
 </app-field-frame>

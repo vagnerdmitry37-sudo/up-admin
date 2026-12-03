@@ -25,6 +25,7 @@ export class EntityPage<T extends { id: string }> {
 
   readonly api = input.required<EntityListApi<T>>();
   readonly columns = input.required<TableColumn<T>[]>();
+  readonly editorQueryParams = input<Record<string, string>>({});
 
   readonly selection = model<T | undefined>();
   readonly deleted = output<void>();
@@ -35,6 +36,7 @@ export class EntityPage<T extends { id: string }> {
     registerEntityPageActions({
       entityName: this.entityName,
       selectedId: this.selectedId,
+      editorQueryParams: this.editorQueryParams,
       deleteEntities: () => this.api().delete,
       afterDelete: () => {
         this.selection.set(undefined);

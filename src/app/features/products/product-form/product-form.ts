@@ -29,6 +29,7 @@ import {
   IndividualTransferFields,
   IndividualTransferGroup,
 } from '../individual-transfer-fields/individual-transfer-fields';
+import { registerPlanActions } from '../plan-steps/plan-actions';
 import { MeetingPointOption, ProductFormValue, toProductFormValue } from '../product-form-value';
 import { INDIVIDUAL_TRANSFER, maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
@@ -38,7 +39,6 @@ type LanguageTextsGroup = FormGroup<{
   shortDescription: FormControl<string>;
   seoDescription: FormControl<string>;
   description: FormControl<string | null>;
-  plan: FormControl<string | null>;
   included: FormControl<string | null>;
   notIncluded: FormControl<string | null>;
   individualTransfer: IndividualTransferGroup;
@@ -82,7 +82,6 @@ const requiresTextsInUsedLanguages =
         shortDescription,
         seoDescription,
         description,
-        plan,
         included,
         notIncluded,
         individualTransfer,
@@ -93,7 +92,6 @@ const requiresTextsInUsedLanguages =
         shortDescription,
         seoDescription,
         description,
-        plan,
         included,
         notIncluded,
         ...(isIndividualTransfer ? typeFields : []),
@@ -217,6 +215,8 @@ export class ProductForm {
   );
 
   constructor() {
+    registerPlanActions(() => this.product()?.id);
+
     effect(() => {
       const typeControl = this.form()?.controls.type;
       if (typeControl && this.product()) {
@@ -269,7 +269,6 @@ export class ProductForm {
       shortDescription: ['', [Validators.maxLength(SHORT_DESCRIPTION_MAX_LENGTH)]],
       seoDescription: ['', [Validators.maxLength(SEO_DESCRIPTION_MAX_LENGTH)]],
       description: this.formBuilder.control<string | null>(''),
-      plan: this.formBuilder.control<string | null>(''),
       included: this.formBuilder.control<string | null>(''),
       notIncluded: this.formBuilder.control<string | null>(''),
       individualTransfer: this.formBuilder.group({

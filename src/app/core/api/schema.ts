@@ -425,6 +425,333 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/products/{productId}/plan-steps': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: {
+          first?: number;
+          rows?: number;
+        };
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProductPlanStepsPageResponse'];
+            'application/json': components['schemas']['ProductPlanStepsPageResponse'];
+            'text/json': components['schemas']['ProductPlanStepsPageResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateProductPlanStepRequest'][];
+          'text/json': components['schemas']['UpdateProductPlanStepRequest'][];
+          'application/*+json': components['schemas']['UpdateProductPlanStepRequest'][];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProductPlanStepResponse'][];
+            'application/json': components['schemas']['ProductPlanStepResponse'][];
+            'text/json': components['schemas']['ProductPlanStepResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['CreateProductPlanStepRequest'][];
+          'text/json': components['schemas']['CreateProductPlanStepRequest'][];
+          'application/*+json': components['schemas']['CreateProductPlanStepRequest'][];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProductPlanStepResponse'][];
+            'application/json': components['schemas']['ProductPlanStepResponse'][];
+            'text/json': components['schemas']['ProductPlanStepResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    delete: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/products/{productId}/plan-steps/by-ids': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProductPlanStepResponse'][];
+            'application/json': components['schemas']['ProductPlanStepResponse'][];
+            'text/json': components['schemas']['ProductPlanStepResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/orders': {
     parameters: {
       query?: never;
@@ -3197,6 +3524,17 @@ export interface components {
       customerId: string;
       items: components['schemas']['CreateOrderItemRequest'][];
     };
+    CreateProductPlanStepRequest: {
+      /** Format: int32 */
+      sortOrder: number;
+      icon: string;
+      title: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+    };
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
@@ -3212,9 +3550,6 @@ export interface components {
         [key: string]: string;
       };
       description: {
-        [key: string]: string;
-      };
-      plan: {
         [key: string]: string;
       };
       included: {
@@ -3431,9 +3766,6 @@ export interface components {
       description: {
         [key: string]: string;
       };
-      plan: {
-        [key: string]: string;
-      };
       included: {
         [key: string]: string;
       };
@@ -3444,6 +3776,25 @@ export interface components {
       prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
       meetingPoints: components['schemas']['MeetingPointDetailsResponse'][];
+      planSteps: components['schemas']['ProductPlanStepResponse'][];
+    };
+    ProductPlanStepResponse: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int32 */
+      sortOrder: number;
+      icon: string;
+      title: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+    };
+    ProductPlanStepsPageResponse: {
+      items: components['schemas']['ProductPlanStepResponse'][];
+      /** Format: int32 */
+      totalRecords: number;
     };
     ProductPriceRequest: {
       /** Format: uuid */
@@ -3575,6 +3926,19 @@ export interface components {
       /** Format: uuid */
       customerId: string;
     };
+    UpdateProductPlanStepRequest: {
+      /** Format: uuid */
+      id: string;
+      /** Format: int32 */
+      sortOrder: number;
+      icon: string;
+      title: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+    };
     UpdateProductRequest: {
       /** Format: uuid */
       id: string;
@@ -3592,9 +3956,6 @@ export interface components {
         [key: string]: string;
       };
       description: {
-        [key: string]: string;
-      };
-      plan: {
         [key: string]: string;
       };
       included: {

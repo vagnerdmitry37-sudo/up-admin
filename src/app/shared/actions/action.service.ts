@@ -21,6 +21,7 @@ export interface Actions {
   save?: RunAction | null;
   delete?: RunAction | null;
   back?: RunAction | null;
+  plan?: LinkAction | null;
 }
 
 export type ActionName = keyof Actions;

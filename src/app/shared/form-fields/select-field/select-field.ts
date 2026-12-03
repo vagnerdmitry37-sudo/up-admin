@@ -9,9 +9,12 @@ import { FormField, formFieldHost } from '../form-field';
   imports: [ReactiveFormsModule, Select, FieldFrame],
   hostDirectives: [formFieldHost],
   templateUrl: './select-field.html',
+  styleUrl: './select-field.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectField {
   readonly options = input.required<Select['options']>();
+  readonly withIcons = input(false);
+  readonly searchable = input(false);
   protected readonly field = inject(FormField);
 }

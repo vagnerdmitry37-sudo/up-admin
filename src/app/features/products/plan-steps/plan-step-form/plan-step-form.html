@@ -1,0 +1,39 @@
+@if (form(); as form) {
+  <app-entity-form [form]="form" [value]="formValue()" [copyOf]="copyValue()">
+    <app-select-field
+      label="Icon"
+      [control]="form.controls.icon"
+      [options]="iconOptions"
+      [withIcons]="true"
+      [searchable]="true"
+      [messages]="{ required: 'Select an icon.' }"
+    />
+
+    <app-number-field
+      label="Order"
+      [control]="form.controls.sortOrder"
+      [min]="minSortOrder"
+      [messages]="{
+        required: 'Enter the order.',
+        min: 'Enter 0 or more.',
+        max: 'Use 1000 or less.',
+      }"
+    />
+
+    <app-language-texts-section [languages]="languages()">
+      <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
+        <app-text-field
+          label="Title"
+          [control]="texts.controls.title"
+          [messages]="{ required: 'Enter a title.', maxlength: 'Use 200 characters or fewer.' }"
+        />
+
+        <app-textarea-field
+          label="Description"
+          [control]="texts.controls.description"
+          [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+        />
+      </ng-template>
+    </app-language-texts-section>
+  </app-entity-form>
+}
