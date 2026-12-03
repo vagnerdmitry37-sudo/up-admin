@@ -3200,6 +3200,8 @@ export interface components {
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
+      /** Format: int32 */
+      durationMinutes: null | number;
       name: {
         [key: string]: string;
       };
@@ -3415,6 +3417,8 @@ export interface components {
       id: string;
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
+      /** Format: int32 */
+      durationMinutes: null | number;
       name: {
         [key: string]: string;
       };
@@ -3576,6 +3580,8 @@ export interface components {
       id: string;
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
+      /** Format: int32 */
+      durationMinutes: null | number;
       name: {
         [key: string]: string;
       };

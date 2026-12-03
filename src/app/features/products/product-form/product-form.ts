@@ -58,6 +58,8 @@ const NAME_MAX_LENGTH = 200;
 const SHORT_DESCRIPTION_MAX_LENGTH = 200;
 const SEO_DESCRIPTION_MAX_LENGTH = 160;
 const ROUTE_LOCATION_MAX_LENGTH = 200;
+const MIN_DURATION_MINUTES = 1;
+const MAX_DURATION_MINUTES = 10080;
 const NEW_PRODUCT_STATUS: ProductStatus = 'Draft';
 
 const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
@@ -152,6 +154,7 @@ export class ProductForm {
   private readonly referenceDataService = inject(ReferenceDataService);
   protected readonly productTypes = this.referenceDataService.productTypes;
   protected readonly productStatuses = this.referenceDataService.productStatuses;
+  protected readonly minDurationMinutes = MIN_DURATION_MINUTES;
   protected readonly form = computed(() => {
     const currencies = this.currencies();
     const languages = this.languages();
@@ -242,6 +245,10 @@ export class ProductForm {
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
         status: this.formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
+        durationMinutes: this.formBuilder.control<number | null>(null, [
+          Validators.min(MIN_DURATION_MINUTES),
+          Validators.max(MAX_DURATION_MINUTES),
+        ]),
         texts,
         meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
         prices,

@@ -43,6 +43,7 @@ export interface MeetingPointOption {
 export interface ProductFormValue {
   type: ProductType | null;
   status: ProductStatus;
+  durationMinutes: number | null;
   texts: ProductTexts;
   meetingPoints: MeetingPointOption[];
   prices: PriceAmounts;
@@ -129,6 +130,7 @@ export const toProductFormValue = (
 ): ProductFormValue => ({
   type: product.type,
   status: product.status,
+  durationMinutes: product.durationMinutes ?? null,
   texts: toProductTexts(product),
   meetingPoints: product.meetingPoints.map((meetingPoint) =>
     toMeetingPointOption(meetingPoint, defaultLanguageCode),
@@ -140,6 +142,7 @@ export const toProductFormValue = (
 export const toCreateProductRequest = (value: CompleteProductFormValue): CreateProductRequest => ({
   type: value.type,
   status: value.status,
+  durationMinutes: value.durationMinutes,
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
