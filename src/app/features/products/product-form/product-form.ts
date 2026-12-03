@@ -21,6 +21,9 @@ import { EditorField } from '@shared/form-fields/editor-field/editor-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
 import { ImageUpload } from '@shared/image-upload/image-upload';
+import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
+import { LanguageTexts } from '@shared/language-texts-section/language-texts';
+import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { of, startWith, switchMap } from 'rxjs';
 import {
   IndividualTransferFields,
@@ -117,6 +120,8 @@ const limitsMeetingPoints =
     ImageUpload,
     EmptyState,
     IndividualTransferFields,
+    LanguageTexts,
+    LanguageTextsSection,
   ],
   templateUrl: './product-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -148,27 +153,8 @@ export class ProductForm {
       : undefined;
   });
 
-  private readonly defaultLanguageCode = computed(
-    () => this.languages()?.find((language) => language.isDefault)?.code ?? '',
-  );
-
-  protected readonly languageOptions = computed(() =>
-    (this.languages() ?? []).map((language) => ({
-      label: `${language.code} · ${language.name}${language.isDefault ? ' (default)' : ''}`,
-      value: language.code,
-    })),
-  );
-  protected readonly textsLanguage = computed(() =>
-    this.formBuilder.control(this.languages()?.find((language) => language.isDefault)?.code ?? ''),
-  );
-  private readonly textsLanguageCode = toSignal(
-    toObservable(this.textsLanguage).pipe(
-      switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
-    ),
-    { initialValue: '' },
-  );
-  protected readonly texts = computed(
-    () => this.form()?.controls.texts.controls[this.textsLanguageCode()],
+  private readonly defaultLanguageCode = computed(() =>
+    defaultLanguageCode(this.languages() ?? []),
   );
 
   private readonly type = toSignal(
@@ -237,7 +223,6 @@ export class ProductForm {
     const texts = this.formBuilder.record<LanguageTextsGroup>(
       Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
     );
-    const defaultLanguageCode = languages.find((language) => language.isDefault)?.code;
     return this.formBuilder.group(
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
@@ -249,7 +234,7 @@ export class ProductForm {
       },
       {
         validators: [
-          requiresTextsInUsedLanguages(defaultLanguageCode),
+          requiresTextsInUsedLanguages(defaultLanguageCode(languages)),
           limitsMeetingPoints((type) => maxMeetingPoints(this.productTypes(), type)),
         ],
       },

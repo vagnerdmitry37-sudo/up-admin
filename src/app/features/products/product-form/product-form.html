@@ -14,16 +14,8 @@
       [messages]="{ required: 'Select a status.' }"
     />
 
-    <app-form-section heading="Texts">
-      @if (languageOptions().length > 0) {
-        <app-select-field
-          label="Language"
-          [control]="textsLanguage()"
-          [options]="languageOptions()"
-        />
-      }
-
-      @if (texts(); as texts) {
+    <app-language-texts-section [languages]="languages()">
+      <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
         <app-text-field
           label="Name"
           [control]="texts.controls.name"
@@ -50,8 +42,8 @@
         }
 
         <app-editor-field label="Plan" [control]="texts.controls.plan" />
-      }
-    </app-form-section>
+      </ng-template>
+    </app-language-texts-section>
 
     <app-search-field
       label="Meeting points"

@@ -1,0 +1,16 @@
+<app-form-section heading="Texts">
+  @if (languageOptions().length > 0) {
+    <app-select-field
+      label="Language"
+      [control]="selectedLanguage()"
+      [options]="languageOptions()"
+    />
+  }
+
+  @if (selectedTexts(); as selectedTexts) {
+    <ng-container
+      [ngTemplateOutlet]="fields()"
+      [ngTemplateOutletContext]="{ $implicit: selectedTexts }"
+    />
+  }
+</app-form-section>

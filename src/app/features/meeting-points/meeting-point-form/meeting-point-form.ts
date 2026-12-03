@@ -10,14 +10,15 @@ import {
   Validators,
 } from '@angular/forms';
 import { Language, MeetingPointDetails } from '@core/api/models';
-import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
-import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
 import { ImageUpload } from '@shared/image-upload/image-upload';
+import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
+import { LanguageTexts } from '@shared/language-texts-section/language-texts';
+import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { EMPTY, startWith, switchMap } from 'rxjs';
 import { MeetingPointFormValue, toMeetingPointFormValue } from '../meeting-point-form-value';
 import { MeetingPointsService } from '../meeting-points.service';
@@ -53,7 +54,8 @@ const requiresNameInUsedLanguages =
     EntityForm,
     FormSection,
     ImageUpload,
-    SelectField,
+    LanguageTexts,
+    LanguageTextsSection,
     TextField,
     TextareaField,
   ],
@@ -84,21 +86,6 @@ export class MeetingPointForm {
     return copyOf ? toMeetingPointFormValue(copyOf) : undefined;
   });
 
-  protected readonly languageOptions = computed(() =>
-    (this.languages() ?? []).map((language) => ({
-      label: `${language.code} · ${language.name}${language.isDefault ? ' (default)' : ''}`,
-      value: language.code,
-    })),
-  );
-  protected readonly textsLanguage = computed(() =>
-    this.formBuilder.control(this.languages()?.find((language) => language.isDefault)?.code ?? ''),
-  );
-  private readonly textsLanguageCode = toSignal(
-    toObservable(this.textsLanguage).pipe(
-      switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
-    ),
-    { initialValue: '' },
-  );
   protected readonly mapUrl = toSignal(
     toObservable(this.form).pipe(
       switchMap((form) => {
@@ -112,19 +99,14 @@ export class MeetingPointForm {
   );
 
   protected readonly mapPreviewUrl = computed(() =>
-  this.sanitizer.bypassSecurityTrustResourceUrl(this.mapUrl())
-);
-
-  protected readonly texts = computed(
-    () => this.form()?.controls.texts.controls[this.textsLanguageCode()],
+    this.sanitizer.bypassSecurityTrustResourceUrl(this.mapUrl()),
   );
 
   private meetingPointForm(languages: Language[]) {
-    const defaultLanguageCode = languages.find((language) => language.isDefault)?.code;
     return this.formBuilder.group({
       texts: this.formBuilder.record<LanguageTextsGroup>(
         Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
-        { validators: [requiresNameInUsedLanguages(defaultLanguageCode)] },
+        { validators: [requiresNameInUsedLanguages(defaultLanguageCode(languages))] },
       ),
       mapUrl: [
         '',
