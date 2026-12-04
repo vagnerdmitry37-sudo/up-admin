@@ -44,9 +44,23 @@
           }"
         />
 
-        @if (isIndividualTransfer()) {
-          <app-individual-transfer-fields [group]="texts.controls.individualTransfer" />
-        }
+        <app-text-field
+          label="From"
+          [control]="texts.controls.from"
+          [messages]="{
+            required: 'Enter where it starts.',
+            maxlength: 'Use 200 characters or fewer.',
+          }"
+        />
+
+        <app-text-field
+          label="To"
+          [control]="texts.controls.to"
+          [messages]="{
+            required: 'Enter where it ends.',
+            maxlength: 'Use 200 characters or fewer.',
+          }"
+        />
 
         <app-editor-field label="Description" [control]="texts.controls.description" />
 

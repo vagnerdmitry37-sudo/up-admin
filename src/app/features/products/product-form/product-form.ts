@@ -25,13 +25,9 @@ import { defaultLanguageCode } from '@shared/language-texts-section/language-opt
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { of, startWith, switchMap } from 'rxjs';
-import {
-  IndividualTransferFields,
-  IndividualTransferGroup,
-} from '../individual-transfer-fields/individual-transfer-fields';
 import { registerPlanActions } from '../plan-steps/plan-actions';
 import { MeetingPointOption, ProductFormValue, toProductFormValue } from '../product-form-value';
-import { INDIVIDUAL_TRANSFER, maxMeetingPoints, pricingTypeLabel } from '../product-types';
+import { maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
 type LanguageTextsGroup = FormGroup<{
@@ -41,11 +37,11 @@ type LanguageTextsGroup = FormGroup<{
   description: FormControl<string | null>;
   included: FormControl<string | null>;
   notIncluded: FormControl<string | null>;
-  individualTransfer: IndividualTransferGroup;
+  from: FormControl<string>;
+  to: FormControl<string>;
 }>;
 
 type ProductTextsForm = FormGroup<{
-  type: FormControl<ProductType | null>;
   texts: FormRecord<LanguageTextsGroup>;
 }>;
 
@@ -75,7 +71,6 @@ const requiresTextsInUsedLanguages =
   (defaultLanguageCode: string | undefined): ValidatorFn =>
   (control) => {
     const form = control as ProductTextsForm;
-    const isIndividualTransfer = form.controls.type.value === INDIVIDUAL_TRANSFER;
     for (const [languageCode, texts] of Object.entries(form.controls.texts.controls)) {
       const {
         name,
@@ -84,9 +79,9 @@ const requiresTextsInUsedLanguages =
         description,
         included,
         notIncluded,
-        individualTransfer,
+        from,
+        to,
       } = texts.controls;
-      const typeFields = Object.values(individualTransfer.controls);
       const shownFields = [
         name,
         shortDescription,
@@ -94,15 +89,13 @@ const requiresTextsInUsedLanguages =
         description,
         included,
         notIncluded,
-        ...(isIndividualTransfer ? typeFields : []),
+        from,
+        to,
       ];
       const used =
         languageCode === defaultLanguageCode || shownFields.some((field) => Boolean(field.value));
-      for (const field of [name, seoDescription]) {
+      for (const field of [name, seoDescription, from, to]) {
         setRequired(field, used);
-      }
-      for (const field of typeFields) {
-        setRequired(field, used && isIndividualTransfer);
       }
     }
     return null;
@@ -134,7 +127,6 @@ const limitsMeetingPoints =
     FormSection,
     ImageUpload,
     EmptyState,
-    IndividualTransferFields,
     LanguageTexts,
     LanguageTextsSection,
   ],
@@ -181,7 +173,6 @@ export class ProductForm {
     ),
     { initialValue: null },
   );
-  protected readonly isIndividualTransfer = computed(() => this.type() === INDIVIDUAL_TRANSFER);
   protected readonly pricesHeading = computed(() => {
     const label = pricingTypeLabel(
       this.productTypes(),
@@ -271,9 +262,7 @@ export class ProductForm {
       description: this.formBuilder.control<string | null>(''),
       included: this.formBuilder.control<string | null>(''),
       notIncluded: this.formBuilder.control<string | null>(''),
-      individualTransfer: this.formBuilder.group({
-        from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
-        to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
-      }),
+      from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
+      to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
     });
 }

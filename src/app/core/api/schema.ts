@@ -4136,9 +4136,14 @@ export interface components {
       notIncluded: {
         [key: string]: string;
       };
+      from: {
+        [key: string]: string;
+      };
+      to: {
+        [key: string]: string;
+      };
       prices: components['schemas']['ProductPriceRequest'][];
       meetingPointIds: string[];
-      individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
     CurrenciesPageResponse: {
       items: components['schemas']['CurrencyResponse'][];
@@ -4200,22 +4205,6 @@ export interface components {
       sortOrder: number;
       fileName: string;
       url: string;
-    };
-    IndividualTransferRequest: {
-      from: {
-        [key: string]: string;
-      };
-      to: {
-        [key: string]: string;
-      };
-    };
-    IndividualTransferResponse: {
-      from: {
-        [key: string]: string;
-      };
-      to: {
-        [key: string]: string;
-      };
     };
     JsonElement: unknown;
     LanguageResponse: {
@@ -4356,7 +4345,12 @@ export interface components {
       notIncluded: {
         [key: string]: string;
       };
-      individualTransfer: null | components['schemas']['IndividualTransferResponse'];
+      from: {
+        [key: string]: string;
+      };
+      to: {
+        [key: string]: string;
+      };
       prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
       meetingPoints: components['schemas']['MeetingPointDetailsResponse'][];
@@ -4546,9 +4540,14 @@ export interface components {
       notIncluded: {
         [key: string]: string;
       };
+      from: {
+        [key: string]: string;
+      };
+      to: {
+        [key: string]: string;
+      };
       prices: components['schemas']['ProductPriceRequest'][];
       meetingPointIds: string[];
-      individualTransfer?: null | components['schemas']['IndividualTransferRequest'];
     };
     UpdateUserSettingsRequest: {
       theme: components['schemas']['Theme'];

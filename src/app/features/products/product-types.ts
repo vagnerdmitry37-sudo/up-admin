@@ -1,7 +1,5 @@
 import { PricingTypeOption, ProductType, ProductTypeOption } from '@core/api/models';
 
-export const INDIVIDUAL_TRANSFER: ProductType = 'IndividualTransfer';
-
 export const pricingTypeLabel = (
   productTypes: ProductTypeOption[],
   pricingTypes: PricingTypeOption[],

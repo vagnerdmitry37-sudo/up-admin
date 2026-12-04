@@ -1,6 +1,5 @@
 import {
   CreateProductRequest,
-  IndividualTransfer,
   MeetingPointDetails,
   ProductDetails,
   ProductPrice,
@@ -11,16 +10,10 @@ import {
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
-import { INDIVIDUAL_TRANSFER } from './product-types';
 
 export type PriceAmounts = Record<string, number | null>;
 
 type LocalizedText = Record<string, string>;
-
-export interface IndividualTransferTexts {
-  from: string;
-  to: string;
-}
 
 export interface ProductLanguageTexts {
   name: string;
@@ -29,7 +22,8 @@ export interface ProductLanguageTexts {
   description: string | null;
   included: string | null;
   notIncluded: string | null;
-  individualTransfer: IndividualTransferTexts;
+  from: string;
+  to: string;
 }
 
 export type ProductTexts = Record<string, ProductLanguageTexts>;
@@ -53,8 +47,6 @@ export interface CompleteProductFormValue extends ProductFormValue {
   type: ProductType;
 }
 
-const EMPTY_INDIVIDUAL_TRANSFER: IndividualTransfer = { from: {}, to: {} };
-
 const toPriceAmounts = (prices: ProductPrice[]): PriceAmounts =>
   Object.fromEntries(
     prices.filter((price) => !price.isCalculated).map((price) => [price.currencyId, price.amount]),
@@ -66,7 +58,6 @@ const toPriceRequests = (amounts: PriceAmounts): ProductPriceRequest[] =>
   );
 
 const toProductTexts = (product: ProductDetails): ProductTexts => {
-  const { from, to } = product.individualTransfer ?? EMPTY_INDIVIDUAL_TRANSFER;
   const localizedTexts = [
     product.name,
     product.shortDescription,
@@ -74,8 +65,8 @@ const toProductTexts = (product: ProductDetails): ProductTexts => {
     product.description,
     product.included,
     product.notIncluded,
-    from,
-    to,
+    product.from,
+    product.to,
   ];
   const languageCodes = new Set(localizedTexts.flatMap((text) => Object.keys(text)));
   return Object.fromEntries(
@@ -88,7 +79,8 @@ const toProductTexts = (product: ProductDetails): ProductTexts => {
         description: product.description[languageCode] ?? '',
         included: product.included[languageCode] ?? '',
         notIncluded: product.notIncluded[languageCode] ?? '',
-        individualTransfer: { from: from[languageCode] ?? '', to: to[languageCode] ?? '' },
+        from: product.from[languageCode] ?? '',
+        to: product.to[languageCode] ?? '',
       },
     ]),
   );
@@ -104,14 +96,6 @@ const toLocalizedText = (
       return text ? [[languageCode, text]] : [];
     }),
   );
-
-const toIndividualTransferRequest = (value: CompleteProductFormValue) =>
-  value.type === INDIVIDUAL_TRANSFER
-    ? {
-        from: toLocalizedText(value.texts, (texts) => texts.individualTransfer.from),
-        to: toLocalizedText(value.texts, (texts) => texts.individualTransfer.to),
-      }
-    : null;
 
 const toMeetingPointOption = (
   meetingPoint: MeetingPointDetails,
@@ -148,7 +132,8 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   notIncluded: toLocalizedText(value.texts, (texts) => texts.notIncluded),
   prices: toPriceRequests(value.prices),
   meetingPointIds: value.meetingPoints.map((meetingPoint) => meetingPoint.id),
-  individualTransfer: toIndividualTransferRequest(value),
+  from: toLocalizedText(value.texts, (texts) => texts.from),
+  to: toLocalizedText(value.texts, (texts) => texts.to),
 });
 
 export const toUpdateProductRequest = (
