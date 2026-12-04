@@ -25,6 +25,7 @@ const skeletonRows: undefined[] = Array.from({ length: SKELETON_ROW_COUNT }, () 
 interface TextColumn<T> {
   header: string;
   value: (row: T) => string | number;
+  icon?: (row: T) => string;
   align?: 'start' | 'end';
   image?: undefined;
 }

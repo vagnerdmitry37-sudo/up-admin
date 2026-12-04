@@ -23,5 +23,9 @@ export const planStepIconOptions: PlanStepIconOption[] = Object.values(OpenngIco
 
 export const defaultPlanStepIcon = OpenngIcons.CIRCLE.slice(ICON_CLASS_PREFIX.length);
 
-export const planStepIconLabel = (value: string) =>
-  planStepIconOptions.find((option) => option.value === value)?.label ?? value;
+const planStepIconOption = (value: string) =>
+  planStepIconOptions.find((option) => option.value === value);
+
+export const planStepIconLabel = (value: string) => planStepIconOption(value)?.label ?? value;
+
+export const planStepIconClass = (value: string) => planStepIconOption(value)?.icon ?? '';

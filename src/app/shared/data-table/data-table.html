@@ -61,7 +61,16 @@
             }
           </td>
         } @else {
-          <td [class.end]="column.align === 'end'">{{ column.value(row) }}</td>
+          <td [class.end]="column.align === 'end'">
+            @if (column.icon) {
+              <span class="with-icon">
+                <span [class]="column.icon(row)" aria-hidden="true"></span>
+                {{ column.value(row) }}
+              </span>
+            } @else {
+              {{ column.value(row) }}
+            }
+          </td>
         }
       }
     </tr>

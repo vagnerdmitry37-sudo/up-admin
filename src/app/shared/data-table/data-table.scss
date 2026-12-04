@@ -30,6 +30,12 @@ tr:last-child > td {
   white-space: nowrap;
 }
 
+.with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .handle {
   width: 3rem;
 }
