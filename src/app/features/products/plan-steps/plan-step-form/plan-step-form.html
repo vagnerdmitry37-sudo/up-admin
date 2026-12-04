@@ -9,17 +9,6 @@
       [messages]="{ required: 'Select an icon.' }"
     />
 
-    <app-time-field label="Start time" [control]="form.controls.startTime" />
-
-    <app-time-field
-      label="End time"
-      [control]="form.controls.endTime"
-      [messages]="{
-        startTimeMissing: 'Enter a start time first.',
-        notAfterStartTime: 'Choose a time later than the start time.',
-      }"
-    />
-
     <app-language-texts-section [languages]="languages()">
       <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
         <app-text-field
@@ -35,5 +24,18 @@
         />
       </ng-template>
     </app-language-texts-section>
+
+    <app-form-section heading="Time">
+      <app-time-field label="Start time" [control]="form.controls.startTime" />
+
+      <app-time-field
+        label="End time"
+        [control]="form.controls.endTime"
+        [messages]="{
+          startTimeMissing: 'Enter a start time first.',
+          notAfterStartTime: 'Choose a time later than the start time.',
+        }"
+      />
+    </app-form-section>
   </app-entity-form>
 }

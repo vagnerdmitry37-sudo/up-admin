@@ -13,6 +13,7 @@ import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { TimeField } from '@shared/form-fields/time-field/time-field';
+import { FormSection } from '@shared/form-section/form-section';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
@@ -67,6 +68,7 @@ const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
   selector: 'app-plan-step-form',
   imports: [
     EntityForm,
+    FormSection,
     LanguageTexts,
     LanguageTextsSection,
     SelectField,
