@@ -1,5 +1,14 @@
-@if (settings(); as settings) {
-  <app-entity-form [form]="form" [value]="settings">
-    <app-select-field label="Theme" [control]="form.controls.theme" [options]="themes()" />
-  </app-entity-form>
+@if (theme(); as theme) {
+  <section class="setting">
+    <span id="theme-label" class="label">Theme</span>
+    <p-selectbutton
+      [options]="themes()"
+      optionLabel="label"
+      optionValue="value"
+      [allowEmpty]="false"
+      [ngModel]="theme"
+      (ngModelChange)="selectTheme($event)"
+      ariaLabelledBy="theme-label"
+    />
+  </section>
 }

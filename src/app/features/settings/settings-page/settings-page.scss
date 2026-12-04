@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  color: var(--p-text-muted-color);
+  font-size: 0.875rem;
+}

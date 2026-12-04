@@ -4875,7 +4875,7 @@ export interface components {
       password: string;
     };
     /** @enum {unknown} */
-    Theme: 'Light' | 'Dark';
+    Theme: 'Light' | 'Dark' | 'System';
     ThemeOption: {
       value: components['schemas']['Theme'];
       label: string;

@@ -1,33 +1,22 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { NonNullableFormBuilder } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 import { Theme } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { UserSettingsService } from '@core/user-settings.service';
-import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
-import { EntityForm } from '@shared/entity/entity-form/entity-form';
-import { SelectField } from '@shared/form-fields/select-field/select-field';
-import { registerSettingsPageActions } from './settings-page-actions';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [EntityForm, SelectField],
-  providers: [EntityDrafts],
+  imports: [FormsModule, SelectButton],
   templateUrl: './settings-page.html',
+  styleUrl: './settings-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsPage {
   private readonly userSettingsService = inject(UserSettingsService);
-  private readonly formBuilder = inject(NonNullableFormBuilder);
 
   protected readonly themes = inject(ReferenceDataService).themes;
-  protected readonly settings = this.userSettingsService.settings;
-  protected readonly form = this.formBuilder.group({
-    theme: this.formBuilder.control<Theme>('Light'),
-  });
+  protected readonly theme = this.userSettingsService.theme;
 
-  constructor() {
-    registerSettingsPageActions({
-      save: () => this.userSettingsService.update(this.form.getRawValue()),
-    });
-  }
+  protected readonly selectTheme = (theme: Theme) => this.userSettingsService.selectTheme(theme);
 }

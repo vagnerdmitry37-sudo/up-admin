@@ -1,9 +1,9 @@
-import { Injectable, computed, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { SessionService } from '@core/session.service';
 import { firstValueFrom } from 'rxjs';
-import { UpdateUserSettingsRequest, UserSettings } from './api/models';
+import { Theme, UpdateUserSettingsRequest, UserSettings } from './api/models';
 
 @Injectable({ providedIn: 'root' })
 export class UserSettingsService {
@@ -19,7 +19,11 @@ export class UserSettingsService {
       }),
   });
 
+  private readonly selectedTheme = signal<Theme | undefined>(undefined);
+
   readonly settings = computed(() => (this.saved.hasValue() ? this.saved.value() : undefined));
+
+  readonly theme = computed(() => this.selectedTheme() ?? this.settings()?.theme);
 
   async update(request: UpdateUserSettingsRequest): Promise<void> {
     const settings = await firstValueFrom(
@@ -28,5 +32,18 @@ export class UserSettingsService {
       }),
     );
     this.saved.set(settings);
+  }
+
+  async selectTheme(theme: Theme): Promise<void> {
+    const settings = this.settings();
+    if (!settings) {
+      return;
+    }
+    this.selectedTheme.set(theme);
+    try {
+      await this.update({ ...settings, theme });
+    } finally {
+      this.selectedTheme.set(undefined);
+    }
   }
 }

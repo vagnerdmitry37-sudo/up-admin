@@ -37,7 +37,7 @@ A test earns its place only when it would catch a regression that matters. Befor
   - **Naming:** injected things keep their class name in lowerCamelCase (`httpTestingController`, `actionService`); in a service's own spec the subject is `service`.
   - **Choosing files in the image uploader (jsdom):** stub `URL.createObjectURL = vi.fn(() => 'blob:preview')`, then on `input[type="file"]` use `Object.defineProperty(input, 'files', { value: [new File(['a'], 'photo.jpg', { type: 'image/jpeg' })] })`, dispatch `new Event('change')`, then `fixture.detectChanges()` and `await fixture.whenStable()`. Fake a large file with `Object.defineProperty(file, 'size', { value: 11 * 1024 * 1024 })`.
   - **Opening the file picker:** spy on the hidden input with `vi.spyOn(input, 'click').mockImplementation(() => undefined)`.
-  - `src/test-setup.ts` stubs browser APIs jsdom lacks (`ResizeObserver` for Optimus Tabs).
+  - `src/test-setup.ts` stubs browser APIs jsdom lacks (`ResizeObserver` for Optimus Tabs, `matchMedia` for the System theme in `core/theme.ts`).
 
 ## 3. Run the unit tests and code checks
 
