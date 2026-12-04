@@ -12,11 +12,17 @@ import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
+import { TimeField } from '@shared/form-fields/time-field/time-field';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { toPlanStepFormValue } from '../plan-step-form-value';
 import { defaultPlanStepIcon, planStepIconOptions } from '../plan-step-icons';
+
+interface PlanStepTimes {
+  startTime: FormControl<string | null>;
+  endTime: FormControl<string | null>;
+}
 
 type LanguageTextsGroup = FormGroup<{
   title: FormControl<string>;
@@ -41,9 +47,33 @@ const requiresTitleInUsedLanguages =
     return null;
   };
 
+const endTimeError = (startTime: string | null, endTime: string | null) => {
+  if (!endTime) {
+    return null;
+  }
+  if (!startTime) {
+    return { startTimeMissing: true };
+  }
+  return endTime > startTime ? null : { notAfterStartTime: true };
+};
+
+const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
+  const { startTime, endTime } = (control as FormGroup<PlanStepTimes>).controls;
+  endTime.setErrors(endTimeError(startTime.value, endTime.value));
+  return null;
+};
+
 @Component({
   selector: 'app-plan-step-form',
-  imports: [EntityForm, LanguageTexts, LanguageTextsSection, SelectField, TextField, TextareaField],
+  imports: [
+    EntityForm,
+    LanguageTexts,
+    LanguageTextsSection,
+    SelectField,
+    TextField,
+    TextareaField,
+    TimeField,
+  ],
   templateUrl: './plan-step-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -70,13 +100,20 @@ export class PlanStepForm {
   });
 
   private planStepForm(languages: Language[]) {
-    return this.formBuilder.group({
-      icon: this.formBuilder.control<string>(defaultPlanStepIcon, Validators.required),
-      texts: this.formBuilder.record<LanguageTextsGroup>(
-        Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
-        { validators: [requiresTitleInUsedLanguages(defaultLanguageCode(languages))] },
-      ),
-    });
+    return this.formBuilder.group(
+      {
+        icon: this.formBuilder.control<string>(defaultPlanStepIcon, Validators.required),
+        startTime: this.formBuilder.control<string | null>(null),
+        endTime: this.formBuilder.control<string | null>(null),
+        texts: this.formBuilder.record<LanguageTextsGroup>(
+          Object.fromEntries(
+            languages.map((language) => [language.code, this.languageTextsGroup()]),
+          ),
+          { validators: [requiresTitleInUsedLanguages(defaultLanguageCode(languages))] },
+        ),
+      },
+      { validators: [requiresEndTimeAfterStartTime] },
+    );
   }
 
   private readonly languageTextsGroup = (): LanguageTextsGroup =>

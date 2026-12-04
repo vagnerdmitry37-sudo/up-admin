@@ -4529,6 +4529,10 @@ export interface components {
     };
     CreateProductPlanStepRequest: {
       icon: string;
+      /** Format: time */
+      startTime: null | string;
+      /** Format: time */
+      endTime: null | string;
       title: {
         [key: string]: string;
       };
@@ -4803,6 +4807,11 @@ export interface components {
       /** Format: int32 */
       sortOrder: number;
       icon: string;
+      /** Format: time */
+      startTime: null | string;
+      /** Format: time */
+      endTime: null | string;
+      time: null | string;
       title: {
         [key: string]: string;
       };
@@ -4950,6 +4959,10 @@ export interface components {
       /** Format: uuid */
       id: string;
       icon: string;
+      /** Format: time */
+      startTime: null | string;
+      /** Format: time */
+      endTime: null | string;
       title: {
         [key: string]: string;
       };
