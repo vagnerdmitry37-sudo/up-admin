@@ -8,12 +8,21 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { Currency, Language, ProductDetails, ProductStatus, ProductType } from '@core/api/models';
+import {
+  Currency,
+  DayOfWeek,
+  DayOfWeekOption,
+  Language,
+  ProductDetails,
+  ProductStatus,
+  ProductType,
+} from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
+import { SelectButtonField } from '@shared/form-fields/select-button-field/select-button-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
@@ -124,6 +133,7 @@ const limitsMeetingPoints =
   imports: [
     NumberField,
     SearchField,
+    SelectButtonField,
     SelectField,
     TextField,
     TextareaField,
@@ -149,11 +159,15 @@ export class ProductForm {
   private readonly referenceDataService = inject(ReferenceDataService);
   protected readonly productTypes = this.referenceDataService.productTypes;
   protected readonly productStatuses = this.referenceDataService.productStatuses;
+  protected readonly daysOfWeek = this.referenceDataService.daysOfWeek;
   protected readonly minDurationMinutes = MIN_DURATION_MINUTES;
   protected readonly form = computed(() => {
     const currencies = this.currencies();
     const languages = this.languages();
-    return currencies && languages ? this.productForm(currencies, languages) : undefined;
+    const daysOfWeek = this.daysOfWeek();
+    return currencies && languages && daysOfWeek.length > 0
+      ? this.productForm(currencies, languages, daysOfWeek)
+      : undefined;
   });
   protected readonly formValue = computed(() => {
     const product = this.product();
@@ -223,7 +237,11 @@ export class ProductForm {
     });
   }
 
-  private productForm(currencies: Currency[], languages: Language[]) {
+  private productForm(
+    currencies: Currency[],
+    languages: Language[],
+    daysOfWeek: DayOfWeekOption[],
+  ) {
     const prices = this.formBuilder.record<FormControl<number | null>>(
       Object.fromEntries(
         currencies.map((currency) => [
@@ -247,6 +265,10 @@ export class ProductForm {
           Validators.min(MIN_DURATION_MINUTES),
           Validators.max(MAX_DURATION_MINUTES),
         ]),
+        availableDays: this.formBuilder.control<DayOfWeek[]>(
+          daysOfWeek.map((day) => day.value),
+          Validators.required,
+        ),
         texts,
         meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
         vehicles: this.formBuilder.control<VehicleOption[]>([]),

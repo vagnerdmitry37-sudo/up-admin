@@ -4545,6 +4545,7 @@ export interface components {
       status: components['schemas']['ProductStatus'];
       /** Format: int32 */
       durationMinutes: null | number;
+      availableDays: components['schemas']['DayOfWeek'][];
       name: {
         [key: string]: string;
       };
@@ -4617,6 +4618,12 @@ export interface components {
       items: components['schemas']['CustomerResponse'][];
       /** Format: int32 */
       totalRecords: number;
+    };
+    /** @enum {unknown} */
+    DayOfWeek: 'Sunday' | 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday';
+    DayOfWeekOption: {
+      value: components['schemas']['DayOfWeek'];
+      label: string;
     };
     /** @enum {unknown} */
     HistoryOperation: 'Created' | 'Updated' | 'Deleted';
@@ -4771,6 +4778,7 @@ export interface components {
       status: components['schemas']['ProductStatus'];
       /** Format: int32 */
       durationMinutes: null | number;
+      availableDays: components['schemas']['DayOfWeek'][];
       name: {
         [key: string]: string;
       };
@@ -4878,6 +4886,7 @@ export interface components {
       pricingTypes: components['schemas']['PricingTypeOption'][];
       orderStatuses: components['schemas']['OrderStatusOption'][];
       themes: components['schemas']['ThemeOption'][];
+      daysOfWeek: components['schemas']['DayOfWeekOption'][];
     };
     RegisterRequest: {
       email: string;
@@ -4977,6 +4986,7 @@ export interface components {
       status: components['schemas']['ProductStatus'];
       /** Format: int32 */
       durationMinutes: null | number;
+      availableDays: components['schemas']['DayOfWeek'][];
       name: {
         [key: string]: string;
       };

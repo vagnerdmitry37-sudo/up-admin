@@ -21,6 +21,14 @@
       [messages]="{ min: 'Enter 1 or more.', max: 'Use 10080 (7 days) or fewer.' }"
     />
 
+    <app-select-button-field
+      label="Available days"
+      allLabel="Every day"
+      [control]="form.controls.availableDays"
+      [options]="daysOfWeek()"
+      [messages]="{ required: 'Select at least one day.' }"
+    />
+
     <app-language-texts-section [languages]="languages()">
       <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
         <app-text-field

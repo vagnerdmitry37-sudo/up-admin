@@ -1,0 +1,25 @@
+<div class="frame" [class.invalid]="field.invalid()">
+  <span class="label" [id]="field.labelId">{{ field.label() }}</span>
+  <div class="choices">
+    @if (allLabel()) {
+      <div class="all">
+        <p-toggleswitch
+          [inputId]="allToggleId"
+          [ngModel]="allSelected()"
+          (ngModelChange)="selectAll($event)"
+        />
+        <label [for]="allToggleId">{{ allLabel() }}</label>
+      </div>
+    }
+    <p-selectbutton
+      [formControl]="field.control()"
+      [options]="options()"
+      optionLabel="label"
+      optionValue="value"
+      [multiple]="true"
+      fluid
+      [ariaLabelledBy]="field.labelId"
+    />
+  </div>
+</div>
+<small class="error" [id]="field.errorId" aria-live="polite">{{ field.message() }}</small>

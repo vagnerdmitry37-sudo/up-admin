@@ -1,5 +1,6 @@
 import {
   CreateProductRequest,
+  DayOfWeek,
   MeetingPointDetails,
   VehicleDetails,
   ProductDetails,
@@ -43,6 +44,7 @@ export interface ProductFormValue {
   type: ProductType | null;
   status: ProductStatus;
   durationMinutes: number | null;
+  availableDays: DayOfWeek[];
   texts: ProductTexts;
   meetingPoints: MeetingPointOption[];
   vehicles: VehicleOption[];
@@ -124,6 +126,7 @@ export const toProductFormValue = (
   type: product.type,
   status: product.status,
   durationMinutes: product.durationMinutes ?? null,
+  availableDays: product.availableDays,
   texts: toProductTexts(product),
   meetingPoints: product.meetingPoints.map((meetingPoint) =>
     toMeetingPointOption(meetingPoint, defaultLanguageCode),
@@ -137,6 +140,7 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   type: value.type,
   status: value.status,
   durationMinutes: value.durationMinutes,
+  availableDays: value.availableDays,
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
