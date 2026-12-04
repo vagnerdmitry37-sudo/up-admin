@@ -45,6 +45,12 @@ export const routes: Routes = [
         loadChildren: () => import('@features/meeting-points/meeting-points.routes'),
       },
       {
+        path: 'vehicles',
+        title: 'Vehicles',
+        data: { entity: 'vehicle', icon: OpenngIcons.CAR, menu: true },
+        loadChildren: () => import('@features/vehicles/vehicles.routes'),
+      },
+      {
         path: 'currencies',
         title: 'Currencies',
         data: { entity: 'currency', icon: OpenngIcons.MONEY_BILL, menu: true },

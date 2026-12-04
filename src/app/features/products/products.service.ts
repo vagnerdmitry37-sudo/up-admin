@@ -10,6 +10,7 @@ import {
   ProductDetails,
   UpdateImageOrderRequest,
   UpdateProductRequest,
+  VehiclesPageResponse,
 } from '@core/api/models';
 import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
 import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
@@ -20,11 +21,13 @@ import {
   ProductFormValue,
   toCreateProductRequest,
   toUpdateProductRequest,
+  VehicleOption,
 } from './product-form-value';
 
 const MAX_CURRENCIES = 200;
 const MAX_LANGUAGES = 100;
 const MAX_MEETING_POINT_OPTIONS = 20;
+const MAX_VEHICLE_OPTIONS = 20;
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
@@ -69,6 +72,13 @@ export class ProductsService {
     this.apiClient
       .get<MeetingPointsPageResponse>('meeting-points', {
         params: { globalFilter: query, rows: MAX_MEETING_POINT_OPTIONS },
+      })
+      .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
+
+  searchVehicles = (query: string): Observable<VehicleOption[]> =>
+    this.apiClient
+      .get<VehiclesPageResponse>('vehicles', {
+        params: { globalFilter: query, rows: MAX_VEHICLE_OPTIONS },
       })
       .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
 

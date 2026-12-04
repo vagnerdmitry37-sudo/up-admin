@@ -4,6 +4,385 @@
  */
 
 export interface paths {
+  '/api/vehicles': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: {
+          first?: number;
+          rows?: number;
+          globalFilter?: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['VehiclesPageResponse'];
+            'application/json': components['schemas']['VehiclesPageResponse'];
+            'text/json': components['schemas']['VehiclesPageResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateVehicleRequest'][];
+          'text/json': components['schemas']['UpdateVehicleRequest'][];
+          'application/*+json': components['schemas']['UpdateVehicleRequest'][];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['VehicleDetailsResponse'][];
+            'application/json': components['schemas']['VehicleDetailsResponse'][];
+            'text/json': components['schemas']['VehicleDetailsResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['CreateVehicleRequest'][];
+          'text/json': components['schemas']['CreateVehicleRequest'][];
+          'application/*+json': components['schemas']['CreateVehicleRequest'][];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['VehicleDetailsResponse'][];
+            'application/json': components['schemas']['VehicleDetailsResponse'][];
+            'text/json': components['schemas']['VehicleDetailsResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    delete: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/vehicles/by-ids': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query: {
+          ids: string[];
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['VehicleDetailsResponse'][];
+            'application/json': components['schemas']['VehicleDetailsResponse'][];
+            'text/json': components['schemas']['VehicleDetailsResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/vehicles/order': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['MoveRequest'];
+          'text/json': components['schemas']['MoveRequest'];
+          'application/*+json': components['schemas']['MoveRequest'];
+        };
+      };
+      responses: {
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/user-settings': {
     parameters: {
       query?: never;
@@ -4144,6 +4523,21 @@ export interface components {
       };
       prices: components['schemas']['ProductPriceRequest'][];
       meetingPointIds: string[];
+      vehicleIds: string[];
+    };
+    CreateVehicleRequest: {
+      name: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+      /** Format: int32 */
+      passengerCapacity: number;
+      /** Format: int32 */
+      largeSuitcases: number;
+      /** Format: int32 */
+      smallSuitcases: number;
     };
     CurrenciesPageResponse: {
       items: components['schemas']['CurrencyResponse'][];
@@ -4194,7 +4588,7 @@ export interface components {
     /** Format: binary */
     IFormFile: string;
     /** @enum {unknown} */
-    ImageEntityType: 'Product' | 'MeetingPoint';
+    ImageEntityType: 'Product' | 'MeetingPoint' | 'Vehicle';
     ImageResponse: {
       /** Format: uuid */
       id: string;
@@ -4354,6 +4748,7 @@ export interface components {
       prices: components['schemas']['ProductPriceResponse'][];
       images: components['schemas']['ImageResponse'][];
       meetingPoints: components['schemas']['MeetingPointDetailsResponse'][];
+      vehicles: components['schemas']['VehicleDetailsResponse'][];
       planSteps: components['schemas']['ProductPlanStepResponse'][];
     };
     ProductPlanStepResponse: {
@@ -4548,9 +4943,26 @@ export interface components {
       };
       prices: components['schemas']['ProductPriceRequest'][];
       meetingPointIds: string[];
+      vehicleIds: string[];
     };
     UpdateUserSettingsRequest: {
       theme: components['schemas']['Theme'];
+    };
+    UpdateVehicleRequest: {
+      /** Format: uuid */
+      id: string;
+      name: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+      /** Format: int32 */
+      passengerCapacity: number;
+      /** Format: int32 */
+      largeSuitcases: number;
+      /** Format: int32 */
+      smallSuitcases: number;
     };
     UserSettingsResponse: {
       theme: components['schemas']['Theme'];
@@ -4565,6 +4977,39 @@ export interface components {
       errors?: {
         [key: string]: string[];
       };
+    };
+    VehicleDetailsResponse: {
+      /** Format: uuid */
+      id: string;
+      name: {
+        [key: string]: string;
+      };
+      description: {
+        [key: string]: string;
+      };
+      /** Format: int32 */
+      passengerCapacity: number;
+      /** Format: int32 */
+      largeSuitcases: number;
+      /** Format: int32 */
+      smallSuitcases: number;
+      images: components['schemas']['ImageResponse'][];
+    };
+    VehicleResponse: {
+      /** Format: uuid */
+      id: string;
+      name: string;
+      /** Format: int32 */
+      passengerCapacity: number;
+      /** Format: int32 */
+      largeSuitcases: number;
+      /** Format: int32 */
+      smallSuitcases: number;
+    };
+    VehiclesPageResponse: {
+      items: components['schemas']['VehicleResponse'][];
+      /** Format: int32 */
+      totalRecords: number;
     };
   };
   responses: never;

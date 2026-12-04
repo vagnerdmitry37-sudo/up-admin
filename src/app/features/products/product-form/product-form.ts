@@ -26,7 +26,12 @@ import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { of, startWith, switchMap } from 'rxjs';
 import { registerPlanActions } from '../plan-steps/plan-actions';
-import { MeetingPointOption, ProductFormValue, toProductFormValue } from '../product-form-value';
+import {
+  MeetingPointOption,
+  ProductFormValue,
+  VehicleOption,
+  toProductFormValue,
+} from '../product-form-value';
 import { maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
@@ -193,6 +198,8 @@ export class ProductForm {
   private readonly productsService = inject(ProductsService);
   protected readonly imageWriter = this.productsService.imageWriter;
   protected readonly searchMeetingPoints = this.productsService.searchMeetingPoints;
+  protected readonly vehicleLabel = (vehicle: VehicleOption) => vehicle.name;
+  protected readonly searchVehicles = this.productsService.searchVehicles;
 
   protected readonly priceLabel = (currency: Currency) =>
     `${currency.code} ${currency.symbol}${currency.isBase ? ' (base)' : ''}`;
@@ -242,6 +249,7 @@ export class ProductForm {
         ]),
         texts,
         meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
+        vehicles: this.formBuilder.control<VehicleOption[]>([]),
         prices,
         images: this.formBuilder.control<readonly GalleryImage[]>([]),
       },

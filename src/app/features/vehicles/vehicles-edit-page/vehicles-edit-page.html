@@ -1,0 +1,9 @@
+<app-entity-edit-page [id]="id()" [copy]="copy()" [api]="vehiclesService.api">
+  <ng-template let-vehicle let-copyOf="copyOf">
+    <app-vehicle-form
+      [vehicle]="vehicle"
+      [copyOf]="copyOf"
+      [languages]="languages.value()?.items"
+    />
+  </ng-template>
+</app-entity-edit-page>

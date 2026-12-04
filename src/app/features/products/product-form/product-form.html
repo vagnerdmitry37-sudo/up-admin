@@ -79,6 +79,14 @@
       [messages]="meetingPointsMessages()"
     />
 
+    <app-search-field
+      label="Vehicles"
+      [control]="form.controls.vehicles"
+      [search]="searchVehicles"
+      [optionLabel]="vehicleLabel"
+      [multiple]="true"
+    />
+
     <app-form-section [heading]="pricesHeading()">
       @for (currency of currencies(); track currency.id) {
         <app-number-field

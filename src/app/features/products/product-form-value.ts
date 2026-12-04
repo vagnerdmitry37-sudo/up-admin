@@ -1,6 +1,7 @@
 import {
   CreateProductRequest,
   MeetingPointDetails,
+  VehicleDetails,
   ProductDetails,
   ProductPrice,
   ProductPriceRequest,
@@ -33,12 +34,18 @@ export interface MeetingPointOption {
   name: string;
 }
 
+export interface VehicleOption {
+  id: string;
+  name: string;
+}
+
 export interface ProductFormValue {
   type: ProductType | null;
   status: ProductStatus;
   durationMinutes: number | null;
   texts: ProductTexts;
   meetingPoints: MeetingPointOption[];
+  vehicles: VehicleOption[];
   prices: PriceAmounts;
   images: readonly GalleryImage[];
 }
@@ -105,6 +112,11 @@ const toMeetingPointOption = (
   name: meetingPoint.name[languageCode] ?? Object.values(meetingPoint.name)[0] ?? '',
 });
 
+const toVehicleOption = (vehicle: VehicleDetails, languageCode: string): VehicleOption => ({
+  id: vehicle.id,
+  name: vehicle.name[languageCode] ?? Object.values(vehicle.name)[0] ?? '',
+});
+
 export const toProductFormValue = (
   product: ProductDetails,
   defaultLanguageCode: string,
@@ -116,6 +128,7 @@ export const toProductFormValue = (
   meetingPoints: product.meetingPoints.map((meetingPoint) =>
     toMeetingPointOption(meetingPoint, defaultLanguageCode),
   ),
+  vehicles: product.vehicles.map((vehicle) => toVehicleOption(vehicle, defaultLanguageCode)),
   prices: toPriceAmounts(product.prices),
   images: [],
 });
@@ -132,6 +145,7 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   notIncluded: toLocalizedText(value.texts, (texts) => texts.notIncluded),
   prices: toPriceRequests(value.prices),
   meetingPointIds: value.meetingPoints.map((meetingPoint) => meetingPoint.id),
+  vehicleIds: value.vehicles.map((vehicle) => vehicle.id),
   from: toLocalizedText(value.texts, (texts) => texts.from),
   to: toLocalizedText(value.texts, (texts) => texts.to),
 });
