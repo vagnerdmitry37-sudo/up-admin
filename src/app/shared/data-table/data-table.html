@@ -22,7 +22,11 @@
         <th class="handle" aria-label="Order"></th>
       }
       @for (column of columns(); track column.header) {
-        <th [class.end]="column.align === 'end'">{{ column.header }}</th>
+        @if (column.image) {
+          <th class="image" [attr.aria-label]="column.header"></th>
+        } @else {
+          <th [class.end]="column.align === 'end'">{{ column.header }}</th>
+        }
       }
     </tr>
   </ng-template>
@@ -43,7 +47,22 @@
         </td>
       }
       @for (column of columns(); track column.header) {
-        <td [class.end]="column.align === 'end'">{{ column.value(row) }}</td>
+        @if (column.image) {
+          <td class="image">
+            @let imageUrl = column.image(row);
+            @if (imageUrl && !brokenImageUrls().has(imageUrl)) {
+              <p-avatar
+                [image]="imageUrl"
+                [pt]="thumbnailPassThrough"
+                (onImageError)="markImageBroken(imageUrl)"
+              />
+            } @else {
+              <p-avatar [icon]="missingImageIcon" />
+            }
+          </td>
+        } @else {
+          <td [class.end]="column.align === 'end'">{{ column.value(row) }}</td>
+        }
       }
     </tr>
   </ng-template>
@@ -58,7 +77,11 @@
         <td class="handle"><p-skeleton /></td>
       }
       @for (column of columns(); track column.header) {
-        <td><p-skeleton /></td>
+        @if (column.image) {
+          <td class="image"><p-skeleton width="3rem" height="2.25rem" /></td>
+        } @else {
+          <td><p-skeleton /></td>
+        }
       }
     </tr>
   </ng-template>

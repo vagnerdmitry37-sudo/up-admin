@@ -8,9 +8,13 @@ import {
   input,
   model,
   output,
+  signal,
 } from '@angular/core';
+import { Avatar } from '@openng/optimus-ui/avatar';
+import { OpenngIcons } from '@openng/optimus-ui/api';
 import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { TableModule } from '@openng/optimus-ui/table';
+import { AvatarPassThrough } from '@openng/optimus-ui/types/avatar';
 import { TableLazyLoadEvent, TableRowReorderEvent } from '@openng/optimus-ui/types/table';
 
 const ROW_HEIGHT = 49;
@@ -18,11 +22,19 @@ const SKELETON_ROW_COUNT = 5;
 
 const skeletonRows: undefined[] = Array.from({ length: SKELETON_ROW_COUNT }, () => undefined);
 
-export interface TableColumn<T> {
+interface TextColumn<T> {
   header: string;
   value: (row: T) => string | number;
   align?: 'start' | 'end';
+  image?: undefined;
 }
+
+interface ImageColumn<T> {
+  header: string;
+  image: (row: T) => string | null;
+}
+
+export type TableColumn<T> = TextColumn<T> | ImageColumn<T>;
 
 export interface TableRowMove<T> {
   row: T;
@@ -36,7 +48,7 @@ export interface TableRange {
 
 @Component({
   selector: 'app-data-table',
-  imports: [NgTemplateOutlet, SkeletonModule, TableModule],
+  imports: [Avatar, NgTemplateOutlet, SkeletonModule, TableModule],
   templateUrl: './data-table.html',
   styleUrl: './data-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -61,12 +73,19 @@ export class DataTable<T extends object> {
     this.loading() && this.rows().length === 0 ? skeletonRows : this.rows(),
   );
   protected readonly rowHeight = ROW_HEIGHT;
+  protected readonly missingImageIcon = OpenngIcons.IMAGE;
+  protected readonly brokenImageUrls = signal<ReadonlySet<string>>(new Set());
+  protected readonly thumbnailPassThrough: AvatarPassThrough = {
+    image: { alt: '', loading: 'lazy', decoding: 'async', style: { objectFit: 'cover' } },
+  };
   protected readonly footerTemplate = contentChild<TemplateRef<unknown>>('footer');
   protected readonly fixedTableLayout = { 'table-layout': 'fixed', width: '100%' };
   protected readonly contentHeight = computed(() => {
     const headerAndFooterRows = this.footerTemplate() ? 2 : 1;
     return (this.shownRows().length + headerAndFooterRows) * ROW_HEIGHT;
   });
+  protected readonly markImageBroken = (imageUrl: string) =>
+    this.brokenImageUrls.update((urls) => new Set(urls).add(imageUrl));
   protected readonly trackRow = (index: number, row: T | undefined) => row ?? index;
 
   protected loadRange({ first, rows }: TableLazyLoadEvent) {

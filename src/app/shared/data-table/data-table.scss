@@ -37,3 +37,14 @@ tr:last-child > td {
 [pReorderableRowHandle] {
   cursor: grab;
 }
+
+.image {
+  width: 5rem;
+  padding-block: 0;
+
+  p-avatar {
+    --p-avatar-width: 3rem;
+    --p-avatar-height: 2.25rem;
+    display: flex;
+  }
+}

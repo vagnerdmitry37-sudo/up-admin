@@ -15,6 +15,7 @@ export class ProductsPage {
   protected readonly productsService = inject(ProductsService);
 
   protected readonly columns: TableColumn<Product>[] = [
+    { header: 'Image', image: (product) => product.thumbnailUrl },
     { header: 'Name', value: (product) => product.name },
     { header: 'Type', value: (product) => product.type },
     { header: 'Status', value: (product) => product.status },

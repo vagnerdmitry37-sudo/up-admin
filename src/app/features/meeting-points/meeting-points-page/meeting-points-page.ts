@@ -14,6 +14,7 @@ export class MeetingPointsPage {
   protected readonly meetingPointsService = inject(MeetingPointsService);
 
   protected readonly columns: TableColumn<MeetingPoint>[] = [
+    { header: 'Image', image: (meetingPoint) => meetingPoint.thumbnailUrl },
     { header: 'Name', value: (meetingPoint) => meetingPoint.name },
     { header: 'Map link', value: (meetingPoint) => meetingPoint.mapUrl },
   ];

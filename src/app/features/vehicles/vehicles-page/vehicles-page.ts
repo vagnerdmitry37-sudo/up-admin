@@ -14,6 +14,7 @@ export class VehiclesPage {
   protected readonly vehiclesService = inject(VehiclesService);
 
   protected readonly columns: TableColumn<Vehicle>[] = [
+    { header: 'Image', image: (vehicle) => vehicle.thumbnailUrl },
     { header: 'Name', value: (vehicle) => vehicle.name },
     { header: 'Passengers', value: (vehicle) => String(vehicle.passengerCapacity) },
     { header: 'Large suitcases', value: (vehicle) => String(vehicle.largeSuitcases) },
