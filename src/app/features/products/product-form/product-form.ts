@@ -26,6 +26,7 @@ import { SelectButtonField } from '@shared/form-fields/select-button-field/selec
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
+import { TimeField } from '@shared/form-fields/time-field/time-field';
 import { EditorField } from '@shared/form-fields/editor-field/editor-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
@@ -33,7 +34,7 @@ import { ImageUpload } from '@shared/image-upload/image-upload';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import { of, startWith, switchMap } from 'rxjs';
+import { of, pairwise, startWith, switchMap } from 'rxjs';
 import { registerPlanActions } from '../plan-steps/plan-actions';
 import {
   MeetingPointOption,
@@ -41,6 +42,7 @@ import {
   VehicleOption,
   toProductFormValue,
 } from '../product-form-value';
+import { followSelectedDays } from '../product-departures';
 import { maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
@@ -137,6 +139,7 @@ const limitsMeetingPoints =
     SelectField,
     TextField,
     TextareaField,
+    TimeField,
     EditorField,
     EntityForm,
     FormSection,
@@ -192,6 +195,22 @@ export class ProductForm {
     ),
     { initialValue: null },
   );
+  private readonly availableDays = toSignal(
+    toObservable(this.form).pipe(
+      switchMap((form) =>
+        form
+          ? form.controls.availableDays.valueChanges.pipe(
+              startWith(form.controls.availableDays.value),
+            )
+          : of([]),
+      ),
+    ),
+    { initialValue: [] },
+  );
+  protected readonly selectedDays = computed(() =>
+    this.daysOfWeek().filter((day) => this.availableDays().includes(day.value)),
+  );
+
   protected readonly pricesHeading = computed(() => {
     const label = pricingTypeLabel(
       this.productTypes(),
@@ -257,6 +276,20 @@ export class ProductForm {
     const texts = this.formBuilder.record<LanguageTextsGroup>(
       Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
     );
+    const availableDays = this.formBuilder.control<DayOfWeek[]>(
+      daysOfWeek.map((day) => day.value),
+      Validators.required,
+    );
+    const startTimes = this.formBuilder.record<FormControl<string | null>>(
+      Object.fromEntries(
+        daysOfWeek.map((day) => [day.value, this.formBuilder.control<string | null>(null)]),
+      ),
+    );
+    availableDays.valueChanges
+      .pipe(startWith(availableDays.value), pairwise())
+      .subscribe(([previousDays, days]) =>
+        startTimes.patchValue(followSelectedDays(previousDays, days, startTimes.getRawValue())),
+      );
     return this.formBuilder.group(
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
@@ -265,10 +298,8 @@ export class ProductForm {
           Validators.min(MIN_DURATION_MINUTES),
           Validators.max(MAX_DURATION_MINUTES),
         ]),
-        availableDays: this.formBuilder.control<DayOfWeek[]>(
-          daysOfWeek.map((day) => day.value),
-          Validators.required,
-        ),
+        availableDays,
+        startTimes,
         texts,
         meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
         vehicles: this.formBuilder.control<VehicleOption[]>([]),

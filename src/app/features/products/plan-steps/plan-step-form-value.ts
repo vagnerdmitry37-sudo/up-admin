@@ -4,6 +4,7 @@ import {
   UpdateProductPlanStepRequest,
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
+import { toTimeOfDay } from '../time-of-day';
 
 type LocalizedText = Record<string, string>;
 
@@ -20,10 +21,6 @@ export interface PlanStepFormValue {
   endTime: string | null;
   texts: PlanStepTexts;
 }
-
-const TIME_OF_DAY_LENGTH = 5;
-
-const toTimeOfDay = (time: string | null) => time?.slice(0, TIME_OF_DAY_LENGTH) ?? null;
 
 const toPlanStepTexts = (step: ProductPlanStep): PlanStepTexts => {
   const languageCodes = new Set([...Object.keys(step.title), ...Object.keys(step.description)]);

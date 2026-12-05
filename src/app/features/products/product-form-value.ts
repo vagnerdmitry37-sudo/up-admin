@@ -12,6 +12,7 @@ import {
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
+import { DayStartTimes, toDayStartTimes, toDepartureRequests } from './product-departures';
 
 export type PriceAmounts = Record<string, number | null>;
 
@@ -45,6 +46,7 @@ export interface ProductFormValue {
   status: ProductStatus;
   durationMinutes: number | null;
   availableDays: DayOfWeek[];
+  startTimes: DayStartTimes;
   texts: ProductTexts;
   meetingPoints: MeetingPointOption[];
   vehicles: VehicleOption[];
@@ -126,7 +128,8 @@ export const toProductFormValue = (
   type: product.type,
   status: product.status,
   durationMinutes: product.durationMinutes ?? null,
-  availableDays: product.availableDays,
+  availableDays: product.departures.map((departure) => departure.day),
+  startTimes: toDayStartTimes(product.departures),
   texts: toProductTexts(product),
   meetingPoints: product.meetingPoints.map((meetingPoint) =>
     toMeetingPointOption(meetingPoint, defaultLanguageCode),
@@ -140,7 +143,7 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
   type: value.type,
   status: value.status,
   durationMinutes: value.durationMinutes,
-  availableDays: value.availableDays,
+  departures: toDepartureRequests(value.availableDays, value.startTimes),
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),

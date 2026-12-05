@@ -29,6 +29,17 @@
       [messages]="{ required: 'Select at least one day.' }"
     />
 
+    @if (selectedDays().length > 0) {
+      <app-form-section heading="Start times">
+        @for (day of selectedDays(); track day.value) {
+          <app-time-field
+            [label]="day.label"
+            [control]="form.controls.startTimes.controls[day.value]"
+          />
+        }
+      </app-form-section>
+    }
+
     <app-language-texts-section [languages]="languages()">
       <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
         <app-text-field
