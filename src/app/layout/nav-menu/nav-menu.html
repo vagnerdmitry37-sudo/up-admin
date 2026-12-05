@@ -20,6 +20,11 @@
           <app-plan-action [action]="action" />
         }
       }
+      @case ('schedule') {
+        @if (actions().schedule; as action) {
+          <app-schedule-action [action]="action" />
+        }
+      }
     }
   </ng-template>
 </app-speed-menu>

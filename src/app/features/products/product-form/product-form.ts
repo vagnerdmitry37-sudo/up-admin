@@ -35,6 +35,7 @@ import { defaultLanguageCode } from '@shared/language-texts-section/language-opt
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { of, pairwise, startWith, switchMap } from 'rxjs';
+import { registerMvpScheduleActions } from '../mvp-schedule/mvp-schedule-actions';
 import { registerPlanActions } from '../plan-steps/plan-actions';
 import {
   MeetingPointOption,
@@ -247,6 +248,7 @@ export class ProductForm {
 
   constructor() {
     registerPlanActions(() => this.product()?.id);
+    registerMvpScheduleActions(() => this.product()?.id);
 
     effect(() => {
       const typeControl = this.form()?.controls.type;
