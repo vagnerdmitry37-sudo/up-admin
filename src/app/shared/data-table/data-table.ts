@@ -77,7 +77,12 @@ export class DataTable<T extends object> {
   protected readonly missingImageIcon = OpenngIcons.IMAGE;
   protected readonly brokenImageUrls = signal<ReadonlySet<string>>(new Set());
   protected readonly thumbnailPassThrough: AvatarPassThrough = {
-    image: { alt: '', loading: 'lazy', decoding: 'async', style: { objectFit: 'cover' } },
+    image: {
+      alt: '',
+      loading: 'lazy',
+      decoding: 'async',
+      style: { objectFit: 'cover', borderRadius: 'inherit' },
+    },
   };
   protected readonly footerTemplate = contentChild<TemplateRef<unknown>>('footer');
   protected readonly fixedTableLayout = { 'table-layout': 'fixed', width: '100%' };
