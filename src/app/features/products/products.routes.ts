@@ -49,6 +49,15 @@ const routes: Routes = [
             (m) => m.MvpSchedulePage,
           ),
       },
+      {
+        path: 'schedule-2',
+        title: 'Schedule 2',
+        data: { upQueryParams: backToProduct },
+        loadComponent: () =>
+          import('./mvp-schedule-2/mvp-schedule-2-page/mvp-schedule-2-page').then(
+            (m) => m.MvpSchedule2Page,
+          ),
+      },
     ],
   },
 ];

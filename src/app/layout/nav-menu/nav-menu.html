@@ -25,6 +25,11 @@
           <app-schedule-action [action]="action" />
         }
       }
+      @case ('schedule2') {
+        @if (actions().schedule2; as action) {
+          <app-schedule-2-action [action]="action" />
+        }
+      }
     }
   </ng-template>
 </app-speed-menu>

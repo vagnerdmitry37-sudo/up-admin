@@ -23,6 +23,7 @@ export interface Actions {
   back?: RunAction | null;
   plan?: LinkAction | null;
   schedule?: LinkAction | null;
+  schedule2?: LinkAction | null;
 }
 
 export type ActionName = keyof Actions;

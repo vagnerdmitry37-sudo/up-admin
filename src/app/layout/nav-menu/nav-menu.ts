@@ -13,6 +13,7 @@ import { SpeedMenu } from '@shared/speed-menu/speed-menu';
 import { BackAction } from '@shared/actions/back-action/back-action';
 import { PlanAction } from '@shared/actions/plan-action/plan-action';
 import { ScheduleAction } from '@shared/actions/schedule-action/schedule-action';
+import { Schedule2Action } from '@shared/actions/schedule-2-action/schedule-2-action';
 import { ActionName, ActionService } from '@shared/actions/action.service';
 import { Router } from '@angular/router';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
@@ -28,7 +29,7 @@ interface ActionSlot extends MenuItem {
 
 @Component({
   selector: 'app-nav-menu',
-  imports: [SpeedMenu, Menu, BackAction, PlanAction, ScheduleAction],
+  imports: [SpeedMenu, Menu, BackAction, PlanAction, ScheduleAction, Schedule2Action],
   templateUrl: './nav-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -62,6 +63,7 @@ export class NavMenu {
     { name: 'back' },
     { name: 'plan' },
     { name: 'schedule' },
+    { name: 'schedule2' },
   ];
 
   protected readonly items: MenuItem[] = navItems(this.router).map((item) => ({

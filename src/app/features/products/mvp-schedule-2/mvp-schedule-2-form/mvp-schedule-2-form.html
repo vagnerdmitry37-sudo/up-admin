@@ -1,0 +1,8 @@
+<app-entity-form [form]="form">
+  <app-select-field
+    label="Availability"
+    [control]="form.controls.availability"
+    [options]="availabilities()"
+    [messages]="{ required: 'Select when it runs.' }"
+  />
+</app-entity-form>
