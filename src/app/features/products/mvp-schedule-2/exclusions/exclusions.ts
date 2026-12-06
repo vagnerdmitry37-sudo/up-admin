@@ -64,7 +64,6 @@ const isSameExclusions = (first: ExclusionValue[], second: ExclusionValue[]) =>
   selector: 'app-exclusions',
   imports: [DateTimeField, FormSection, MultiSelectField],
   templateUrl: './exclusions.html',
-  styleUrl: './exclusions.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Exclusions {
@@ -79,23 +78,11 @@ export class Exclusions {
 
   private formBuilder = inject(NonNullableFormBuilder);
 
-  private row = (dates: (Date | null)[] | null, departureTimes: string[]): ExclusionRow => {
-    const datesControl = this.formBuilder.control<(Date | null)[] | null>(dates);
-    const departureTimesControl = this.formBuilder.control<string[] | null>({
-      value: departureTimes,
-      disabled: !dates?.[0],
+  private row = (dates: (Date | null)[] | null, departureTimes: string[]): ExclusionRow =>
+    this.formBuilder.group({
+      dates: this.formBuilder.control<(Date | null)[] | null>(dates),
+      departureTimes: this.formBuilder.control<string[] | null>(departureTimes),
     });
-    datesControl.valueChanges.subscribe((picked) =>
-      picked?.[0]
-        ? departureTimesControl.enable({ emitEvent: false })
-        : departureTimesControl.disable({ emitEvent: false }),
-    );
-    const row = this.formBuilder.group({
-      dates: datesControl,
-      departureTimes: departureTimesControl,
-    });
-    return row;
-  };
 
   rows = this.formBuilder.array<ExclusionRow>([this.row(null, [])]);
 

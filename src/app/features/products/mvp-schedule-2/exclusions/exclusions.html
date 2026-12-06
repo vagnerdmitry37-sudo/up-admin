@@ -1,22 +1,22 @@
-<app-form-section heading="Exclusions">
-  @for (row of rows.controls; track row) {
-    <div class="pair">
-      <app-date-time-field
-        label="Dates"
-        [withTime]="false"
-        [range]="true"
-        [control]="row.controls.dates"
-        [minDate]="runningDays().minDate"
-        [maxDate]="runningDays().maxDate"
-        [disabledDays]="runningDays().disabledDays"
-        [disabledDates]="runningDays().disabledDates"
-      />
+@for (row of rows.controls; track row) {
+  <app-form-section [heading]="row.controls.dates.value?.[0] ? 'Exclusion' : 'New exclusion'">
+    <app-date-time-field
+      label="Dates"
+      [withTime]="false"
+      [range]="true"
+      [control]="row.controls.dates"
+      [minDate]="runningDays().minDate"
+      [maxDate]="runningDays().maxDate"
+      [disabledDays]="runningDays().disabledDays"
+      [disabledDates]="runningDays().disabledDates"
+    />
+    @if (row.controls.dates.value?.[0]) {
       <app-multi-select-field
         label="Departure times"
-        [placeholder]="row.controls.dates.value?.[0] ? 'Whole day' : undefined"
+        placeholder="Whole day"
         [control]="row.controls.departureTimes"
         [options]="timeOptions(row)"
       />
-    </div>
-  }
-</app-form-section>
+    }
+  </app-form-section>
+}
