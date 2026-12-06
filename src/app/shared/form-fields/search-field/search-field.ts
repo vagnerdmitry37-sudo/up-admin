@@ -17,6 +17,7 @@ export class SearchField<T> {
   readonly search = input.required<(query: string) => Observable<T[]>>();
   readonly optionLabel = input.required<(option: T) => string>();
   readonly multiple = input(false);
+  placeholder = input<string>();
 
   protected readonly field = inject(FormField);
   private readonly queries = new Subject<string>();

@@ -4743,6 +4743,8 @@ export interface components {
     DayOfWeekOption: {
       value: components['schemas']['DayOfWeek'];
       label: string;
+      /** Format: int32 */
+      index: number;
     };
     /** @enum {unknown} */
     HistoryOperation: 'Created' | 'Updated' | 'Deleted';

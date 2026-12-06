@@ -1,0 +1,24 @@
+<app-form-section heading="Exclusions">
+  @for (row of rows.controls; track row) {
+    <div class="pair">
+      <app-date-time-field
+        label="Dates"
+        [withTime]="false"
+        [range]="true"
+        [control]="row.controls.dates"
+        [minDate]="runningDays().minDate"
+        [maxDate]="runningDays().maxDate"
+        [disabledDays]="runningDays().disabledDays"
+        [disabledDates]="runningDays().disabledDates"
+      />
+      <app-search-field
+        label="Departure times"
+        [placeholder]="row.controls.dates.value?.[0] ? 'Whole day' : undefined"
+        [control]="row.controls.departureTimes"
+        [search]="searchFor(row)"
+        [optionLabel]="timeLabel"
+        [multiple]="true"
+      />
+    </div>
+  }
+</app-form-section>

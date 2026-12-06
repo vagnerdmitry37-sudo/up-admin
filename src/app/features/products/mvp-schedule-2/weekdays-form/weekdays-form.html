@@ -11,3 +11,9 @@
     />
   }
 </app-form-section>
+
+<app-exclusions
+  [(value)]="exclusions"
+  [runningDays]="runningDays()"
+  [departureTimesBetween]="departureTimesBetween()"
+/>
