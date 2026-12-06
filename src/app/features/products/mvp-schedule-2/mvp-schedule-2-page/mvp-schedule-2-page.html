@@ -1,1 +1,3 @@
-<app-mvp-schedule-2-form />
+@if (schedule.hasValue()) {
+  <app-mvp-schedule-2-form [schedule]="schedule.value()" />
+}
