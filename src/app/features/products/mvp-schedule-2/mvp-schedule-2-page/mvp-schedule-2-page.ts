@@ -37,7 +37,7 @@ export class MvpSchedule2Page {
     }
     const saved = await this.mvpSchedule2Service.save(
       this.product(),
-      toUpdateMvpScheduleRequest(value.availability, value),
+      toUpdateMvpScheduleRequest(value.availability),
     );
     this.schedule.set(saved);
   }
