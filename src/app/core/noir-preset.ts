@@ -114,6 +114,14 @@ export const NoirPreset = definePreset(Aura, {
         }
       `,
     },
+    datepicker: {
+      css: `
+        .p-datepicker-input.app-symbol-placeholder::placeholder {
+          color: var(--p-inputtext-color);
+          font-size: 1.4em;
+        }
+      `,
+    },
     autocomplete: {
       css: `
         .p-iftalabel .p-autocomplete-input-multiple:has(.p-autocomplete-chip) {
