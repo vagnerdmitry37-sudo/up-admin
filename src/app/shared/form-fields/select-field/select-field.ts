@@ -16,5 +16,7 @@ export class SelectField {
   readonly options = input.required<Select['options']>();
   readonly withIcons = input(false);
   readonly searchable = input(false);
+  readonly placeholder = input<string>();
+  readonly clearable = input(false);
   protected readonly field = inject(FormField);
 }

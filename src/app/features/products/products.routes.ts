@@ -40,6 +40,15 @@ const routes: Routes = [
           },
         ],
       },
+      {
+        path: 'schedule',
+        title: 'Schedule',
+        data: { upQueryParams: backToProduct },
+        loadComponent: () =>
+          import('./mvp-schedule/mvp-schedule-page/mvp-schedule-page').then(
+            (m) => m.MvpSchedulePage,
+          ),
+      },
     ],
   },
 ];

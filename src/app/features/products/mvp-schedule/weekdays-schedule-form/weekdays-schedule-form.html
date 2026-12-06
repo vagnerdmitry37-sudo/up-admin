@@ -1,0 +1,22 @@
+<app-active-period-section
+  [activeFrom]="group().controls.activeFrom"
+  [activeTo]="group().controls.activeTo"
+/>
+
+<app-select-button-field
+  label="Days"
+  [control]="group().controls.days"
+  [options]="daysOfWeek()"
+  [messages]="{ required: 'Select at least one day.' }"
+/>
+
+@for (day of selectedDays(); track day.value) {
+  <app-form-section [heading]="'Departure times · ' + day.label">
+    @for (
+      departureTime of group().controls.departureTimes.controls[day.value].controls;
+      track departureTime
+    ) {
+      <app-time-field label="Departure time" [control]="departureTime" />
+    }
+  </app-form-section>
+}

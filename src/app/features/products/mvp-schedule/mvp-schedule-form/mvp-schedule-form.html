@@ -1,0 +1,59 @@
+@if (form(); as form) {
+  <app-entity-form [form]="form" [value]="formValue()">
+    <app-select-field
+      label="Availability"
+      [control]="form.controls.availability"
+      [options]="availabilities()"
+      [messages]="{ required: 'Select when it runs.' }"
+    />
+
+    <app-number-field
+      label="Duration (minutes)"
+      [control]="form.controls.durationMinutes"
+      [min]="minDurationMinutes"
+      [messages]="{ min: 'Enter 1 or more.', max: 'Use 10080 (7 days) or fewer.' }"
+    />
+
+    @switch (availability()) {
+      @case ('EveryDay') {
+        <app-every-day-schedule-form [group]="form.controls.everyDay" />
+      }
+      @case ('Weekdays') {
+        <app-weekdays-schedule-form [group]="form.controls.weekdays" />
+      }
+      @case ('Dates') {
+        <app-dates-schedule-form [group]="form.controls.dates" />
+      }
+    }
+
+    <app-form-section heading="Exclusions">
+      @for (exclusion of form.controls.exclusions.controls; track exclusion) {
+        <div class="pair">
+          <app-date-time-field
+            label="Dates"
+            [withTime]="false"
+            [range]="true"
+            [control]="exclusion.controls.dates"
+            [minDate]="exclusionDays()?.minDate ?? null"
+            [maxDate]="exclusionDays()?.maxDate ?? null"
+            [disabledDays]="exclusionDays()?.disabledDays ?? []"
+            [disabledDates]="exclusionDays()?.disabledDates ?? []"
+          />
+          <app-select-field
+            [class.whole-day]="!!exclusion.controls.dates.value?.[0]"
+            label="Departure time"
+            [placeholder]="exclusion.controls.dates.value?.[0] ? 'Whole day' : undefined"
+            [clearable]="true"
+            [control]="exclusion.controls.departureTime"
+            [options]="
+              exclusionTimeOptions()(
+                exclusion.controls.dates.value,
+                exclusion.controls.departureTime.value
+              )
+            "
+          />
+        </div>
+      }
+    </app-form-section>
+  </app-entity-form>
+}

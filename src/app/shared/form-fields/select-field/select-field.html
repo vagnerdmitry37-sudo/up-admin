@@ -10,6 +10,8 @@
       appendTo="body"
       [filter]="searchable()"
       filterBy="label"
+      [placeholder]="placeholder()"
+      [showClear]="clearable()"
       fluid
       [invalid]="field.invalid()"
     >
@@ -37,6 +39,8 @@
       appendTo="body"
       [filter]="searchable()"
       filterBy="label"
+      [placeholder]="placeholder()"
+      [showClear]="clearable()"
       fluid
       [invalid]="field.invalid()"
     />

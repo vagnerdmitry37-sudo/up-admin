@@ -2,8 +2,16 @@
   <p-datepicker
     [inputId]="field.inputId"
     [formControl]="field.control()"
-    [showTime]="true"
+    [showTime]="withTime()"
+    [selectionMode]="range() ? 'range' : 'single'"
+    [placeholder]="placeholder()"
+    [inputStyleClass]="symbolPlaceholder() ? 'app-symbol-placeholder' : undefined"
+    [minDate]="minDate()"
+    [maxDate]="maxDate()"
+    [disabledDays]="disabledDays()"
+    [disabledDates]="disabledDates()"
     hourFormat="24"
+    [showClear]="showClear()"
     [showIcon]="true"
     appendTo="body"
     fluid

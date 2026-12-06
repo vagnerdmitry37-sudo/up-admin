@@ -17,7 +17,9 @@ const HEADING_FORMAT = 'header';
 export class EditorField {
   protected readonly field = inject(FormField);
   protected readonly formats = [HEADING_FORMAT];
-  protected readonly passThrough: EditorPassThrough = { toolbar: { style: { paddingBottom: '0' } } };
+  protected readonly passThrough: EditorPassThrough = {
+    toolbar: { style: { paddingBottom: '0' } },
+  };
 
   protected readonly labelEditor = ({ editor }: EditorInitEvent) => {
     const root = (editor as { root: HTMLElement }).root;
