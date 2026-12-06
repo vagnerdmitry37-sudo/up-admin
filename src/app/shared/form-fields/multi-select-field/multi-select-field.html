@@ -1,0 +1,20 @@
+<app-field-frame [labelFor]="false">
+  <p-multiselect
+    [inputId]="field.inputId"
+    [ariaLabelledBy]="field.labelId"
+    [formControl]="field.control()"
+    [options]="options()"
+    optionLabel="label"
+    optionValue="value"
+    display="chip"
+    [maxSelectedLabels]="null"
+    [filter]="true"
+    filterBy="label"
+    [showToggleAll]="false"
+    [placeholder]="placeholder()"
+    [showClear]="true"
+    appendTo="body"
+    fluid
+    [invalid]="field.invalid()"
+  />
+</app-field-frame>

@@ -10,10 +10,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
-import { SearchField } from '@shared/form-fields/search-field/search-field';
+import { MultiSelectField } from '@shared/form-fields/multi-select-field/multi-select-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { formatISO, parseISO } from 'date-fns';
-import { Observable, of } from 'rxjs';
 
 export interface ExclusionValue {
   from: string;
@@ -63,7 +62,7 @@ const isSameExclusions = (first: ExclusionValue[], second: ExclusionValue[]) =>
 
 @Component({
   selector: 'app-exclusions',
-  imports: [DateTimeField, FormSection, SearchField],
+  imports: [DateTimeField, FormSection, MultiSelectField],
   templateUrl: './exclusions.html',
   styleUrl: './exclusions.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -79,7 +78,6 @@ export class Exclusions {
   departureTimesBetween = input<DepartureTimesBetween>(() => []);
 
   private formBuilder = inject(NonNullableFormBuilder);
-  private searches = new WeakMap<ExclusionRow, (query: string) => Observable<string[]>>();
 
   private row = (dates: (Date | null)[] | null, departureTimes: string[]): ExclusionRow => {
     const datesControl = this.formBuilder.control<(Date | null)[] | null>(dates);
@@ -95,11 +93,6 @@ export class Exclusions {
     const row = this.formBuilder.group({
       dates: datesControl,
       departureTimes: departureTimesControl,
-    });
-    this.searches.set(row, (query) => {
-      const [from, to] = datesControl.value ?? [];
-      const times = from ? this.departureTimesBetween()(from, to ?? from) : [];
-      return of(times.filter((time) => time.includes(query.trim())));
     });
     return row;
   };
@@ -119,9 +112,12 @@ export class Exclusions {
         : [{ ...range, departureTime: null }];
     });
 
-  searchFor = (row: ExclusionRow) => this.searches.get(row) ?? (() => of([]));
-
-  timeLabel = (time: string) => time;
+  timeOptions = (row: ExclusionRow) => {
+    const [from, to] = row.controls.dates.value ?? [];
+    const times = from ? this.departureTimesBetween()(from, to ?? from) : [];
+    const shown = [...new Set([...times, ...(row.controls.departureTimes.value ?? [])])].sort();
+    return shown.map((time) => ({ label: time, value: time }));
+  };
 
   constructor() {
     effect(() => {

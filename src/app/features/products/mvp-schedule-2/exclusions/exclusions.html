@@ -11,13 +11,11 @@
         [disabledDays]="runningDays().disabledDays"
         [disabledDates]="runningDays().disabledDates"
       />
-      <app-search-field
+      <app-multi-select-field
         label="Departure times"
         [placeholder]="row.controls.dates.value?.[0] ? 'Whole day' : undefined"
         [control]="row.controls.departureTimes"
-        [search]="searchFor(row)"
-        [optionLabel]="timeLabel"
-        [multiple]="true"
+        [options]="timeOptions(row)"
       />
     </div>
   }

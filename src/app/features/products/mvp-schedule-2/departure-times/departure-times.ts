@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   effect,
   inject,
   input,
@@ -9,8 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
-import { SearchField } from '@shared/form-fields/search-field/search-field';
-import { of } from 'rxjs';
+import { MultiSelectField } from '@shared/form-fields/multi-select-field/multi-select-field';
 
 const TIME_OF_DAY_LENGTH = 5;
 const MINUTES_PER_DAY = 24 * 60;
@@ -30,7 +30,7 @@ const isSameTimes = (first: string[], second: string[]) =>
 
 @Component({
   selector: 'app-departure-times',
-  imports: [SearchField],
+  imports: [MultiSelectField],
   templateUrl: './departure-times.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -40,9 +40,11 @@ export class DepartureTimes {
 
   control = inject(NonNullableFormBuilder).control<string[] | null>([]);
 
-  searchTimes = (query: string) => of(TIMES.filter((time) => time.includes(query.trim())));
-
-  timeLabel = (time: string) => time;
+  options = computed(() =>
+    [...new Set([...TIMES, ...this.value().map(toTimeOfDay)])]
+      .sort()
+      .map((time) => ({ label: time, value: time })),
+  );
 
   constructor() {
     effect(() => {
