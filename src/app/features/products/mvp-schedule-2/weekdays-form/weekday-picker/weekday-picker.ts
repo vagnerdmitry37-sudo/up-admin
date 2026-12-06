@@ -8,18 +8,19 @@ import {
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
-import { NonNullableFormBuilder, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DayOfWeek } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
-import { SelectButtonField } from '@shared/form-fields/select-button-field/select-button-field';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
 
 const isSameDays = (first: DayOfWeek[], second: DayOfWeek[]) =>
   first.length === second.length && first.every((day) => second.includes(day));
 
 @Component({
   selector: 'app-weekday-picker',
-  imports: [SelectButtonField],
+  imports: [ReactiveFormsModule, SelectButton],
   templateUrl: './weekday-picker.html',
+  styleUrl: './weekday-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeekdayPicker {

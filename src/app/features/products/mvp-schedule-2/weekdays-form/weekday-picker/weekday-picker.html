@@ -1,6 +1,13 @@
-<app-select-button-field
-  label="Days"
-  [control]="control"
+<p-selectbutton
+  [formControl]="control"
   [options]="daysOfWeek()"
-  [messages]="{ required: 'Select at least one day.' }"
+  optionLabel="label"
+  optionValue="value"
+  [multiple]="true"
+  fluid
+  aria-label="Days"
+  [invalid]="control.invalid && control.dirty"
 />
+<small class="error" aria-live="polite">{{
+  control.invalid && control.dirty ? 'Select at least one day.' : ''
+}}</small>

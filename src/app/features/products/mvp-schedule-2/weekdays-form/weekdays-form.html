@@ -5,7 +5,7 @@
 
   @for (day of selectedDays(); track day.value) {
     <app-departure-times
-      [heading]="'Departure times · ' + day.label"
+      [heading]="day.label"
       [value]="departureTimes()[day.value] ?? []"
       (valueChange)="setDepartureTimes(day.value, $event)"
     />
