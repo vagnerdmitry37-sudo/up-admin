@@ -6,15 +6,24 @@
     [messages]="{ required: 'Select when it runs.' }"
   />
 
-  @switch (availability()) {
-    @case ('EveryDay') {
-      <app-every-day-form />
-    }
-    @case ('Weekdays') {
-      <app-weekdays-form />
-    }
-    @case ('Dates') {
-      <app-dates-form />
+  @if (availability()) {
+    <app-number-field
+      label="Duration (minutes)"
+      [control]="form.controls.durationMinutes"
+      [min]="minDurationMinutes"
+      [messages]="{ min: 'Enter 1 or more.', max: 'Use 10080 (7 days) or fewer.' }"
+    />
+
+    @switch (availability()) {
+      @case ('EveryDay') {
+        <app-every-day-form />
+      }
+      @case ('Weekdays') {
+        <app-weekdays-form />
+      }
+      @case ('Dates') {
+        <app-dates-form />
+      }
     }
   }
 </app-entity-form>
