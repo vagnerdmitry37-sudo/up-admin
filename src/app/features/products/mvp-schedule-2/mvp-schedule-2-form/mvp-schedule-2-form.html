@@ -5,4 +5,16 @@
     [options]="availabilities()"
     [messages]="{ required: 'Select when it runs.' }"
   />
+
+  @switch (availability()) {
+    @case ('EveryDay') {
+      <app-every-day-form />
+    }
+    @case ('Weekdays') {
+      <app-weekdays-form />
+    }
+    @case ('Dates') {
+      <app-dates-form />
+    }
+  }
 </app-entity-form>
