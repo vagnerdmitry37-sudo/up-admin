@@ -18,5 +18,5 @@ export const toUpdateMvpScheduleRequest = (
   dailyDepartureTimes: [],
   weekdayDepartures: [],
   dateDepartures: [],
-  exclusions: [],
+  overrides: [],
 });

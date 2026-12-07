@@ -5,10 +5,10 @@ import { DepartureTimes } from '../departure-times/departure-times';
 import { Duration } from '../duration/duration';
 import {
   DepartureTimesBetween,
-  ExclusionValue,
-  Exclusions,
+  OverrideValue,
+  Overrides,
   RunningDays,
-} from '../exclusions/exclusions';
+} from '../overrides/overrides';
 import { DatesPicker } from './dates-picker/dates-picker';
 
 const toIsoDate = (date: Date) => formatISO(date, { representation: 'date' });
@@ -17,7 +17,7 @@ const toHeading = (isoDate: string) => format(parseISO(isoDate), 'EEE, d MMM yyy
 
 @Component({
   selector: 'app-specific-dates-schedule',
-  imports: [DatesPicker, DepartureTimes, Duration, Exclusions, FormSection],
+  imports: [DatesPicker, DepartureTimes, Duration, Overrides, FormSection],
   templateUrl: './specific-dates-schedule.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -25,7 +25,7 @@ export class SpecificDatesSchedule {
   durationMinutes = signal<number | null>(null);
   dates = signal<string[]>([]);
   departureTimes = signal<Partial<Record<string, string[]>>>({});
-  exclusions = signal<ExclusionValue[]>([]);
+  overrides = signal<OverrideValue[]>([]);
 
   selectedDates = computed(() =>
     this.dates().map((date) => ({ value: date, heading: toHeading(date) })),

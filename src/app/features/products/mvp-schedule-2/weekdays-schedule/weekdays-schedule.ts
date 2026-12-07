@@ -12,17 +12,17 @@ import { DepartureTimes } from '../departure-times/departure-times';
 import { Duration } from '../duration/duration';
 import {
   DepartureTimesBetween,
-  ExclusionValue,
-  Exclusions,
+  OverrideValue,
+  Overrides,
   RunningDays,
-} from '../exclusions/exclusions';
+} from '../overrides/overrides';
 import { WeekdayPicker } from './weekday-picker/weekday-picker';
 
 const toDate = (isoDate: string | null) => (isoDate ? parseISO(isoDate) : null);
 
 @Component({
   selector: 'app-weekdays-schedule',
-  imports: [ActivePeriod, DepartureTimes, Duration, Exclusions, FormSection, WeekdayPicker],
+  imports: [ActivePeriod, DepartureTimes, Duration, Overrides, FormSection, WeekdayPicker],
   templateUrl: './weekdays-schedule.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -31,7 +31,7 @@ export class WeekdaysSchedule {
   activePeriod = signal<ActivePeriodValue>(activePeriodFromSchedule(null));
   days = signal<DayOfWeek[]>([]);
   departureTimes = signal<Partial<Record<DayOfWeek, string[]>>>({});
-  exclusions = signal<ExclusionValue[]>([]);
+  overrides = signal<OverrideValue[]>([]);
 
   private daysOfWeek = inject(ReferenceDataService).daysOfWeek;
 

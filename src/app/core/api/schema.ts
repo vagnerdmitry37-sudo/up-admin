@@ -4850,21 +4850,19 @@ export interface components {
       /** Format: time */
       departureTime: null | string;
     };
-    MvpScheduleExclusionRequest: {
+    MvpScheduleOverrideRequest: {
       /** Format: date */
       from: string;
       /** Format: date */
       to: string;
-      /** Format: time */
-      departureTime: null | string;
+      departureTimes: string[];
     };
-    MvpScheduleExclusionResponse: {
+    MvpScheduleOverrideResponse: {
       /** Format: date */
       from: string;
       /** Format: date */
       to: string;
-      /** Format: time */
-      departureTime: null | string;
+      departureTimes: string[];
     };
     MvpScheduleResponse: {
       availability: components['schemas']['MvpScheduleAvailability'];
@@ -4877,7 +4875,7 @@ export interface components {
       dailyDepartureTimes: string[];
       weekdayDepartures: components['schemas']['MvpScheduleWeekdayDepartureResponse'][];
       dateDepartures: components['schemas']['MvpScheduleDateDepartureResponse'][];
-      exclusions: components['schemas']['MvpScheduleExclusionResponse'][];
+      overrides: components['schemas']['MvpScheduleOverrideResponse'][];
     };
     MvpScheduleWeekdayDepartureRequest: {
       day: components['schemas']['DayOfWeek'];
@@ -5145,7 +5143,7 @@ export interface components {
       dailyDepartureTimes: string[];
       weekdayDepartures: components['schemas']['MvpScheduleWeekdayDepartureRequest'][];
       dateDepartures: components['schemas']['MvpScheduleDateDepartureRequest'][];
-      exclusions: components['schemas']['MvpScheduleExclusionRequest'][];
+      overrides: components['schemas']['MvpScheduleOverrideRequest'][];
     };
     UpdateOrderItemRequest: {
       /** Format: uuid */

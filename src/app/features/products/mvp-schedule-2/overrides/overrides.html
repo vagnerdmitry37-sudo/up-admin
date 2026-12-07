@@ -1,5 +1,5 @@
 @for (row of rows.controls; track row) {
-  <app-form-section [heading]="row.controls.dates.value?.[0] ? 'Exclusion' : 'New exclusion'">
+  <app-form-section [heading]="row.controls.dates.value?.[0] ? 'Override' : 'New override'">
     <app-date-time-field
       label="Dates"
       [withTime]="false"
@@ -8,12 +8,12 @@
       [minDate]="runningDays().minDate"
       [maxDate]="runningDays().maxDate"
       [disabledDays]="runningDays().disabledDays"
-      [disabledDates]="runningDays().disabledDates"
+      [disabledDates]="disabledDates(row)"
     />
     @if (row.controls.dates.value?.[0]) {
       <app-multi-select-field
         label="Departure times"
-        placeholder="Whole day"
+        placeholder="No departures – cancelled"
         [control]="row.controls.departureTimes"
         [options]="timeOptions(row)"
       />
