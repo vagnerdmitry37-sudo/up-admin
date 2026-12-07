@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, NonNullableFormBuilder, ValidatorFn } from '@angular/forms';
-import { MvpSchedule } from '@core/api/models';
+import { Schedule } from '@core/api/models';
 import { format, isAfter, parseISO, startOfToday } from 'date-fns';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
 import { FormSection } from '@shared/form-section/form-section';
@@ -61,7 +61,7 @@ const checksActivePeriodOrder: ValidatorFn = (group) => {
   return null;
 };
 
-export const activePeriodFromSchedule = (schedule: MvpSchedule | null): ActivePeriodValue => ({
+export const activePeriodFromSchedule = (schedule: Schedule | null): ActivePeriodValue => ({
   activeFrom: schedule?.activeFrom ?? toIsoDate(startOfToday()),
   activeTo: schedule?.activeTo ?? null,
 });

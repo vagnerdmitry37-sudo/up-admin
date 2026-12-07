@@ -12,7 +12,7 @@ import { Menu } from '@openng/optimus-ui/menu';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
 import { BackAction } from '@shared/actions/back-action/back-action';
 import { PlanAction } from '@shared/actions/plan-action/plan-action';
-import { Schedule2Action } from '@shared/actions/schedule-2-action/schedule-2-action';
+import { ScheduleAction } from '@shared/actions/schedule-action/schedule-action';
 import { ActionName, ActionService } from '@shared/actions/action.service';
 import { Router } from '@angular/router';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
@@ -28,7 +28,7 @@ interface ActionSlot extends MenuItem {
 
 @Component({
   selector: 'app-nav-menu',
-  imports: [SpeedMenu, Menu, BackAction, PlanAction, Schedule2Action],
+  imports: [SpeedMenu, Menu, BackAction, PlanAction, ScheduleAction],
   templateUrl: './nav-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -61,7 +61,7 @@ export class NavMenu {
   protected readonly slots: ActionSlot[] = [
     { name: 'back' },
     { name: 'plan' },
-    { name: 'schedule2' },
+    { name: 'schedule' },
   ];
 
   protected readonly items: MenuItem[] = navItems(this.router).map((item) => ({

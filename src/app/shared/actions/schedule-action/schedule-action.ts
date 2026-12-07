@@ -4,14 +4,14 @@ import { LinkAction } from '@shared/actions/action.service';
 import { ImmediateAction } from '@shared/actions/immediate-action/immediate-action';
 
 @Component({
-  selector: 'app-schedule-2-action',
+  selector: 'app-schedule-action',
   imports: [ImmediateAction],
-  templateUrl: './schedule-2-action.html',
+  templateUrl: './schedule-action.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Schedule2Action {
+export class ScheduleAction {
   readonly action = input.required<LinkAction>();
 
-  protected readonly label = 'Schedule 2';
+  protected readonly label = 'Schedule';
   protected readonly icon = OpenngIcons.CALENDAR_CLOCK;
 }

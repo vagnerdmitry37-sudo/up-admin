@@ -12,7 +12,7 @@ export const ENTITY_NAMES = [
   'image',
   'item',
   'plan-step',
-  'mvp-schedule',
+  'schedule',
 ] as const;
 
 export type EntityName = (typeof ENTITY_NAMES)[number];

@@ -41,13 +41,11 @@ const routes: Routes = [
         ],
       },
       {
-        path: 'schedule-2',
-        title: 'Schedule 2',
+        path: 'schedule',
+        title: 'Schedule',
         data: { upQueryParams: backToProduct },
         loadComponent: () =>
-          import('./mvp-schedule-2/mvp-schedule-2-page/mvp-schedule-2-page').then(
-            (m) => m.MvpSchedule2Page,
-          ),
+          import('./schedule/schedule-page/schedule-page').then((m) => m.SchedulePage),
       },
     ],
   },

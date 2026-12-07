@@ -9,13 +9,13 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { MvpSchedule } from '@core/api/models';
+import { Schedule } from '@core/api/models';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 
 const MIN_DURATION_MINUTES = 1;
 const MAX_DURATION_MINUTES = 10080;
 
-export const durationFromSchedule = (schedule: MvpSchedule | null) =>
+export const durationFromSchedule = (schedule: Schedule | null) =>
   schedule?.durationMinutes ?? null;
 
 @Component({
