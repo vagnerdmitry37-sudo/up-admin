@@ -5,14 +5,14 @@ import { MvpSchedule, MvpScheduleAvailability } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
-import { DatesSchedule } from '../dates-schedule/dates-schedule';
+import { SpecificDatesSchedule } from '../specific-dates-schedule/specific-dates-schedule';
 import { EveryDaySchedule } from '../every-day-schedule/every-day-schedule';
 import { toMvpSchedule2FormValue } from '../mvp-schedule-2-form-value';
 import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
 
 @Component({
   selector: 'app-mvp-schedule-2-form',
-  imports: [DatesSchedule, EntityForm, EveryDaySchedule, SelectField, WeekdaysSchedule],
+  imports: [EntityForm, EveryDaySchedule, SelectField, SpecificDatesSchedule, WeekdaysSchedule],
   templateUrl: './mvp-schedule-2-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

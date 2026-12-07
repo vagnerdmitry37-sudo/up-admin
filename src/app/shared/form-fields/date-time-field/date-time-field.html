@@ -3,7 +3,7 @@
     [inputId]="field.inputId"
     [formControl]="field.control()"
     [showTime]="withTime()"
-    [selectionMode]="range() ? 'range' : 'single'"
+    [selectionMode]="range() ? 'range' : multiple() ? 'multiple' : 'single'"
     [placeholder]="placeholder()"
     [inputStyleClass]="symbolPlaceholder() ? 'app-symbol-placeholder' : undefined"
     [minDate]="minDate()"

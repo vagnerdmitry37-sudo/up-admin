@@ -15,6 +15,7 @@ import { FormField, formFieldHost } from '../form-field';
 export class DateTimeField {
   readonly withTime = input(true);
   readonly range = input(false);
+  multiple = input(false);
   readonly placeholder = input<string>();
   readonly symbolPlaceholder = input(false);
   readonly minDate = input<Date | null>(null);

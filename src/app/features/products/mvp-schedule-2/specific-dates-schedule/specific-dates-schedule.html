@@ -1,0 +1,18 @@
+<app-duration [(value)]="durationMinutes" />
+<app-form-section heading="Departures">
+  <app-dates-picker [(value)]="dates" />
+
+  @for (date of selectedDates(); track date.value) {
+    <app-departure-times
+      [heading]="date.heading"
+      [value]="departureTimes()[date.value] ?? []"
+      (valueChange)="setDepartureTimes(date.value, $event)"
+    />
+  }
+</app-form-section>
+
+<app-exclusions
+  [(value)]="exclusions"
+  [runningDays]="runningDays()"
+  [departureTimesBetween]="departureTimesBetween()"
+/>
