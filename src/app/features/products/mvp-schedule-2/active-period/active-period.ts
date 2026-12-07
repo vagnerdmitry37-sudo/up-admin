@@ -13,6 +13,7 @@ import { MvpSchedule } from '@core/api/models';
 import { format, isAfter, parseISO, startOfToday } from 'date-fns';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
 import { FormSection } from '@shared/form-section/form-section';
+import { Row } from '@shared/row/row';
 
 export interface ActivePeriodValue {
   activeFrom: string | null;
@@ -67,7 +68,7 @@ export const activePeriodFromSchedule = (schedule: MvpSchedule | null): ActivePe
 
 @Component({
   selector: 'app-active-period',
-  imports: [DateTimeField, FormSection],
+  imports: [DateTimeField, FormSection, Row],
   templateUrl: './active-period.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
