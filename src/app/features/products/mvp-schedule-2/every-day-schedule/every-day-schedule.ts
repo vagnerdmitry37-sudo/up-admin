@@ -7,12 +7,12 @@ import {
 import { Duration } from '../duration/duration';
 
 @Component({
-  selector: 'app-every-day-form',
+  selector: 'app-every-day-schedule',
   imports: [ActivePeriod, Duration],
-  templateUrl: './every-day-form.html',
+  templateUrl: './every-day-schedule.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EveryDayForm {
+export class EveryDaySchedule {
   durationMinutes = signal<number | null>(null);
   activePeriod = signal<ActivePeriodValue>(activePeriodFromSchedule(null));
 }

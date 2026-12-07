@@ -21,12 +21,12 @@ import { WeekdayPicker } from './weekday-picker/weekday-picker';
 const toDate = (isoDate: string | null) => (isoDate ? parseISO(isoDate) : null);
 
 @Component({
-  selector: 'app-weekdays-form',
+  selector: 'app-weekdays-schedule',
   imports: [ActivePeriod, DepartureTimes, Duration, Exclusions, FormSection, WeekdayPicker],
-  templateUrl: './weekdays-form.html',
+  templateUrl: './weekdays-schedule.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class WeekdaysForm {
+export class WeekdaysSchedule {
   durationMinutes = signal<number | null>(null);
   activePeriod = signal<ActivePeriodValue>(activePeriodFromSchedule(null));
   days = signal<DayOfWeek[]>([]);
