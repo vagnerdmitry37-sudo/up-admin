@@ -1,16 +1,21 @@
 @for (row of rows.controls; track row) {
-  <app-form-section [heading]="heading(row)">
+  <app-form-section heading="Override">
+    <p-selectbutton
+      [formControl]="row.controls.mode"
+      [options]="modes"
+      optionLabel="label"
+      optionValue="value"
+      [allowEmpty]="false"
+      aria-label="Selection"
+    />
     <app-date-time-field
       label="Dates"
       [withTime]="false"
-      [range]="true"
+      [range]="row.controls.mode.value === 'range'"
+      [multiple]="row.controls.mode.value === 'dates'"
       [control]="row.controls.dates"
-      [minDate]="runningDays().minDate"
-      [maxDate]="runningDays().maxDate"
-      [disabledDays]="runningDays().disabledDays"
-      [disabledDates]="disabledDates().get(row) ?? []"
     />
-    @if (row.controls.dates.value?.[0]) {
+    @if (hasDates(row)) {
       <app-multi-time-field
         label="Departure times"
         placeholder="No departures – cancelled"

@@ -1,21 +1,24 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
   DestroyRef,
   effect,
   inject,
-  input,
   model,
-  signal,
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  NonNullableFormBuilder,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import { SelectButton } from '@openng/optimus-ui/selectbutton';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
 import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
-import { eachDayOfInterval, format, formatISO, isSameDay, isSameYear, parseISO } from 'date-fns';
+import { formatISO, parseISO } from 'date-fns';
 import { toTimeOfDay } from '../time-options';
 
 export interface OverrideValue {
@@ -24,122 +27,71 @@ export interface OverrideValue {
   departureTimes: string[];
 }
 
-export interface RunningDays {
-  minDate: Date | null;
-  maxDate: Date | null;
-  disabledDays: number[];
-  disabledDates: Date[];
-}
-
-export type DepartureTimesBetween = (from: Date, to: Date) => string[];
+type OverrideMode = 'range' | 'dates';
 
 type OverrideRow = FormGroup<{
+  mode: FormControl<OverrideMode>;
   dates: FormControl<(Date | null)[] | null>;
   departureTimes: FormControl<string[] | null>;
 }>;
 
+const MODES: { label: string; value: OverrideMode }[] = [
+  { label: 'Range', value: 'range' },
+  { label: 'Dates', value: 'dates' },
+];
+
 const toIsoDate = (date: Date) => formatISO(date, { representation: 'date' });
 
-const DAY = 'd MMM';
-const DAY_AND_YEAR = 'd MMM yyyy';
+const pickedDates = (row: OverrideRow) =>
+  (row.controls.dates.value ?? []).filter((date): date is Date => date !== null);
 
-const rangeHeading = (from: Date, to: Date) => {
-  if (isSameDay(from, to)) {
-    return format(from, DAY_AND_YEAR);
+const isEmpty = (row: OverrideRow) => pickedDates(row).length === 0;
+
+const toValue = (row: OverrideRow): OverrideValue[] => {
+  const dates = pickedDates(row);
+  const departureTimes = [...(row.controls.departureTimes.value ?? [])].sort();
+  if (row.controls.mode.value === 'dates') {
+    return dates.map((date) => ({ from: toIsoDate(date), to: toIsoDate(date), departureTimes }));
   }
-  const start = format(from, isSameYear(from, to) ? DAY : DAY_AND_YEAR);
-  return `${start} – ${format(to, DAY_AND_YEAR)}`;
+  const [from, to = from] = dates;
+  return from ? [{ from: toIsoDate(from), to: toIsoDate(to), departureTimes }] : [];
 };
-
-const isSameDates = (first: Date[], second: Date[]) =>
-  first.length === second.length &&
-  first.every((date, index) => date.getTime() === second[index].getTime());
 
 const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
   JSON.stringify(first) === JSON.stringify(second);
 
-const datesOf = (row: OverrideRow) => {
-  const [from, to] = row.controls.dates.value ?? [];
-  return from ? { from, to: to ?? from } : null;
-};
-
 @Component({
   selector: 'app-overrides',
-  imports: [DateTimeField, FormSection, MultiTimeField],
+  imports: [ReactiveFormsModule, SelectButton, DateTimeField, FormSection, MultiTimeField],
   templateUrl: './overrides.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overrides {
   value = model<OverrideValue[]>([]);
-  runningDays = input<RunningDays>({
-    minDate: null,
-    maxDate: null,
-    disabledDays: [],
-    disabledDates: [],
-  });
-  departureTimesBetween = input<DepartureTimesBetween>(() => []);
+
+  modes = MODES;
 
   private formBuilder = inject(NonNullableFormBuilder);
   private destroyRef = inject(DestroyRef);
 
-  private row = (dates: (Date | null)[] | null, departureTimes: string[]): OverrideRow => {
+  private row = (dates: Date[] | null = null, departureTimes: string[] = []): OverrideRow => {
     const row = this.formBuilder.group({
+      mode: this.formBuilder.control<OverrideMode>('range'),
       dates: this.formBuilder.control<(Date | null)[] | null>(dates),
       departureTimes: this.formBuilder.control<string[] | null>(departureTimes),
     });
-    row.controls.dates.valueChanges
+    row.controls.mode.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.prefillDepartureTimes(row));
+      .subscribe(() => row.controls.dates.setValue(null));
     return row;
   };
 
-  rows = this.formBuilder.array<OverrideRow>([this.row(null, [])]);
+  rows = this.formBuilder.array<OverrideRow>([this.row()]);
 
-  private currentValue = (): OverrideValue[] =>
-    this.rows.controls.flatMap((row): OverrideValue[] => {
-      const dates = datesOf(row);
-      return dates
-        ? [
-            {
-              from: toIsoDate(dates.from),
-              to: toIsoDate(dates.to),
-              departureTimes: [...(row.controls.departureTimes.value ?? [])].sort(),
-            },
-          ]
-        : [];
-    });
+  hasDates = (row: OverrideRow) => !isEmpty(row);
 
-  heading = (row: OverrideRow) => {
-    const dates = datesOf(row);
-    return dates ? `Override · ${rangeHeading(dates.from, dates.to)}` : 'New override';
-  };
-
-  private rowsChanged = signal(0);
-
-  private disabledDatesByRow = new Map<OverrideRow, Date[]>();
-
-  disabledDates = computed(() => {
-    this.rowsChanged();
-    const runningDisabledDates = this.runningDays().disabledDates;
-    const previous = this.disabledDatesByRow;
-    this.disabledDatesByRow = new Map(
-      this.rows.controls.map((row) => {
-        const dates = [...runningDisabledDates, ...this.datesCoveredByOtherRows(row)];
-        const kept = previous.get(row);
-        return [row, kept && isSameDates(kept, dates) ? kept : dates];
-      }),
-    );
-    return this.disabledDatesByRow;
-  });
-
-  private datesCoveredByOtherRows = (row: OverrideRow) =>
-    this.rows.controls
-      .filter((other) => other !== row)
-      .flatMap((other) => {
-        const dates = datesOf(other);
-        return dates ? eachDayOfInterval({ start: dates.from, end: dates.to }) : [];
-      });
+  private currentValue = () => this.rows.controls.flatMap(toValue);
 
   constructor() {
     effect(() => {
@@ -153,37 +105,26 @@ export class Overrides {
               { emitEvent: false },
             ),
           );
-          this.rows.push(this.row(null, []), { emitEvent: false });
+          this.rows.push(this.row(), { emitEvent: false });
           this.rows.updateValueAndValidity();
-          this.rowsChanged.update((count) => count + 1);
         }
       });
     });
 
     this.rows.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
       this.keepOneEmptyRowLast();
-      this.rowsChanged.update((count) => count + 1);
       this.value.set(this.currentValue());
     });
   }
 
-  private prefillDepartureTimes(row: OverrideRow): void {
-    const dates = datesOf(row);
-    const times = row.controls.departureTimes;
-    if (dates && !times.dirty) {
-      times.setValue(this.departureTimesBetween()(dates.from, dates.to));
-    }
-  }
-
   private keepOneEmptyRowLast(): void {
-    const isEmpty = (row: OverrideRow) => !datesOf(row);
     const rows = this.rows.controls;
     const last = rows.at(-1);
     const emptyIndex = rows.findIndex((row) => row !== last && isEmpty(row));
     if (emptyIndex !== -1) {
       this.rows.removeAt(emptyIndex, { emitEvent: false });
     } else if (!last || !isEmpty(last)) {
-      this.rows.push(this.row(null, []), { emitEvent: false });
+      this.rows.push(this.row(), { emitEvent: false });
     }
   }
 }
