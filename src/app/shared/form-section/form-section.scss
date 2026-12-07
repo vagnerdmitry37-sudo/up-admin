@@ -1,7 +1,6 @@
 :host {
   display: block;
   min-width: 0;
-  margin-bottom: 1lh;
 }
 
 p-panel {
@@ -12,12 +11,19 @@ p-panel {
 }
 
 .content {
-  padding-bottom: var(--p-iftalabel-position-x);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-bottom: 1.75rem;
 
-  &:has(> .app-form-field:last-child),
-  &:has(> :last-child > .app-form-field:last-child),
-  &:has(> :last-child > :last-child > .app-form-field:last-child) {
-    padding-bottom: 0;
+  &.two-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem 1rem;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 }
 

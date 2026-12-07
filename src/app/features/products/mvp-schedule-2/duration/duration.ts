@@ -22,6 +22,7 @@ export const durationFromSchedule = (schedule: MvpSchedule | null) =>
   selector: 'app-duration',
   imports: [NumberField],
   templateUrl: './duration.html',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Duration {

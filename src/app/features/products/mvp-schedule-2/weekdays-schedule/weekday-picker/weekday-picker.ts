@@ -12,14 +12,14 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { DayOfWeek } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { SelectButton } from '@openng/optimus-ui/selectbutton';
+import { Message } from '@openng/optimus-ui/message';
 
 const isSameDays = (first: DayOfWeek[], second: DayOfWeek[]) =>
   first.length === second.length && first.every((day) => second.includes(day));
 
 @Component({
   selector: 'app-weekday-picker',
-  host: { class: 'app-form-field' },
-  imports: [ReactiveFormsModule, SelectButton],
+  imports: [ReactiveFormsModule, SelectButton, Message],
   templateUrl: './weekday-picker.html',
   styleUrl: './weekday-picker.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

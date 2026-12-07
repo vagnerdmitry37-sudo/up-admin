@@ -22,4 +22,13 @@
     />
   </div>
 </div>
-<small class="error" [id]="field.errorId" aria-live="polite">{{ field.message() }}</small>
+@if (field.message(); as message) {
+  <p-message
+    styleClass="app-field-error"
+    severity="error"
+    size="small"
+    variant="simple"
+    [id]="field.errorId"
+    >{{ message }}</p-message
+  >
+}

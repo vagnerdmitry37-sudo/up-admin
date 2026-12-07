@@ -1,13 +1,11 @@
-<app-form-section heading="Active period">
-  <div class="pair">
-    <app-date-time-field label="From" [withTime]="false" [control]="form.controls.activeFrom" />
-    <app-date-time-field
-      label="To"
-      placeholder="∞"
-      [symbolPlaceholder]="true"
-      [withTime]="false"
-      [control]="form.controls.activeTo"
-      [messages]="{ activePeriodOrder: 'End on or after the start.' }"
-    />
-  </div>
+<app-form-section heading="Active period" [columns]="2">
+  <app-date-time-field label="From" [withTime]="false" [control]="form.controls.activeFrom" />
+  <app-date-time-field
+    label="To"
+    placeholder="∞"
+    [symbolPlaceholder]="true"
+    [withTime]="false"
+    [control]="form.controls.activeTo"
+    [messages]="{ activePeriodOrder: 'End on or after the start.' }"
+  />
 </app-form-section>

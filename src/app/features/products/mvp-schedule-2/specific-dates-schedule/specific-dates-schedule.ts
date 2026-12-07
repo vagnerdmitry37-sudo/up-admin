@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { FormControl, NonNullableFormBuilder } from '@angular/forms';
+import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { eachDayOfInterval, format, formatISO, parseISO } from 'date-fns';
-import { DepartureTimes } from '../departure-times/departure-times';
 import { Duration } from '../duration/duration';
 import {
   DepartureTimesBetween,
@@ -17,15 +19,32 @@ const toHeading = (isoDate: string) => format(parseISO(isoDate), 'EEE, d MMM yyy
 
 @Component({
   selector: 'app-specific-dates-schedule',
-  imports: [DatesPicker, DepartureTimes, Duration, Overrides, FormSection],
+  imports: [MultiTimeField, DatesPicker, Duration, Overrides, FormSection],
   templateUrl: './specific-dates-schedule.html',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SpecificDatesSchedule {
   durationMinutes = signal<number | null>(null);
   dates = signal<string[]>([]);
-  departureTimes = signal<Partial<Record<string, string[]>>>({});
   overrides = signal<OverrideValue[]>([]);
+
+  private formBuilder = inject(NonNullableFormBuilder);
+
+  departureTimeControls = this.formBuilder.record<FormControl<string[] | null>>({});
+
+  departureTimes = toSignal(this.departureTimeControls.valueChanges, {
+    initialValue: {} as Partial<Record<string, string[] | null>>,
+  });
+
+  timesControl = (key: string) => {
+    if (!this.departureTimeControls.contains(key)) {
+      this.departureTimeControls.addControl(key, this.formBuilder.control<string[] | null>([]), {
+        emitEvent: false,
+      });
+    }
+    return this.departureTimeControls.controls[key];
+  };
 
   selectedDates = computed(() =>
     this.dates().map((date) => ({ value: date, heading: toHeading(date) })),
@@ -59,7 +78,4 @@ export class SpecificDatesSchedule {
       return [...new Set(times)].sort();
     };
   });
-
-  setDepartureTimes = (date: string, times: string[]) =>
-    this.departureTimes.update((departureTimes) => ({ ...departureTimes, [date]: times }));
 }

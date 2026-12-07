@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { DayOfWeek } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
+import { FormControl, NonNullableFormBuilder } from '@angular/forms';
+import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { eachDayOfInterval, getDay, parseISO } from 'date-fns';
 import {
@@ -8,7 +11,6 @@ import {
   ActivePeriodValue,
   activePeriodFromSchedule,
 } from '../active-period/active-period';
-import { DepartureTimes } from '../departure-times/departure-times';
 import { Duration } from '../duration/duration';
 import {
   DepartureTimesBetween,
@@ -22,16 +24,33 @@ const toDate = (isoDate: string | null) => (isoDate ? parseISO(isoDate) : null);
 
 @Component({
   selector: 'app-weekdays-schedule',
-  imports: [ActivePeriod, DepartureTimes, Duration, Overrides, FormSection, WeekdayPicker],
+  imports: [MultiTimeField, ActivePeriod, Duration, Overrides, FormSection, WeekdayPicker],
   templateUrl: './weekdays-schedule.html',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeekdaysSchedule {
   durationMinutes = signal<number | null>(null);
   activePeriod = signal<ActivePeriodValue>(activePeriodFromSchedule(null));
   days = signal<DayOfWeek[]>([]);
-  departureTimes = signal<Partial<Record<DayOfWeek, string[]>>>({});
   overrides = signal<OverrideValue[]>([]);
+
+  private formBuilder = inject(NonNullableFormBuilder);
+
+  departureTimeControls = this.formBuilder.record<FormControl<string[] | null>>({});
+
+  departureTimes = toSignal(this.departureTimeControls.valueChanges, {
+    initialValue: {} as Partial<Record<string, string[] | null>>,
+  });
+
+  timesControl = (key: string) => {
+    if (!this.departureTimeControls.contains(key)) {
+      this.departureTimeControls.addControl(key, this.formBuilder.control<string[] | null>([]), {
+        emitEvent: false,
+      });
+    }
+    return this.departureTimeControls.controls[key];
+  };
 
   private daysOfWeek = inject(ReferenceDataService).daysOfWeek;
 
@@ -59,7 +78,4 @@ export class WeekdaysSchedule {
       return [...new Set(times)].sort();
     };
   });
-
-  setDepartureTimes = (day: DayOfWeek, times: string[]) =>
-    this.departureTimes.update((departureTimes) => ({ ...departureTimes, [day]: times }));
 }

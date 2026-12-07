@@ -11,11 +11,11 @@
       [disabledDates]="disabledDates().get(row) ?? []"
     />
     @if (row.controls.dates.value?.[0]) {
-      <app-multi-select-field
+      <app-multi-time-field
         label="Departure times"
-        placeholder="No departures – cancelled"
+        placeholder="Add departure time"
+        emptyText="No departures – cancelled"
         [control]="row.controls.departureTimes"
-        [options]="timeOptions(row)"
       />
     }
   </app-form-section>

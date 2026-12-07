@@ -9,6 +9,8 @@
   aria-label="Days"
   [invalid]="control.invalid && control.dirty"
 />
-<small class="error" aria-live="polite">{{
-  control.invalid && control.dirty ? 'Select at least one day.' : ''
-}}</small>
+@if (control.invalid && control.dirty) {
+  <p-message styleClass="app-field-error" severity="error" size="small" variant="simple"
+    >Select at least one day.</p-message
+  >
+}

@@ -10,6 +10,7 @@ import { Duration } from '../duration/duration';
   selector: 'app-every-day-schedule',
   imports: [ActivePeriod, Duration],
   templateUrl: './every-day-schedule.html',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EveryDaySchedule {

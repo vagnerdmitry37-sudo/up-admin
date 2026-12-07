@@ -3,7 +3,6 @@ $quill-toolbar-padding: 8px;
 :host {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   min-width: 0;
 }
 
@@ -73,9 +72,4 @@ p-editor {
   &:focus-visible {
     border-color: var(--p-inputtext-hover-border-color);
   }
-}
-
-.error {
-  min-height: 1lh;
-  color: var(--p-form-field-invalid-border-color);
 }

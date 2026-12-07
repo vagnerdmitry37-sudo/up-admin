@@ -3,12 +3,13 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { Editor, EditorInitEvent } from '@openng/optimus-ui/editor';
 import { EditorPassThrough } from '@openng/optimus-ui/types/editor';
 import { FormField, formFieldHost } from '../form-field';
+import { Message } from '@openng/optimus-ui/message';
 
 const HEADING_FORMAT = 'header';
 
 @Component({
   selector: 'app-editor-field',
-  imports: [ReactiveFormsModule, Editor],
+  imports: [ReactiveFormsModule, Editor, Message],
   hostDirectives: [formFieldHost],
   templateUrl: './editor-field.html',
   styleUrl: './editor-field.scss',

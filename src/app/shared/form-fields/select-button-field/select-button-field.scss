@@ -1,7 +1,6 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   min-width: 0;
 }
 
@@ -63,9 +62,4 @@ p-selectbutton {
   --p-selectbutton-invalid-border-color: transparent;
   flex: 1 1 0;
   flex-wrap: wrap;
-}
-
-.error {
-  min-height: 1lh;
-  color: var(--p-form-field-invalid-border-color);
 }

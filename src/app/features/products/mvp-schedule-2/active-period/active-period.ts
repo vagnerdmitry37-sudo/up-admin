@@ -69,7 +69,7 @@ export const activePeriodFromSchedule = (schedule: MvpSchedule | null): ActivePe
   selector: 'app-active-period',
   imports: [DateTimeField, FormSection],
   templateUrl: './active-period.html',
-  styleUrl: './active-period.scss',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActivePeriod {

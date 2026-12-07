@@ -197,6 +197,28 @@ export const NoirPreset = definePreset(Aura, {
         ${fieldDropdownButton('select')}
       `,
     },
+    message: {
+      css: `
+        :has(> .p-message.app-field-error) {
+          position: relative;
+        }
+        .p-message.app-field-error {
+          position: absolute;
+          top: 100%;
+          inset-inline: 0;
+          padding-block-start: 0.25rem;
+        }
+        .p-message.app-field-error .p-message-content,
+        .p-message.app-field-error .p-message-text {
+          min-width: 0;
+        }
+        .p-message.app-field-error .p-message-text {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
+      `,
+    },
     editor: {
       content: {
         background: '{form.field.background}',

@@ -1,15 +1,18 @@
 <app-duration [(value)]="durationMinutes" />
-<app-form-section heading="Departures">
+<app-form-section heading="Departure dates">
   <app-dates-picker [(value)]="dates" />
-
-  @for (date of selectedDates(); track date.value) {
-    <app-departure-times
-      [heading]="date.heading"
-      [value]="departureTimes()[date.value] ?? []"
-      (valueChange)="setDepartureTimes(date.value, $event)"
-    />
-  }
 </app-form-section>
+
+@for (date of selectedDates(); track date.value) {
+  <app-form-section [heading]="date.heading">
+    <app-multi-time-field
+      label="Departure times"
+      placeholder="Add departure time"
+      emptyText="No departure times"
+      [control]="timesControl(date.value)"
+    />
+  </app-form-section>
+}
 
 <app-overrides
   [(value)]="overrides"

@@ -5,6 +5,7 @@ import { SelectButton } from '@openng/optimus-ui/selectbutton';
 import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
 import { startWith, switchMap } from 'rxjs';
 import { FormField, formFieldHost } from '../form-field';
+import { Message } from '@openng/optimus-ui/message';
 
 export interface SelectButtonOption<Value> {
   value: Value;
@@ -13,7 +14,7 @@ export interface SelectButtonOption<Value> {
 
 @Component({
   selector: 'app-select-button-field',
-  imports: [FormsModule, ReactiveFormsModule, SelectButton, ToggleSwitch],
+  imports: [FormsModule, ReactiveFormsModule, SelectButton, ToggleSwitch, Message],
   hostDirectives: [formFieldHost],
   templateUrl: './select-button-field.html',
   styleUrl: './select-button-field.scss',

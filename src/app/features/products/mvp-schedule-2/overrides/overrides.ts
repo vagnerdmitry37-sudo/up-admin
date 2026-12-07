@@ -13,10 +13,10 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
-import { MultiSelectField } from '@shared/form-fields/multi-select-field/multi-select-field';
+import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { eachDayOfInterval, format, formatISO, isSameDay, isSameYear, parseISO } from 'date-fns';
-import { timeOptions, toTimeOfDay } from '../time-options';
+import { toTimeOfDay } from '../time-options';
 
 export interface OverrideValue {
   from: string;
@@ -65,8 +65,9 @@ const datesOf = (row: OverrideRow) => {
 
 @Component({
   selector: 'app-overrides',
-  imports: [DateTimeField, FormSection, MultiSelectField],
+  imports: [DateTimeField, FormSection, MultiTimeField],
   templateUrl: './overrides.html',
+  styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overrides {
@@ -139,12 +140,6 @@ export class Overrides {
         const dates = datesOf(other);
         return dates ? eachDayOfInterval({ start: dates.from, end: dates.to }) : [];
       });
-
-  timeOptions = (row: OverrideRow) => {
-    const dates = datesOf(row);
-    const runningTimes = dates ? this.departureTimesBetween()(dates.from, dates.to) : [];
-    return timeOptions([...runningTimes, ...(row.controls.departureTimes.value ?? [])]);
-  };
 
   constructor() {
     effect(() => {

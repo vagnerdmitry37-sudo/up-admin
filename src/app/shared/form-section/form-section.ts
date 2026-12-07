@@ -9,7 +9,7 @@ import { Panel } from '@openng/optimus-ui/panel';
       <ng-template #header>
         <h3 class="heading">{{ heading() }}</h3>
       </ng-template>
-      <div class="content">
+      <div class="content" [class.two-columns]="columns() === 2">
         <ng-content />
       </div>
     </p-panel>
@@ -18,5 +18,6 @@ import { Panel } from '@openng/optimus-ui/panel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FormSection {
-  readonly heading = input.required<string>();
+  heading = input.required<string>();
+  columns = input<1 | 2>(1);
 }

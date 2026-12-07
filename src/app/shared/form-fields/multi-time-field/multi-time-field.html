@@ -1,0 +1,15 @@
+<app-time-field
+  [label]="label()"
+  [placeholder]="placeholder()"
+  [stepMinute]="stepMinute()"
+  [defaultDate]="firstShownTime"
+  [control]="picker"
+  (closed)="addPickedTime()"
+/>
+<div class="times" role="list" [attr.aria-label]="label()">
+  @for (time of shownTimes(); track time) {
+    <p-chip role="listitem" [label]="time" [removable]="true" (onRemove)="removeTime(time)" />
+  } @empty {
+    <span class="empty">{{ emptyText() }}</span>
+  }
+</div>
