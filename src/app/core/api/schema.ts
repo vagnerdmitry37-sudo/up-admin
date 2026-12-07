@@ -480,6 +480,125 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/products/{productId}/schedule': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ScheduleResponse'];
+            'application/json': components['schemas']['ScheduleResponse'];
+            'text/json': components['schemas']['ScheduleResponse'];
+          };
+        };
+        /** @description No Content */
+        204: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content?: never;
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateScheduleRequest'];
+          'text/json': components['schemas']['UpdateScheduleRequest'];
+          'application/*+json': components['schemas']['UpdateScheduleRequest'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ScheduleResponse'];
+            'application/json': components['schemas']['ScheduleResponse'];
+            'text/json': components['schemas']['ScheduleResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/reference-data': {
     parameters: {
       query?: never;
@@ -2074,125 +2193,6 @@ export interface paths {
             [name: string]: unknown;
           };
           content?: never;
-        };
-        /** @description Bad Request */
-        400: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ValidationProblemDetails'];
-            'application/json': components['schemas']['ValidationProblemDetails'];
-            'text/json': components['schemas']['ValidationProblemDetails'];
-          };
-        };
-        /** @description Unauthorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-        /** @description Not Found */
-        404: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
-    };
-    post?: never;
-    delete?: never;
-    options?: never;
-    head?: never;
-    patch?: never;
-    trace?: never;
-  };
-  '/api/products/{productId}/mvp-schedule': {
-    parameters: {
-      query?: never;
-      header?: never;
-      path?: never;
-      cookie?: never;
-    };
-    get: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          productId: string;
-        };
-        cookie?: never;
-      };
-      requestBody?: never;
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['MvpScheduleResponse'];
-            'application/json': components['schemas']['MvpScheduleResponse'];
-            'text/json': components['schemas']['MvpScheduleResponse'];
-          };
-        };
-        /** @description No Content */
-        204: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content?: never;
-        };
-        /** @description Unauthorized */
-        401: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['ProblemDetails'];
-            'application/json': components['schemas']['ProblemDetails'];
-            'text/json': components['schemas']['ProblemDetails'];
-          };
-        };
-      };
-    };
-    put: {
-      parameters: {
-        query?: never;
-        header?: never;
-        path: {
-          productId: string;
-        };
-        cookie?: never;
-      };
-      requestBody: {
-        content: {
-          'application/json': components['schemas']['UpdateMvpScheduleRequest'];
-          'text/json': components['schemas']['UpdateMvpScheduleRequest'];
-          'application/*+json': components['schemas']['UpdateMvpScheduleRequest'];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          headers: {
-            [name: string]: unknown;
-          };
-          content: {
-            'text/plain': components['schemas']['MvpScheduleResponse'];
-            'application/json': components['schemas']['MvpScheduleResponse'];
-            'text/json': components['schemas']['MvpScheduleResponse'];
-          };
         };
         /** @description Bad Request */
         400: {
@@ -4829,61 +4829,6 @@ export interface components {
       /** Format: uuid */
       targetId: string;
     };
-    /** @enum {unknown} */
-    MvpScheduleAvailability: 'EveryDay' | 'Weekdays' | 'Dates';
-    MvpScheduleAvailabilityOption: {
-      value: components['schemas']['MvpScheduleAvailability'];
-      label: string;
-    };
-    MvpScheduleDateDepartureRequest: {
-      /** Format: date */
-      date: string;
-      /** Format: time */
-      departureTime: null | string;
-    };
-    MvpScheduleDateDepartureResponse: {
-      /** Format: date */
-      date: string;
-      /** Format: time */
-      departureTime: null | string;
-    };
-    MvpScheduleOverrideRequest: {
-      /** Format: date */
-      from: string;
-      /** Format: date */
-      to: string;
-      departureTimes: string[];
-    };
-    MvpScheduleOverrideResponse: {
-      /** Format: date */
-      from: string;
-      /** Format: date */
-      to: string;
-      departureTimes: string[];
-    };
-    MvpScheduleResponse: {
-      availability: components['schemas']['MvpScheduleAvailability'];
-      /** Format: date */
-      activeFrom: null | string;
-      /** Format: date */
-      activeTo: null | string;
-      /** Format: int32 */
-      durationMinutes: null | number;
-      dailyDepartureTimes: string[];
-      weekdayDepartures: components['schemas']['MvpScheduleWeekdayDepartureResponse'][];
-      dateDepartures: components['schemas']['MvpScheduleDateDepartureResponse'][];
-      overrides: components['schemas']['MvpScheduleOverrideResponse'][];
-    };
-    MvpScheduleWeekdayDepartureRequest: {
-      day: components['schemas']['DayOfWeek'];
-      /** Format: time */
-      departureTime: null | string;
-    };
-    MvpScheduleWeekdayDepartureResponse: {
-      day: components['schemas']['DayOfWeek'];
-      /** Format: time */
-      departureTime: null | string;
-    };
     OrderItemResponse: {
       /** Format: uuid */
       id: string;
@@ -5057,11 +5002,66 @@ export interface components {
       orderStatuses: components['schemas']['OrderStatusOption'][];
       themes: components['schemas']['ThemeOption'][];
       daysOfWeek: components['schemas']['DayOfWeekOption'][];
-      mvpScheduleAvailabilities: components['schemas']['MvpScheduleAvailabilityOption'][];
+      scheduleAvailabilities: components['schemas']['ScheduleAvailabilityOption'][];
     };
     RegisterRequest: {
       email: string;
       password: string;
+    };
+    /** @enum {unknown} */
+    ScheduleAvailability: 'EveryDay' | 'Weekdays' | 'Dates';
+    ScheduleAvailabilityOption: {
+      value: components['schemas']['ScheduleAvailability'];
+      label: string;
+    };
+    ScheduleDateDepartureRequest: {
+      /** Format: date */
+      date: string;
+      /** Format: time */
+      departureTime: null | string;
+    };
+    ScheduleDateDepartureResponse: {
+      /** Format: date */
+      date: string;
+      /** Format: time */
+      departureTime: null | string;
+    };
+    ScheduleOverrideRequest: {
+      /** Format: date */
+      from: string;
+      /** Format: date */
+      to: string;
+      departureTimes: string[];
+    };
+    ScheduleOverrideResponse: {
+      /** Format: date */
+      from: string;
+      /** Format: date */
+      to: string;
+      departureTimes: string[];
+    };
+    ScheduleResponse: {
+      availability: components['schemas']['ScheduleAvailability'];
+      /** Format: date */
+      activeFrom: null | string;
+      /** Format: date */
+      activeTo: null | string;
+      /** Format: int32 */
+      durationMinutes: null | number;
+      dailyDepartureTimes: string[];
+      weekdayDepartures: components['schemas']['ScheduleWeekdayDepartureResponse'][];
+      dateDepartures: components['schemas']['ScheduleDateDepartureResponse'][];
+      overrides: components['schemas']['ScheduleOverrideResponse'][];
+    };
+    ScheduleWeekdayDepartureRequest: {
+      day: components['schemas']['DayOfWeek'];
+      /** Format: time */
+      departureTime: null | string;
+    };
+    ScheduleWeekdayDepartureResponse: {
+      day: components['schemas']['DayOfWeek'];
+      /** Format: time */
+      departureTime: null | string;
     };
     /** @enum {unknown} */
     Theme: 'Light' | 'Dark' | 'System';
@@ -5115,19 +5115,6 @@ export interface components {
         [key: string]: string;
       };
       mapUrl: string;
-    };
-    UpdateMvpScheduleRequest: {
-      availability: components['schemas']['MvpScheduleAvailability'];
-      /** Format: date */
-      activeFrom: null | string;
-      /** Format: date */
-      activeTo: null | string;
-      /** Format: int32 */
-      durationMinutes: null | number;
-      dailyDepartureTimes: string[];
-      weekdayDepartures: components['schemas']['MvpScheduleWeekdayDepartureRequest'][];
-      dateDepartures: components['schemas']['MvpScheduleDateDepartureRequest'][];
-      overrides: components['schemas']['MvpScheduleOverrideRequest'][];
     };
     UpdateOrderItemRequest: {
       /** Format: uuid */
@@ -5195,6 +5182,19 @@ export interface components {
       prices: components['schemas']['ProductPriceRequest'][];
       meetingPointIds: string[];
       vehicleIds: string[];
+    };
+    UpdateScheduleRequest: {
+      availability: components['schemas']['ScheduleAvailability'];
+      /** Format: date */
+      activeFrom: null | string;
+      /** Format: date */
+      activeTo: null | string;
+      /** Format: int32 */
+      durationMinutes: null | number;
+      dailyDepartureTimes: string[];
+      weekdayDepartures: components['schemas']['ScheduleWeekdayDepartureRequest'][];
+      dateDepartures: components['schemas']['ScheduleDateDepartureRequest'][];
+      overrides: components['schemas']['ScheduleOverrideRequest'][];
     };
     UpdateUserSettingsRequest: {
       theme: components['schemas']['Theme'];

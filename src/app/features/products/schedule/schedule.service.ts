@@ -8,7 +8,7 @@ import { firstValueFrom } from 'rxjs';
 export class ScheduleService {
   private readonly apiClient = inject(ApiClient);
 
-  private readonly url = (productId: string) => `products/${productId}/mvp-schedule`;
+  private readonly url = (productId: string) => `products/${productId}/schedule`;
 
   schedule = (productId: () => string) =>
     rxResource({

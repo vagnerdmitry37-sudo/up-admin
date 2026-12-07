@@ -14,6 +14,6 @@ export class ReferenceDataService {
   readonly themes = computed(() => this.referenceData.value()?.themes ?? []);
   readonly daysOfWeek = computed(() => this.referenceData.value()?.daysOfWeek ?? []);
   readonly scheduleAvailabilities = computed(
-    () => this.referenceData.value()?.mvpScheduleAvailabilities ?? [],
+    () => this.referenceData.value()?.scheduleAvailabilities ?? [],
   );
 }
