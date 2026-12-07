@@ -6,6 +6,7 @@ import { AccessToken } from './api/models';
 
 const TOKEN_EXPIRY_MARGIN_MS = 1000;
 const REJECTED_CREDENTIAL_STATUSES = [400, 401];
+const REFRESH_LOCK_NAME = 'up-auth-refresh';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {
@@ -38,11 +39,16 @@ export class SessionService {
     this.expiresAt - Date.now() <= TOKEN_EXPIRY_MARGIN_MS;
 
   refresh(): Promise<string | null> {
-    this.refreshing ??= this.requestRefresh().finally(() => {
+    this.refreshing ??= this.requestRefreshOneTabAtATime().finally(() => {
       this.refreshing = null;
     });
     return this.refreshing;
   }
+
+  private requestRefreshOneTabAtATime = (): Promise<string | null> =>
+    typeof navigator !== 'undefined' && navigator.locks
+      ? navigator.locks.request(REFRESH_LOCK_NAME, () => this.requestRefresh())
+      : this.requestRefresh();
 
   async logout(): Promise<void> {
     try {
