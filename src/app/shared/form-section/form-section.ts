@@ -9,7 +9,9 @@ import { Panel } from '@openng/optimus-ui/panel';
       <ng-template #header>
         <h3 class="heading">{{ heading() }}</h3>
       </ng-template>
-      <ng-content />
+      <div class="content">
+        <ng-content />
+      </div>
     </p-panel>
   `,
   styleUrl: './form-section.scss',

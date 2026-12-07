@@ -8,11 +8,16 @@ p-panel {
   --p-panel-border-color: var(--p-inputtext-border-color);
   --p-panel-border-radius: var(--p-inputtext-border-radius);
   --p-panel-header-padding: var(--p-iftalabel-top) var(--p-iftalabel-position-x) 0;
-  --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) var(--p-iftalabel-position-x);
+  --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) 0;
+}
 
-  &:has(.p-panel-content > .app-form-field:last-child),
-  &:has(.p-panel-content > :last-child > .app-form-field) {
-    --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) 0;
+.content {
+  padding-bottom: var(--p-iftalabel-position-x);
+
+  &:has(> .app-form-field:last-child),
+  &:has(> :last-child > .app-form-field:last-child),
+  &:has(> :last-child > :last-child > .app-form-field:last-child) {
+    padding-bottom: 0;
   }
 }
 

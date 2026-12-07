@@ -1,5 +1,5 @@
 @for (row of rows.controls; track row) {
-  <app-form-section [heading]="row.controls.dates.value?.[0] ? 'Override' : 'New override'">
+  <app-form-section [heading]="heading(row)">
     <app-date-time-field
       label="Dates"
       [withTime]="false"
@@ -8,7 +8,7 @@
       [minDate]="runningDays().minDate"
       [maxDate]="runningDays().maxDate"
       [disabledDays]="runningDays().disabledDays"
-      [disabledDates]="disabledDates(row)"
+      [disabledDates]="disabledDates().get(row) ?? []"
     />
     @if (row.controls.dates.value?.[0]) {
       <app-multi-select-field

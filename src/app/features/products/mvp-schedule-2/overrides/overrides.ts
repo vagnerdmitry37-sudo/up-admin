@@ -1,11 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   inject,
   input,
   model,
+  signal,
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -13,7 +15,7 @@ import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
 import { MultiSelectField } from '@shared/form-fields/multi-select-field/multi-select-field';
 import { FormSection } from '@shared/form-section/form-section';
-import { eachDayOfInterval, formatISO, parseISO } from 'date-fns';
+import { eachDayOfInterval, format, formatISO, isSameDay, isSameYear, parseISO } from 'date-fns';
 import { timeOptions, toTimeOfDay } from '../time-options';
 
 export interface OverrideValue {
@@ -37,6 +39,21 @@ type OverrideRow = FormGroup<{
 }>;
 
 const toIsoDate = (date: Date) => formatISO(date, { representation: 'date' });
+
+const DAY = 'd MMM';
+const DAY_AND_YEAR = 'd MMM yyyy';
+
+const rangeHeading = (from: Date, to: Date) => {
+  if (isSameDay(from, to)) {
+    return format(from, DAY_AND_YEAR);
+  }
+  const start = format(from, isSameYear(from, to) ? DAY : DAY_AND_YEAR);
+  return `${start} – ${format(to, DAY_AND_YEAR)}`;
+};
+
+const isSameDates = (first: Date[], second: Date[]) =>
+  first.length === second.length &&
+  first.every((date, index) => date.getTime() === second[index].getTime());
 
 const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
   JSON.stringify(first) === JSON.stringify(second);
@@ -92,15 +109,36 @@ export class Overrides {
         : [];
     });
 
-  disabledDates = (row: OverrideRow) => {
-    const coveredByOtherRows = this.rows.controls
+  heading = (row: OverrideRow) => {
+    const dates = datesOf(row);
+    return dates ? `Override · ${rangeHeading(dates.from, dates.to)}` : 'New override';
+  };
+
+  private rowsChanged = signal(0);
+
+  private disabledDatesByRow = new Map<OverrideRow, Date[]>();
+
+  disabledDates = computed(() => {
+    this.rowsChanged();
+    const runningDisabledDates = this.runningDays().disabledDates;
+    const previous = this.disabledDatesByRow;
+    this.disabledDatesByRow = new Map(
+      this.rows.controls.map((row) => {
+        const dates = [...runningDisabledDates, ...this.datesCoveredByOtherRows(row)];
+        const kept = previous.get(row);
+        return [row, kept && isSameDates(kept, dates) ? kept : dates];
+      }),
+    );
+    return this.disabledDatesByRow;
+  });
+
+  private datesCoveredByOtherRows = (row: OverrideRow) =>
+    this.rows.controls
       .filter((other) => other !== row)
       .flatMap((other) => {
         const dates = datesOf(other);
         return dates ? eachDayOfInterval({ start: dates.from, end: dates.to }) : [];
       });
-    return [...this.runningDays().disabledDates, ...coveredByOtherRows];
-  };
 
   timeOptions = (row: OverrideRow) => {
     const dates = datesOf(row);
@@ -122,12 +160,14 @@ export class Overrides {
           );
           this.rows.push(this.row(null, []), { emitEvent: false });
           this.rows.updateValueAndValidity();
+          this.rowsChanged.update((count) => count + 1);
         }
       });
     });
 
     this.rows.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
       this.keepOneEmptyRowLast();
+      this.rowsChanged.update((count) => count + 1);
       this.value.set(this.currentValue());
     });
   }

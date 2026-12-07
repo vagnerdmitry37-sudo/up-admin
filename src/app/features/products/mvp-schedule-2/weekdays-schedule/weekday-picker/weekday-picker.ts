@@ -18,6 +18,7 @@ const isSameDays = (first: DayOfWeek[], second: DayOfWeek[]) =>
 
 @Component({
   selector: 'app-weekday-picker',
+  host: { class: 'app-form-field' },
   imports: [ReactiveFormsModule, SelectButton],
   templateUrl: './weekday-picker.html',
   styleUrl: './weekday-picker.scss',

@@ -1,5 +1,6 @@
 import { definePreset } from '@openng/optimus-ui-themes';
 import Aura from '@openng/optimus-ui-themes/aura';
+import { DARK_THEME_CLASS } from './theme';
 
 const zincSurface = {
   0: '#ffffff',
@@ -15,6 +16,32 @@ const zincSurface = {
   900: '{zinc.900}',
   950: '{zinc.950}',
 };
+
+const fieldDropdownButton = (component: string) => `
+  .p-iftalabel .p-${component}-dropdown {
+    background: var(--p-surface-100);
+    border-inline-start: 1px solid var(--p-form-field-border-color);
+    color: var(--p-surface-600);
+    transition:
+      background var(--p-transition-duration),
+      color var(--p-transition-duration);
+  }
+  .p-iftalabel .p-${component}:not(.p-disabled) .p-${component}-dropdown:hover {
+    background: var(--p-surface-200);
+    color: var(--p-surface-700);
+  }
+  .p-iftalabel .p-${component}-clear-icon {
+    margin-inline-end: var(--p-form-field-padding-x);
+  }
+  .${DARK_THEME_CLASS} .p-iftalabel .p-${component}-dropdown {
+    background: var(--p-surface-800);
+    color: var(--p-surface-300);
+  }
+  .${DARK_THEME_CLASS} .p-iftalabel .p-${component}:not(.p-disabled) .p-${component}-dropdown:hover {
+    background: var(--p-surface-700);
+    color: var(--p-surface-200);
+  }
+`;
 
 export const NoirPreset = definePreset(Aura, {
   semantic: {
@@ -135,6 +162,7 @@ export const NoirPreset = definePreset(Aura, {
           flex-wrap: wrap;
           white-space: normal;
         }
+        ${fieldDropdownButton('multiselect')}
         .p-iftalabel .p-multiselect-display-chip .p-multiselect-label:has(.p-chip) {
           padding-block-start: calc(var(--p-iftalabel-input-padding-top) - var(--p-multiselect-padding-y) / 2);
           padding-block-end: calc(var(--p-iftalabel-input-padding-bottom) - var(--p-multiselect-padding-y) / 2);
@@ -166,6 +194,7 @@ export const NoirPreset = definePreset(Aura, {
         .p-select-label {
           line-height: normal;
         }
+        ${fieldDropdownButton('select')}
       `,
     },
     editor: {
