@@ -13,8 +13,7 @@
     @if (row.controls.dates.value?.[0]) {
       <app-multi-time-field
         label="Departure times"
-        placeholder="Add departure time"
-        emptyText="No departures – cancelled"
+        placeholder="No departures – cancelled"
         [control]="row.controls.departureTimes"
       />
     }

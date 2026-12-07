@@ -4,15 +4,11 @@
     [formControl]="field.control()"
     [timeOnly]="true"
     hourFormat="24"
-    [stepMinute]="stepMinute()"
-    [defaultDate]="defaultDate()"
-    [placeholder]="placeholder()"
     dataType="string"
     [showClear]="showClear()"
     [showIcon]="true"
     appendTo="body"
     fluid
     [invalid]="field.invalid()"
-    (onClose)="closed.emit()"
   />
 </app-field-frame>

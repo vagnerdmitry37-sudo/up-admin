@@ -7,6 +7,7 @@ import { FormField, formFieldHost } from '../form-field';
 export interface MultiSelectOption<Value> {
   value: Value;
   label: string;
+  filterText?: string;
 }
 
 @Component({
@@ -19,6 +20,7 @@ export interface MultiSelectOption<Value> {
 export class MultiSelectField<Value> {
   options = input.required<MultiSelectOption<Value>[]>();
   placeholder = input<string>();
+  filterPlaceholder = input<string>();
 
   field = inject(FormField);
 }

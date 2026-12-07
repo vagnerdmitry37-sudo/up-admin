@@ -164,8 +164,10 @@ export const NoirPreset = definePreset(Aura, {
         }
         ${fieldDropdownButton('multiselect')}
         .p-iftalabel .p-multiselect-display-chip .p-multiselect-label:has(.p-chip) {
-          padding-block-start: calc(var(--p-iftalabel-input-padding-top) - var(--p-multiselect-padding-y) / 2);
-          padding-block-end: calc(var(--p-iftalabel-input-padding-bottom) - var(--p-multiselect-padding-y) / 2);
+          padding-block-end: calc(var(--p-iftalabel-input-padding-bottom) - var(--p-form-field-padding-y) / 2);
+        }
+        .p-iftalabel .p-multiselect-display-chip .p-multiselect-label .p-chip {
+          padding-block: calc(var(--p-form-field-padding-y) / 4);
         }
       `,
     },

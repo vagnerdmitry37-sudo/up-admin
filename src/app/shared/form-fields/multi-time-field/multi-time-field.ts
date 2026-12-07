@@ -1,59 +1,75 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, NonNullableFormBuilder } from '@angular/forms';
-import { Chip } from '@openng/optimus-ui/chip';
-import { setHours, startOfToday } from 'date-fns';
-import { startWith, switchMap } from 'rxjs';
-import { TimeField } from '../time-field/time-field';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
+import { FormControl } from '@angular/forms';
+import { asapScheduler, map, observeOn, startWith, switchMap } from 'rxjs';
+import { MultiSelectField, MultiSelectOption } from '../multi-select-field/multi-select-field';
 
-const TIME_OF_DAY_LENGTH = 5;
-const FIRST_SHOWN_HOUR = 9;
+const MINUTES_PER_DAY = 24 * 60;
+const STEP_MINUTES = 5;
 
-const toTimeOfDay = (time: string) => time.slice(0, TIME_OF_DAY_LENGTH);
+const twoDigits = (value: number) => String(value).padStart(2, '0');
 
-const sortedUniqueTimes = (times: string[]) => [...new Set(times.map(toTimeOfDay))].sort();
+const toTimeOption = (time: string): MultiSelectOption<string> => ({
+  value: time,
+  label: time,
+  filterText: time.replace(':', ''),
+});
+
+const TIMES_OF_DAY = Array.from({ length: MINUTES_PER_DAY / STEP_MINUTES }, (_, index) => {
+  const minutes = index * STEP_MINUTES;
+  return `${twoDigits(Math.floor(minutes / 60))}:${twoDigits(minutes % 60)}`;
+});
+
+const isSorted = (times: string[]) =>
+  times.every((time, index) => index === 0 || times[index - 1] <= time);
 
 @Component({
   selector: 'app-multi-time-field',
-  imports: [Chip, TimeField],
-  templateUrl: './multi-time-field.html',
-  styleUrl: './multi-time-field.scss',
+  imports: [MultiSelectField],
+  template: `
+    <app-multi-select-field
+      [label]="label()"
+      [placeholder]="placeholder()"
+      filterPlaceholder="hh:mm"
+      [options]="options()"
+      [control]="control()"
+    />
+  `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MultiTimeField {
   label = input.required<string>();
   control = input.required<FormControl<string[] | null>>();
-  placeholder = input('Add time');
-  emptyText = input('No times');
-  stepMinute = input(5);
+  placeholder = input<string>();
 
-  firstShownTime = setHours(startOfToday(), FIRST_SHOWN_HOUR);
-
-  picker = inject(NonNullableFormBuilder).control<string | null>(null);
-
-  times = toSignal(
+  private times = toSignal(
     toObservable(this.control).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
     ),
-    { initialValue: [] as string[] | null },
+    { initialValue: null },
   );
 
-  shownTimes = computed(() => sortedUniqueTimes(this.times() ?? []));
+  options = computed(() => {
+    const times = new Set([...TIMES_OF_DAY, ...(this.times() ?? [])]);
+    return [...times].sort().map(toTimeOption);
+  });
 
-  addPickedTime = () => {
-    const picked = this.picker.value;
-    if (picked) {
-      this.setTimes([...this.shownTimes(), picked]);
-      this.picker.reset(null);
-    }
-  };
-
-  removeTime = (time: string) => this.setTimes(this.shownTimes().filter((each) => each !== time));
-
-  private setTimes = (times: string[]) => {
-    const control = this.control();
-    control.setValue(sortedUniqueTimes(times));
-    control.markAsDirty();
-    control.markAsTouched();
-  };
+  constructor() {
+    toObservable(this.control)
+      .pipe(
+        switchMap((control) =>
+          control.valueChanges.pipe(
+            startWith(control.value),
+            map((times) => ({ control, times })),
+            observeOn(asapScheduler),
+          ),
+        ),
+        takeUntilDestroyed(),
+      )
+      .subscribe(({ control, times }) => {
+        if (times && !isSorted(times)) {
+          control.setValue([...times].sort());
+        }
+      });
+  }
 }

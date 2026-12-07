@@ -5,12 +5,7 @@
 
 @for (date of selectedDates(); track date.value) {
   <app-form-section [heading]="date.heading">
-    <app-multi-time-field
-      label="Departure times"
-      placeholder="Add departure time"
-      emptyText="No departure times"
-      [control]="timesControl(date.value)"
-    />
+    <app-multi-time-field label="Departure times" [control]="timesControl(date.value)" />
   </app-form-section>
 }
 
