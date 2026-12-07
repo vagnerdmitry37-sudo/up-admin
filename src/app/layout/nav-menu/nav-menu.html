@@ -20,11 +20,6 @@
           <app-plan-action [action]="action" />
         }
       }
-      @case ('schedule') {
-        @if (actions().schedule; as action) {
-          <app-schedule-action [action]="action" />
-        }
-      }
       @case ('schedule2') {
         @if (actions().schedule2; as action) {
           <app-schedule-2-action [action]="action" />
