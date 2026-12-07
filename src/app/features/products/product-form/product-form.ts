@@ -8,25 +8,15 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import {
-  Currency,
-  DayOfWeek,
-  DayOfWeekOption,
-  Language,
-  ProductDetails,
-  ProductStatus,
-  ProductType,
-} from '@core/api/models';
+import { Currency, Language, ProductDetails, ProductStatus, ProductType } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
-import { SelectButtonField } from '@shared/form-fields/select-button-field/select-button-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
-import { TimeField } from '@shared/form-fields/time-field/time-field';
 import { EditorField } from '@shared/form-fields/editor-field/editor-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
@@ -34,7 +24,7 @@ import { ImageUpload } from '@shared/image-upload/image-upload';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import { of, pairwise, startWith, switchMap } from 'rxjs';
+import { of, startWith, switchMap } from 'rxjs';
 import { registerMvpSchedule2Actions } from '../mvp-schedule-2/mvp-schedule-2-actions';
 import { registerPlanActions } from '../plan-steps/plan-actions';
 import {
@@ -43,7 +33,6 @@ import {
   VehicleOption,
   toProductFormValue,
 } from '../product-form-value';
-import { followSelectedDays } from '../product-departures';
 import { maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { ProductsService } from '../products.service';
 
@@ -71,8 +60,6 @@ const NAME_MAX_LENGTH = 200;
 const SHORT_DESCRIPTION_MAX_LENGTH = 200;
 const SEO_DESCRIPTION_MAX_LENGTH = 160;
 const ROUTE_LOCATION_MAX_LENGTH = 200;
-const MIN_DURATION_MINUTES = 1;
-const MAX_DURATION_MINUTES = 10080;
 const NEW_PRODUCT_STATUS: ProductStatus = 'Draft';
 
 const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
@@ -136,11 +123,9 @@ const limitsMeetingPoints =
   imports: [
     NumberField,
     SearchField,
-    SelectButtonField,
     SelectField,
     TextField,
     TextareaField,
-    TimeField,
     EditorField,
     EntityForm,
     FormSection,
@@ -163,15 +148,10 @@ export class ProductForm {
   private readonly referenceDataService = inject(ReferenceDataService);
   protected readonly productTypes = this.referenceDataService.productTypes;
   protected readonly productStatuses = this.referenceDataService.productStatuses;
-  protected readonly daysOfWeek = this.referenceDataService.daysOfWeek;
-  protected readonly minDurationMinutes = MIN_DURATION_MINUTES;
   protected readonly form = computed(() => {
     const currencies = this.currencies();
     const languages = this.languages();
-    const daysOfWeek = this.daysOfWeek();
-    return currencies && languages && daysOfWeek.length > 0
-      ? this.productForm(currencies, languages, daysOfWeek)
-      : undefined;
+    return currencies && languages ? this.productForm(currencies, languages) : undefined;
   });
   protected readonly formValue = computed(() => {
     const product = this.product();
@@ -195,21 +175,6 @@ export class ProductForm {
       ),
     ),
     { initialValue: null },
-  );
-  private readonly availableDays = toSignal(
-    toObservable(this.form).pipe(
-      switchMap((form) =>
-        form
-          ? form.controls.availableDays.valueChanges.pipe(
-              startWith(form.controls.availableDays.value),
-            )
-          : of([]),
-      ),
-    ),
-    { initialValue: [] },
-  );
-  protected readonly selectedDays = computed(() =>
-    this.daysOfWeek().filter((day) => this.availableDays().includes(day.value)),
   );
 
   protected readonly pricesHeading = computed(() => {
@@ -258,11 +223,7 @@ export class ProductForm {
     });
   }
 
-  private productForm(
-    currencies: Currency[],
-    languages: Language[],
-    daysOfWeek: DayOfWeekOption[],
-  ) {
+  private productForm(currencies: Currency[], languages: Language[]) {
     const prices = this.formBuilder.record<FormControl<number | null>>(
       Object.fromEntries(
         currencies.map((currency) => [
@@ -278,30 +239,10 @@ export class ProductForm {
     const texts = this.formBuilder.record<LanguageTextsGroup>(
       Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
     );
-    const availableDays = this.formBuilder.control<DayOfWeek[]>(
-      daysOfWeek.map((day) => day.value),
-      Validators.required,
-    );
-    const startTimes = this.formBuilder.record<FormControl<string | null>>(
-      Object.fromEntries(
-        daysOfWeek.map((day) => [day.value, this.formBuilder.control<string | null>(null)]),
-      ),
-    );
-    availableDays.valueChanges
-      .pipe(startWith(availableDays.value), pairwise())
-      .subscribe(([previousDays, days]) =>
-        startTimes.patchValue(followSelectedDays(previousDays, days, startTimes.getRawValue())),
-      );
     return this.formBuilder.group(
       {
         type: this.formBuilder.control<ProductType | null>(null, Validators.required),
         status: this.formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
-        durationMinutes: this.formBuilder.control<number | null>(null, [
-          Validators.min(MIN_DURATION_MINUTES),
-          Validators.max(MAX_DURATION_MINUTES),
-        ]),
-        availableDays,
-        startTimes,
         texts,
         meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
         vehicles: this.formBuilder.control<VehicleOption[]>([]),

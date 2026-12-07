@@ -4662,9 +4662,6 @@ export interface components {
     CreateProductRequest: {
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
-      /** Format: int32 */
-      durationMinutes: null | number;
-      departures: components['schemas']['ProductDepartureRequest'][];
       name: {
         [key: string]: string;
       };
@@ -4947,24 +4944,11 @@ export interface components {
       detail?: null | string;
       instance?: null | string;
     };
-    ProductDepartureRequest: {
-      day: components['schemas']['DayOfWeek'];
-      /** Format: time */
-      startTime: null | string;
-    };
-    ProductDepartureResponse: {
-      day: components['schemas']['DayOfWeek'];
-      /** Format: time */
-      startTime: null | string;
-    };
     ProductDetailsResponse: {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
-      /** Format: int32 */
-      durationMinutes: null | number;
-      departures: components['schemas']['ProductDepartureResponse'][];
       name: {
         [key: string]: string;
       };
@@ -5184,9 +5168,6 @@ export interface components {
       id: string;
       type: components['schemas']['ProductType'];
       status: components['schemas']['ProductStatus'];
-      /** Format: int32 */
-      durationMinutes: null | number;
-      departures: components['schemas']['ProductDepartureRequest'][];
       name: {
         [key: string]: string;
       };

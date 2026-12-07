@@ -9,7 +9,6 @@ export type ProductTypeOption = Schema<'ProductTypeOption'>;
 export type ProductStatus = Schema<'ProductStatus'>;
 export type DayOfWeek = Schema<'DayOfWeek'>;
 export type DayOfWeekOption = Schema<'DayOfWeekOption'>;
-export type ProductDepartureRequest = Schema<'ProductDepartureRequest'>;
 export type PricingTypeOption = Schema<'PricingTypeOption'>;
 export type ProductPrice = Schema<'ProductPriceResponse'>;
 export type ProductPriceRequest = Schema<'ProductPriceRequest'>;

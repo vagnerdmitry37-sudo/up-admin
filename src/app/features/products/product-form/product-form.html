@@ -14,31 +14,23 @@
       [messages]="{ required: 'Select a status.' }"
     />
 
-    <app-number-field
-      label="Duration (minutes)"
-      [control]="form.controls.durationMinutes"
-      [min]="minDurationMinutes"
-      [messages]="{ min: 'Enter 1 or more.', max: 'Use 10080 (7 days) or fewer.' }"
-    />
-
-    <app-select-button-field
-      label="Available days"
-      allLabel="Every day"
-      [control]="form.controls.availableDays"
-      [options]="daysOfWeek()"
-      [messages]="{ required: 'Select at least one day.' }"
-    />
-
-    @if (selectedDays().length > 0) {
-      <app-form-section heading="Start times">
-        @for (day of selectedDays(); track day.value) {
-          <app-time-field
-            [label]="day.label"
-            [control]="form.controls.startTimes.controls[day.value]"
-          />
-        }
-      </app-form-section>
-    }
+    <app-form-section [heading]="pricesHeading()">
+      @for (currency of currencies(); track currency.id) {
+        <app-number-field
+          [label]="priceLabel(currency)"
+          [control]="form.controls.prices.controls[currency.id]"
+          [min]="0"
+          [fractionDigits]="2"
+          [placeholder]="calculatedPrices()[currency.id]"
+          [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
+        />
+      } @empty {
+        <app-empty-state
+          heading="No currencies yet"
+          message="Add a currency on the Currencies page first."
+        />
+      }
+    </app-form-section>
 
     <app-language-texts-section [languages]="languages()">
       <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
@@ -105,24 +97,6 @@
       [optionLabel]="vehicleLabel"
       [multiple]="true"
     />
-
-    <app-form-section [heading]="pricesHeading()">
-      @for (currency of currencies(); track currency.id) {
-        <app-number-field
-          [label]="priceLabel(currency)"
-          [control]="form.controls.prices.controls[currency.id]"
-          [min]="0"
-          [fractionDigits]="2"
-          [placeholder]="calculatedPrices()[currency.id]"
-          [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
-        />
-      } @empty {
-        <app-empty-state
-          heading="No currencies yet"
-          message="Add a currency on the Currencies page first."
-        />
-      }
-    </app-form-section>
 
     <app-form-section heading="Images">
       <app-image-upload

@@ -1,6 +1,5 @@
 import {
   CreateProductRequest,
-  DayOfWeek,
   MeetingPointDetails,
   VehicleDetails,
   ProductDetails,
@@ -12,7 +11,6 @@ import {
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
-import { DayStartTimes, toDayStartTimes, toDepartureRequests } from './product-departures';
 
 export type PriceAmounts = Record<string, number | null>;
 
@@ -44,9 +42,6 @@ export interface VehicleOption {
 export interface ProductFormValue {
   type: ProductType | null;
   status: ProductStatus;
-  durationMinutes: number | null;
-  availableDays: DayOfWeek[];
-  startTimes: DayStartTimes;
   texts: ProductTexts;
   meetingPoints: MeetingPointOption[];
   vehicles: VehicleOption[];
@@ -127,9 +122,6 @@ export const toProductFormValue = (
 ): ProductFormValue => ({
   type: product.type,
   status: product.status,
-  durationMinutes: product.durationMinutes ?? null,
-  availableDays: product.departures.map((departure) => departure.day),
-  startTimes: toDayStartTimes(product.departures),
   texts: toProductTexts(product),
   meetingPoints: product.meetingPoints.map((meetingPoint) =>
     toMeetingPointOption(meetingPoint, defaultLanguageCode),
@@ -142,8 +134,6 @@ export const toProductFormValue = (
 export const toCreateProductRequest = (value: CompleteProductFormValue): CreateProductRequest => ({
   type: value.type,
   status: value.status,
-  durationMinutes: value.durationMinutes,
-  departures: toDepartureRequests(value.availableDays, value.startTimes),
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
