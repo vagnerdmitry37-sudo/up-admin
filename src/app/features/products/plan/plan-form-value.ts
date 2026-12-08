@@ -8,21 +8,21 @@ import { toTimeOfDay } from '../time-of-day';
 
 type LocalizedText = Record<string, string>;
 
-export interface PlanStepLanguageTexts {
+export interface PlanLanguageTexts {
   title: string;
   description: string;
 }
 
-export type PlanStepTexts = Record<string, PlanStepLanguageTexts>;
+export type PlanTexts = Record<string, PlanLanguageTexts>;
 
-export interface PlanStepFormValue {
+export interface PlanFormValue {
   icon: string;
   startTime: string | null;
   endTime: string | null;
-  texts: PlanStepTexts;
+  texts: PlanTexts;
 }
 
-const toPlanStepTexts = (step: ProductPlanStep): PlanStepTexts => {
+const toPlanTexts = (step: ProductPlanStep): PlanTexts => {
   const languageCodes = new Set([...Object.keys(step.title), ...Object.keys(step.description)]);
   return Object.fromEntries(
     [...languageCodes].map((languageCode) => [
@@ -36,8 +36,8 @@ const toPlanStepTexts = (step: ProductPlanStep): PlanStepTexts => {
 };
 
 const toLocalizedText = (
-  texts: PlanStepTexts,
-  textOf: (languageTexts: PlanStepLanguageTexts) => string,
+  texts: PlanTexts,
+  textOf: (languageTexts: PlanLanguageTexts) => string,
 ): LocalizedText =>
   Object.fromEntries(
     Object.entries(texts).flatMap(([languageCode, languageTexts]) => {
@@ -46,16 +46,14 @@ const toLocalizedText = (
     }),
   );
 
-export const toPlanStepFormValue = (step: ProductPlanStep): PlanStepFormValue => ({
+export const toPlanFormValue = (step: ProductPlanStep): PlanFormValue => ({
   icon: step.icon,
   startTime: toTimeOfDay(step.startTime),
   endTime: toTimeOfDay(step.endTime),
-  texts: toPlanStepTexts(step),
+  texts: toPlanTexts(step),
 });
 
-export const toCreatePlanStepRequest = (
-  value: PlanStepFormValue,
-): CreateProductPlanStepRequest => ({
+export const toCreatePlanRequest = (value: PlanFormValue): CreateProductPlanStepRequest => ({
   icon: value.icon,
   startTime: value.startTime || null,
   endTime: value.endTime || null,
@@ -63,6 +61,6 @@ export const toCreatePlanStepRequest = (
   description: toLocalizedText(value.texts, (texts) => texts.description),
 });
 
-export const toUpdatePlanStepRequest = (
-  value: EntityUpdate<PlanStepFormValue>,
-): UpdateProductPlanStepRequest => ({ id: value.id, ...toCreatePlanStepRequest(value) });
+export const toUpdatePlanRequest = (
+  value: EntityUpdate<PlanFormValue>,
+): UpdateProductPlanStepRequest => ({ id: value.id, ...toCreatePlanRequest(value) });

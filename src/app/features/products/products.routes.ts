@@ -27,17 +27,14 @@ const routes: Routes = [
         children: [
           {
             path: '',
-            loadComponent: () =>
-              import('./plan-steps/plan-steps-page/plan-steps-page').then((m) => m.PlanStepsPage),
+            loadComponent: () => import('./plan/plan-page/plan-page').then((m) => m.PlanPage),
           },
           {
             path: 'editor',
             title: 'Editor',
             data: { upQueryParams: backToPlan },
             loadComponent: () =>
-              import('./plan-steps/plan-steps-edit-page/plan-steps-edit-page').then(
-                (m) => m.PlanStepsEditPage,
-              ),
+              import('./plan/plan-edit-page/plan-edit-page').then((m) => m.PlanEditPage),
           },
         ],
       },

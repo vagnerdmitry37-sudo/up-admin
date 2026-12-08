@@ -1,13 +1,13 @@
 import { ProductPlanStep } from '@core/api/models';
 import { TableColumn } from '@shared/data-table/data-table';
-import { planStepIconClass, planStepIconLabel } from './plan-step-icons';
+import { planIconClass, planIconLabel } from './plan-icons';
 
-export const planStepColumns = (defaultLanguageCode: string): TableColumn<ProductPlanStep>[] => [
+export const planColumns = (defaultLanguageCode: string): TableColumn<ProductPlanStep>[] => [
   { header: 'Time', value: (step) => step.time ?? '' },
   {
     header: 'Icon',
-    value: (step) => planStepIconLabel(step.icon),
-    icon: (step) => planStepIconClass(step.icon),
+    value: (step) => planIconLabel(step.icon),
+    icon: (step) => planIconClass(step.icon),
   },
   { header: 'Title', value: (step) => step.title[defaultLanguageCode] ?? '' },
 ];

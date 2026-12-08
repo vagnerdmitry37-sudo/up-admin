@@ -2,7 +2,7 @@ import { OpenngIcons } from '@openng/optimus-ui/api';
 
 const ICON_CLASS_PREFIX = 'pi pi-';
 
-export interface PlanStepIconOption {
+export interface PlanIconOption {
   value: string;
   label: string;
   icon: string;
@@ -13,7 +13,7 @@ const iconLabel = (name: string) => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
-export const planStepIconOptions: PlanStepIconOption[] = Object.values(OpenngIcons)
+export const planIconOptions: PlanIconOption[] = Object.values(OpenngIcons)
   .filter((icon): icon is string => typeof icon === 'string' && icon.startsWith(ICON_CLASS_PREFIX))
   .map((icon) => {
     const name = icon.slice(ICON_CLASS_PREFIX.length);
@@ -21,11 +21,10 @@ export const planStepIconOptions: PlanStepIconOption[] = Object.values(OpenngIco
   })
   .sort((a, b) => a.label.localeCompare(b.label));
 
-export const defaultPlanStepIcon = OpenngIcons.CIRCLE.slice(ICON_CLASS_PREFIX.length);
+export const defaultPlanIcon = OpenngIcons.CIRCLE.slice(ICON_CLASS_PREFIX.length);
 
-const planStepIconOption = (value: string) =>
-  planStepIconOptions.find((option) => option.value === value);
+const planIconOption = (value: string) => planIconOptions.find((option) => option.value === value);
 
-export const planStepIconLabel = (value: string) => planStepIconOption(value)?.label ?? value;
+export const planIconLabel = (value: string) => planIconOption(value)?.label ?? value;
 
-export const planStepIconClass = (value: string) => planStepIconOption(value)?.icon ?? '';
+export const planIconClass = (value: string) => planIconOption(value)?.icon ?? '';
