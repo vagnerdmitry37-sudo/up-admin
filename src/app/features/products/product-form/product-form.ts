@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
-import { registerNavigationAction } from '@shared/actions/navigation-action';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
@@ -211,13 +210,6 @@ export class ProductForm {
   );
 
   constructor() {
-    const productQueryParams = () => {
-      const id = this.product()?.id;
-      return id ? { product: id } : null;
-    };
-    registerNavigationAction('plan', '/products/editor/plan', productQueryParams);
-    registerNavigationAction('schedule', '/products/editor/schedule', productQueryParams);
-
     effect(() => {
       const typeControl = this.form()?.controls.type;
       if (typeControl && this.product()) {

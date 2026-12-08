@@ -32,6 +32,23 @@
       }
     </app-form-section>
 
+    <app-search-field
+      label="Meeting points"
+      [control]="form.controls.meetingPoints"
+      [search]="searchMeetingPoints"
+      [optionLabel]="meetingPointLabel"
+      [multiple]="true"
+      [messages]="meetingPointsMessages()"
+    />
+
+    <app-search-field
+      label="Vehicles"
+      [control]="form.controls.vehicles"
+      [search]="searchVehicles"
+      [optionLabel]="vehicleLabel"
+      [multiple]="true"
+    />
+
     <app-language-texts-section [languages]="languages()">
       <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
         <app-text-field
@@ -80,23 +97,6 @@
         <app-editor-field label="Not included" [control]="texts.controls.notIncluded" />
       </ng-template>
     </app-language-texts-section>
-
-    <app-search-field
-      label="Meeting points"
-      [control]="form.controls.meetingPoints"
-      [search]="searchMeetingPoints"
-      [optionLabel]="meetingPointLabel"
-      [multiple]="true"
-      [messages]="meetingPointsMessages()"
-    />
-
-    <app-search-field
-      label="Vehicles"
-      [control]="form.controls.vehicles"
-      [search]="searchVehicles"
-      [optionLabel]="vehicleLabel"
-      [multiple]="true"
-    />
 
     <app-form-section heading="Images">
       <app-image-upload

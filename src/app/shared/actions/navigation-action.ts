@@ -3,7 +3,7 @@ import { Params, Router } from '@angular/router';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 import { ActionService } from './action.service';
 
-export type NavigationActionName = 'plan' | 'schedule';
+export type NavigationActionName = 'details' | 'plan' | 'schedule';
 
 export const registerNavigationAction = (
   name: NavigationActionName,

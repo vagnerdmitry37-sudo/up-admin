@@ -15,6 +15,11 @@
           <app-back-action [action]="action" />
         }
       }
+      @case ('details') {
+        @if (actions().details; as action) {
+          <app-details-action [action]="action" />
+        }
+      }
       @case ('plan') {
         @if (actions().plan; as action) {
           <app-plan-action [action]="action" />

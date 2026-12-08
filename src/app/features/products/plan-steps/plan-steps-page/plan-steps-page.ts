@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { registerNavigationAction } from '@shared/actions/navigation-action';
 import { EntityPage } from '@shared/entity/entity-page/entity-page';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { planStepColumns } from '../plan-step-columns';
@@ -22,10 +21,4 @@ export class PlanStepsPage {
   protected readonly columns = computed(() =>
     planStepColumns(defaultLanguageCode(this.languages.value()?.items ?? [])),
   );
-
-  constructor() {
-    registerNavigationAction('schedule', '/products/editor/schedule', () =>
-      this.product() ? { product: this.product() } : null,
-    );
-  }
 }

@@ -21,6 +21,7 @@ export interface Actions {
   save?: RunAction | null;
   delete?: RunAction | null;
   back?: RunAction | null;
+  details?: LinkAction | null;
   plan?: LinkAction | null;
   schedule?: LinkAction | null;
 }

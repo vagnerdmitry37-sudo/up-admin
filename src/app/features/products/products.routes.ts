@@ -13,6 +13,7 @@ const routes: Routes = [
   {
     path: 'editor',
     title: 'Editor',
+    loadComponent: () => import('./products-editor/products-editor').then((m) => m.ProductsEditor),
     children: [
       {
         path: '',

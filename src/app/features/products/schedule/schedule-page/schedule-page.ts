@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { ActionService } from '@shared/actions/action.service';
-import { registerNavigationAction } from '@shared/actions/navigation-action';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 import { ScheduleForm } from '../schedule-form/schedule-form';
 import { ScheduleFormValue, toUpdateScheduleRequest } from '../schedule-form-value';
@@ -22,9 +21,6 @@ export class SchedulePage {
   protected readonly schedule = this.scheduleService.schedule(this.product);
 
   constructor() {
-    registerNavigationAction('plan', '/products/editor/plan', () =>
-      this.product() ? { product: this.product() } : null,
-    );
     inject(ActionService).register(() => ({
       save: {
         run: () => this.save(),
