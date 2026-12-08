@@ -1,12 +1,12 @@
 <app-form-section heading="Active period">
   <app-row>
-    <app-date-time-field label="From" [withTime]="false" [control]="form.controls.activeFrom" />
+    <app-date-time-field label="From" [withTime]="false" [control]="form().controls.activeFrom" />
     <app-date-time-field
       label="To"
       placeholder="∞"
       [symbolPlaceholder]="true"
       [withTime]="false"
-      [control]="form.controls.activeTo"
+      [control]="form().controls.activeTo"
       [messages]="{ activePeriodOrder: 'End on or after the start.' }"
     />
   </app-row>

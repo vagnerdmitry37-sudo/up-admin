@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { OverrideValue, Overrides } from '../overrides/overrides';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Overrides } from '../overrides/overrides';
+import { ScheduleFormGroup } from '../schedule-form-value';
 
 @Component({
   selector: 'app-specific-dates-schedule',
@@ -9,5 +10,5 @@ import { OverrideValue, Overrides } from '../overrides/overrides';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SpecificDatesSchedule {
-  departureDates = signal<OverrideValue[]>([]);
+  form = input.required<ScheduleFormGroup>();
 }

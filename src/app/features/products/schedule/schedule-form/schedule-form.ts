@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { Schedule, ScheduleAvailability } from '@core/api/models';
+import { NonNullableFormBuilder } from '@angular/forms';
+import { Schedule } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
-import { SpecificDatesSchedule } from '../specific-dates-schedule/specific-dates-schedule';
 import { Duration } from '../duration/duration';
 import { EveryDaySchedule } from '../every-day-schedule/every-day-schedule';
-import { toScheduleFormValue } from '../schedule-form-value';
+import { scheduleFormGroup, toScheduleFormValue } from '../schedule-form-value';
+import { SpecificDatesSchedule } from '../specific-dates-schedule/specific-dates-schedule';
 import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
 
 @Component({
@@ -27,18 +27,9 @@ import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
 export class ScheduleForm {
   schedule = input<Schedule | null>(null);
 
-  private formBuilder = inject(NonNullableFormBuilder);
-
   availabilities = inject(ReferenceDataService).scheduleAvailabilities;
 
-  form = this.formBuilder.group({
-    availability: this.formBuilder.control<ScheduleAvailability | null>(
-      'Weekdays',
-      Validators.required,
-    ),
-  });
-
-  durationMinutes = signal<number | null>(null);
+  form = scheduleFormGroup(inject(NonNullableFormBuilder));
 
   formValue = computed(() => toScheduleFormValue(this.schedule()));
 

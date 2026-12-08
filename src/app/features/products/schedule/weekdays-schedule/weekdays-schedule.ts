@@ -1,15 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { FormControl, NonNullableFormBuilder } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { Row } from '@shared/row/row';
-import {
-  ActivePeriod,
-  ActivePeriodValue,
-  activePeriodFromSchedule,
-} from '../active-period/active-period';
-import { OverrideValue, Overrides } from '../overrides/overrides';
+import { ActivePeriod } from '../active-period/active-period';
+import { Overrides } from '../overrides/overrides';
+import { ScheduleFormGroup } from '../schedule-form-value';
 
 const DAYS_PER_ROW = 2;
 
@@ -21,8 +17,7 @@ const DAYS_PER_ROW = 2;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeekdaysSchedule {
-  activePeriod = signal<ActivePeriodValue>(activePeriodFromSchedule(null));
-  overrides = signal<OverrideValue[]>([]);
+  form = input.required<ScheduleFormGroup>();
 
   private daysOfWeek = inject(ReferenceDataService).daysOfWeek;
 
@@ -32,17 +27,4 @@ export class WeekdaysSchedule {
       index % DAYS_PER_ROW === 0 ? [days.slice(index, index + DAYS_PER_ROW)] : [],
     );
   });
-
-  private formBuilder = inject(NonNullableFormBuilder);
-
-  departureTimes = this.formBuilder.record<FormControl<string[] | null>>({});
-
-  timesControl = (day: string) => {
-    if (!this.departureTimes.contains(day)) {
-      this.departureTimes.addControl(day, this.formBuilder.control<string[] | null>([]), {
-        emitEvent: false,
-      });
-    }
-    return this.departureTimes.controls[day];
-  };
 }

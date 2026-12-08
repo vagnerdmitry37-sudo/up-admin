@@ -1,14 +1,12 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   DestroyRef,
-  effect,
   inject,
   input,
-  model,
-  untracked,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
 import {
   DateSelectionMode,
@@ -18,6 +16,7 @@ import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-
 import { FormSection } from '@shared/form-section/form-section';
 import { Row } from '@shared/row/row';
 import { formatISO, parseISO } from 'date-fns';
+import { startWith, switchMap } from 'rxjs';
 import { toTimeOfDay } from '../time-options';
 
 export interface OverrideValue {
@@ -64,13 +63,15 @@ const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
 export class Overrides {
   heading = input('Override');
 
-  value = model<OverrideValue[]>([]);
+  control = input.required<FormControl<OverrideValue[]>>();
 
   selectionModes = SELECTION_MODES;
 
   private formBuilder = inject(NonNullableFormBuilder);
 
   private destroyRef = inject(DestroyRef);
+
+  private changeDetector = inject(ChangeDetectorRef);
 
   private row = (dates: Date[] | null = null, departureTimes: string[] = []): OverrideRow => {
     const row = this.formBuilder.group({
@@ -99,27 +100,35 @@ export class Overrides {
   private currentValue = () => this.rows.controls.flatMap(toValue);
 
   constructor() {
-    effect(() => {
-      const value = this.value();
-      untracked(() => {
+    toObservable(this.control)
+      .pipe(
+        switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
+        takeUntilDestroyed(),
+      )
+      .subscribe((value) => {
         if (!isSameOverrides(value, this.currentValue())) {
-          this.rows.clear({ emitEvent: false });
-          value.forEach(({ from, to, departureTimes }) =>
-            this.rows.push(
-              this.row([parseISO(from), parseISO(to)], departureTimes.map(toTimeOfDay)),
-              { emitEvent: false },
-            ),
-          );
-          this.rows.push(this.row(), { emitEvent: false });
-          this.rows.updateValueAndValidity();
+          this.showOverrides(value);
         }
       });
-    });
 
     this.rows.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
       this.keepOneEmptyRowLast();
-      this.value.set(this.currentValue());
+      const value = this.currentValue();
+      if (!isSameOverrides(value, this.control().value)) {
+        this.control().setValue(value);
+      }
     });
+  }
+
+  private showOverrides(value: OverrideValue[]): void {
+    this.rows.clear({ emitEvent: false });
+    value.forEach(({ from, to, departureTimes }) =>
+      this.rows.push(this.row([parseISO(from), parseISO(to)], departureTimes.map(toTimeOfDay)), {
+        emitEvent: false,
+      }),
+    );
+    this.rows.push(this.row(), { emitEvent: false });
+    this.changeDetector.markForCheck();
   }
 
   private keepOneEmptyRowLast(): void {

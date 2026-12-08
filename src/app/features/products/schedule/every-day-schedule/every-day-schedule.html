@@ -1,6 +1,10 @@
-<app-active-period [(value)]="activePeriod" />
+<app-active-period [form]="form().controls.activePeriod" />
 <app-form-section heading="Departure times">
-  <app-multi-time-field label="Every day" placeholder="No fixed start" [control]="departureTimes" />
+  <app-multi-time-field
+    label="Every day"
+    placeholder="No fixed start"
+    [control]="form().controls.dailyDepartureTimes"
+  />
 </app-form-section>
 
-<app-overrides [(value)]="overrides" />
+<app-overrides [control]="form().controls.overrides" />

@@ -1,4 +1,4 @@
-<app-active-period [(value)]="activePeriod" />
+<app-active-period [form]="form().controls.activePeriod" />
 <app-form-section heading="Departure times">
   @for (days of dayPairs(); track $index) {
     <app-row columns="repeat(2, minmax(0, 1fr))">
@@ -6,11 +6,11 @@
         <app-multi-time-field
           [label]="day.label"
           placeholder="Doesn't run"
-          [control]="timesControl(day.value)"
+          [control]="form().controls.weekdayDepartureTimes.controls[day.value]"
         />
       }
     </app-row>
   }
 </app-form-section>
 
-<app-overrides [(value)]="overrides" />
+<app-overrides [control]="form().controls.overrides" />

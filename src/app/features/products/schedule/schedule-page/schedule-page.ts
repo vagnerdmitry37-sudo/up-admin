@@ -37,7 +37,7 @@ export class SchedulePage {
     }
     const saved = await this.scheduleService.save(
       this.product(),
-      toUpdateScheduleRequest(value.availability),
+      toUpdateScheduleRequest({ ...value, availability: value.availability }),
     );
     this.schedule.set(saved);
   }

@@ -6,17 +6,17 @@
     [messages]="{ required: 'Select when it runs.' }"
   />
 
-  <app-duration [(value)]="durationMinutes" />
+  <app-duration [control]="form.controls.durationMinutes" />
 
   @switch (availability()) {
     @case ('EveryDay') {
-      <app-every-day-schedule />
+      <app-every-day-schedule [form]="form" />
     }
     @case ('Weekdays') {
-      <app-weekdays-schedule />
+      <app-weekdays-schedule [form]="form" />
     }
     @case ('Dates') {
-      <app-specific-dates-schedule />
+      <app-specific-dates-schedule [form]="form" />
     }
   }
 </app-entity-form>
