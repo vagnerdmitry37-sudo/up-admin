@@ -6,6 +6,8 @@
     [messages]="{ required: 'Select when it runs.' }"
   />
 
+  <app-duration [(value)]="durationMinutes" />
+
   @switch (availability()) {
     @case ('EveryDay') {
       <app-every-day-schedule />

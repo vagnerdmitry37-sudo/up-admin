@@ -1,2 +1,6 @@
-<app-duration [(value)]="durationMinutes" />
 <app-active-period [(value)]="activePeriod" />
+<app-form-section heading="Departure times">
+  <app-multi-time-field label="Every day" placeholder="No fixed start" [control]="departureTimes" />
+</app-form-section>
+
+<app-overrides [(value)]="overrides" />

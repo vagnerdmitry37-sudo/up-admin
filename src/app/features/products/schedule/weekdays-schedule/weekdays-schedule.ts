@@ -9,20 +9,18 @@ import {
   ActivePeriodValue,
   activePeriodFromSchedule,
 } from '../active-period/active-period';
-import { Duration } from '../duration/duration';
 import { OverrideValue, Overrides } from '../overrides/overrides';
 
 const DAYS_PER_ROW = 2;
 
 @Component({
   selector: 'app-weekdays-schedule',
-  imports: [MultiTimeField, ActivePeriod, Duration, Overrides, FormSection, Row],
+  imports: [MultiTimeField, ActivePeriod, Overrides, FormSection, Row],
   templateUrl: './weekdays-schedule.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WeekdaysSchedule {
-  durationMinutes = signal<number | null>(null);
   activePeriod = signal<ActivePeriodValue>(activePeriodFromSchedule(null));
   overrides = signal<OverrideValue[]>([]);
 

@@ -11,7 +11,7 @@
       />
       <app-multi-time-field
         label="Departure times"
-        [placeholder]="hasDates(row) ? 'No departures – cancelled' : undefined"
+        [placeholder]="hasDates(row) ? 'Doesn\'t run on these dates' : undefined"
         [control]="row.controls.departureTimes"
       />
     </app-row>

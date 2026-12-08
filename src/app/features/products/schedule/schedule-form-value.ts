@@ -5,7 +5,7 @@ export interface ScheduleFormValue {
 }
 
 export const toScheduleFormValue = (schedule: Schedule | null): ScheduleFormValue => ({
-  availability: schedule?.availability ?? null,
+  availability: schedule?.availability ?? 'Weekdays',
 });
 
 export const toUpdateScheduleRequest = (
