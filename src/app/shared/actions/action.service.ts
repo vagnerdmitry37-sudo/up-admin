@@ -28,7 +28,7 @@ export interface Actions {
 
 export type ActionName = keyof Actions;
 
-export type ActionLayer = () => Actions;
+export type ActionLayer = () => Actions | undefined;
 
 const withoutHiddenActions = (actions: Actions): Actions =>
   Object.fromEntries(

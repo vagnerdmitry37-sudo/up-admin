@@ -1,9 +1,7 @@
 import { Routes } from '@angular/router';
 import { UpQueryParams } from '@core/back-action';
 
-const backToProduct: UpQueryParams = ({ product }) => ({ id: product });
-
-const backToPlan: UpQueryParams = ({ product }) => ({ product });
+const keepProduct: UpQueryParams = ({ productId }) => ({ productId });
 
 const routes: Routes = [
   {
@@ -23,7 +21,7 @@ const routes: Routes = [
       {
         path: 'plan',
         title: 'Plan',
-        data: { entity: 'plan-step', upQueryParams: backToProduct },
+        data: { entity: 'plan-step', upQueryParams: keepProduct },
         children: [
           {
             path: '',
@@ -32,7 +30,7 @@ const routes: Routes = [
           {
             path: 'editor',
             title: 'Editor',
-            data: { upQueryParams: backToPlan },
+            data: { upQueryParams: keepProduct },
             loadComponent: () =>
               import('./plan/plan-edit-page/plan-edit-page').then((m) => m.PlanEditPage),
           },
@@ -41,7 +39,7 @@ const routes: Routes = [
       {
         path: 'schedule',
         title: 'Schedule',
-        data: { upQueryParams: backToProduct },
+        data: { upQueryParams: keepProduct },
         loadComponent: () =>
           import('./schedule/schedule-page/schedule-page').then((m) => m.SchedulePage),
       },

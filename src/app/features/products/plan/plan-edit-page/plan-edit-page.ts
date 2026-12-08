@@ -12,10 +12,10 @@ import { PlanService } from '../plan.service';
 export class PlanEditPage {
   readonly id = input<string>();
   readonly copy = input<string>();
-  readonly product = input<string>('');
+  readonly productId = input<string>('');
 
   private readonly planService = inject(PlanService);
 
-  protected readonly stepsApi = computed(() => this.planService.forProduct(this.product()));
+  protected readonly stepsApi = computed(() => this.planService.forProduct(this.productId()));
   protected readonly languages = this.planService.languages();
 }

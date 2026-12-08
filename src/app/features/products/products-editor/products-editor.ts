@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Params, RouterOutlet } from '@angular/router';
-import { registerNavigationAction } from '@shared/actions/navigation-action';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
+import { ActionService } from '@shared/actions/action.service';
 
 @Component({
   selector: 'app-products-editor',
@@ -11,34 +10,30 @@ import { registerNavigationAction } from '@shared/actions/navigation-action';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductsEditor {
-  private queryParams = toSignal(inject(ActivatedRoute).queryParams, {
-    initialValue: {} as Params,
-  });
+  productId = input<string>();
 
-  private productId = computed<string | undefined>(() => {
-    const { id, product } = this.queryParams();
-    return product ?? id;
-  });
+  private router = inject(Router);
 
   constructor() {
-    const withProduct = (queryParams: (productId: string) => Params) => () => {
+    inject(ActionService).register(() => {
       const productId = this.productId();
-      return productId ? queryParams(productId) : null;
-    };
-    registerNavigationAction(
-      'details',
-      '/products/editor',
-      withProduct((id) => ({ id })),
-    );
-    registerNavigationAction(
-      'plan',
-      '/products/editor/plan',
-      withProduct((product) => ({ product })),
-    );
-    registerNavigationAction(
-      'schedule',
-      '/products/editor/schedule',
-      withProduct((product) => ({ product })),
-    );
+      if (!productId) return;
+      return {
+        details: {
+          link: () =>
+            this.router.createUrlTree(['/products/editor'], { queryParams: { productId } }),
+        },
+        plan: {
+          link: () =>
+            this.router.createUrlTree(['/products/editor/plan'], { queryParams: { productId } }),
+        },
+        schedule: {
+          link: () =>
+            this.router.createUrlTree(['/products/editor/schedule'], {
+              queryParams: { productId },
+            }),
+        },
+      };
+    });
   }
 }

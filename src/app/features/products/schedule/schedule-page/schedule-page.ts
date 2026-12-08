@@ -13,12 +13,12 @@ import { ScheduleService } from '../schedule.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchedulePage {
-  readonly product = input<string>('');
+  readonly productId = input<string>('');
 
   private readonly scheduleService = inject(ScheduleService);
   private readonly entityDrafts = inject(EntityDrafts);
 
-  protected readonly schedule = this.scheduleService.schedule(this.product);
+  protected readonly schedule = this.scheduleService.schedule(this.productId);
 
   constructor() {
     inject(ActionService).register(() => ({
@@ -36,7 +36,7 @@ export class SchedulePage {
       return;
     }
     const saved = await this.scheduleService.save(
-      this.product(),
+      this.productId(),
       toUpdateScheduleRequest({ ...value, availability: value.availability }),
     );
     this.schedule.set(saved);
