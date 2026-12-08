@@ -171,26 +171,6 @@ export const NoirPreset = definePreset(Aura, {
         }
       `,
     },
-    selectbutton: {
-      css: `
-        .p-selectbutton.app-selectbutton-wrap {
-          display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-          gap: 0.5rem;
-        }
-        .p-selectbutton.app-selectbutton-wrap .p-togglebutton {
-          border-width: 1px;
-          border-radius: var(--p-selectbutton-border-radius);
-        }
-        .p-selectbutton.app-selectbutton-wrap.p-invalid,
-        .p-selectbutton.app-selectbutton-wrap.ng-invalid.ng-dirty {
-          outline: none;
-        }
-        .p-selectbutton.app-selectbutton-wrap.p-invalid .p-togglebutton {
-          border-color: var(--p-selectbutton-invalid-border-color);
-        }
-      `,
-    },
     select: {
       css: `
         .p-select-label {
