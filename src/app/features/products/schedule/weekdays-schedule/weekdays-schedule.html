@@ -2,8 +2,12 @@
 <app-active-period [(value)]="activePeriod" />
 <app-form-section heading="Departure days">
   <app-weekday-picker [(value)]="days" />
-  @for (day of selectedDays(); track day.value) {
-    <app-multi-time-field [label]="day.label" [control]="timesControl(day.value)" />
+  @if (selectedDays().length > 0) {
+    <app-row>
+      @for (day of selectedDays(); track day.value) {
+        <app-multi-time-field [label]="day.label" [control]="timesControl(day.value)" />
+      }
+    </app-row>
   }
 </app-form-section>
 

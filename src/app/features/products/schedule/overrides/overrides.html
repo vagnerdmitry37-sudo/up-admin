@@ -1,18 +1,11 @@
 @for (row of rows.controls; track row) {
   <app-form-section heading="Override">
-    <p-selectbutton
-      [formControl]="row.controls.mode"
-      [options]="modes"
-      optionLabel="label"
-      optionValue="value"
-      [allowEmpty]="false"
-      aria-label="Selection"
-    />
     <app-date-time-field
       label="Dates"
       [withTime]="false"
-      [range]="row.controls.mode.value === 'range'"
-      [multiple]="row.controls.mode.value === 'dates'"
+      [selectionModes]="selectionModes"
+      [selectionMode]="row.controls.mode.value"
+      (selectionModeChange)="row.controls.mode.setValue($event)"
       [control]="row.controls.dates"
     />
     @if (hasDates(row)) {

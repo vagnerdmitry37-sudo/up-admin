@@ -1,21 +1,17 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   effect,
   inject,
   model,
   untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
 import {
-  FormControl,
-  FormGroup,
-  NonNullableFormBuilder,
-  ReactiveFormsModule,
-} from '@angular/forms';
-import { SelectButton } from '@openng/optimus-ui/selectbutton';
-import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
+  DateSelectionMode,
+  DateTimeField,
+} from '@shared/form-fields/date-time-field/date-time-field';
 import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { formatISO, parseISO } from 'date-fns';
@@ -27,18 +23,13 @@ export interface OverrideValue {
   departureTimes: string[];
 }
 
-type OverrideMode = 'range' | 'dates';
-
 type OverrideRow = FormGroup<{
-  mode: FormControl<OverrideMode>;
+  mode: FormControl<DateSelectionMode>;
   dates: FormControl<(Date | null)[] | null>;
   departureTimes: FormControl<string[] | null>;
 }>;
 
-const MODES: { label: string; value: OverrideMode }[] = [
-  { label: 'Range', value: 'range' },
-  { label: 'Dates', value: 'dates' },
-];
+const SELECTION_MODES: DateSelectionMode[] = ['range', 'multiple'];
 
 const toIsoDate = (date: Date) => formatISO(date, { representation: 'date' });
 
@@ -49,8 +40,8 @@ const isEmpty = (row: OverrideRow) => pickedDates(row).length === 0;
 
 const toValue = (row: OverrideRow): OverrideValue[] => {
   const dates = pickedDates(row);
-  const departureTimes = [...(row.controls.departureTimes.value ?? [])].sort();
-  if (row.controls.mode.value === 'dates') {
+  const departureTimes = row.controls.departureTimes.value ?? [];
+  if (row.controls.mode.value === 'multiple') {
     return dates.map((date) => ({ from: toIsoDate(date), to: toIsoDate(date), departureTimes }));
   }
   const [from, to = from] = dates;
@@ -62,7 +53,7 @@ const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
 
 @Component({
   selector: 'app-overrides',
-  imports: [ReactiveFormsModule, SelectButton, DateTimeField, FormSection, MultiTimeField],
+  imports: [DateTimeField, FormSection, MultiTimeField],
   templateUrl: './overrides.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,22 +61,16 @@ const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
 export class Overrides {
   value = model<OverrideValue[]>([]);
 
-  modes = MODES;
+  selectionModes = SELECTION_MODES;
 
   private formBuilder = inject(NonNullableFormBuilder);
-  private destroyRef = inject(DestroyRef);
 
-  private row = (dates: Date[] | null = null, departureTimes: string[] = []): OverrideRow => {
-    const row = this.formBuilder.group({
-      mode: this.formBuilder.control<OverrideMode>('range'),
+  private row = (dates: Date[] | null = null, departureTimes: string[] = []): OverrideRow =>
+    this.formBuilder.group({
+      mode: this.formBuilder.control<DateSelectionMode>('range'),
       dates: this.formBuilder.control<(Date | null)[] | null>(dates),
       departureTimes: this.formBuilder.control<string[] | null>(departureTimes),
     });
-    row.controls.mode.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => row.controls.dates.setValue(null));
-    return row;
-  };
 
   rows = this.formBuilder.array<OverrideRow>([this.row()]);
 

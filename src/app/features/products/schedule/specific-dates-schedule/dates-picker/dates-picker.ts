@@ -14,7 +14,7 @@ import { formatISO, parseISO } from 'date-fns';
 
 const toIsoDate = (date: Date) => formatISO(date, { representation: 'date' });
 
-const toIsoDates = (dates: Date[] | null) => [...new Set((dates ?? []).map(toIsoDate))].sort();
+const toIsoDates = (dates: Date[] | null) => (dates ?? []).map(toIsoDate);
 
 const isSameDates = (first: string[], second: string[]) =>
   first.length === second.length && first.every((date, index) => date === second[index]);
@@ -40,7 +40,7 @@ export class DatesPicker {
 
   constructor() {
     effect(() => {
-      const dates = [...this.value()].sort();
+      const dates = this.value();
       untracked(() => {
         if (!isSameDates(dates, toIsoDates(this.control.value))) {
           this.control.setValue(dates.map((date) => parseISO(date)));

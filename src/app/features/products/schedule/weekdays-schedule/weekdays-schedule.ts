@@ -12,10 +12,11 @@ import {
 import { Duration } from '../duration/duration';
 import { OverrideValue, Overrides } from '../overrides/overrides';
 import { WeekdayPicker } from './weekday-picker/weekday-picker';
+import { Row } from '@shared/row/row';
 
 @Component({
   selector: 'app-weekdays-schedule',
-  imports: [MultiTimeField, ActivePeriod, Duration, Overrides, FormSection, WeekdayPicker],
+  imports: [MultiTimeField, ActivePeriod, Duration, Overrides, FormSection, WeekdayPicker, Row],
   templateUrl: './weekdays-schedule.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -3,7 +3,7 @@
     [inputId]="field.inputId"
     [formControl]="field.control()"
     [showTime]="withTime()"
-    [selectionMode]="range() ? 'range' : multiple() ? 'multiple' : 'single'"
+    [selectionMode]="selectionMode()"
     [placeholder]="placeholder()"
     [inputStyleClass]="symbolPlaceholder() ? 'app-symbol-placeholder' : undefined"
     [minDate]="minDate()"
@@ -16,5 +16,20 @@
     appendTo="body"
     fluid
     [invalid]="field.invalid()"
-  />
+  >
+    @if (selectionModeOptions().length > 1) {
+      <ng-template #header>
+        <p-selectbutton
+          [ngModel]="selectionMode()"
+          (ngModelChange)="changeSelectionMode($event)"
+          [options]="selectionModeOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [allowEmpty]="false"
+          fluid
+          aria-label="Selection"
+        />
+      </ng-template>
+    }
+  </p-datepicker>
 </app-field-frame>
