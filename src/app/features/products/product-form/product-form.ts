@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { registerNavigationAction } from '@shared/actions/navigation-action';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
@@ -25,8 +26,6 @@ import { defaultLanguageCode } from '@shared/language-texts-section/language-opt
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { of, startWith, switchMap } from 'rxjs';
-import { registerScheduleActions } from '../schedule/schedule-actions';
-import { registerPlanActions } from '../plan-steps/plan-actions';
 import {
   MeetingPointOption,
   ProductFormValue,
@@ -212,8 +211,12 @@ export class ProductForm {
   );
 
   constructor() {
-    registerPlanActions(() => this.product()?.id);
-    registerScheduleActions(() => this.product()?.id);
+    const productQueryParams = () => {
+      const id = this.product()?.id;
+      return id ? { product: id } : null;
+    };
+    registerNavigationAction('plan', '/products/editor/plan', productQueryParams);
+    registerNavigationAction('schedule', '/products/editor/schedule', productQueryParams);
 
     effect(() => {
       const typeControl = this.form()?.controls.type;
