@@ -1,5 +1,5 @@
 @for (row of rows.controls; track row) {
-  <app-form-section heading="Override">
+  <app-form-section [heading]="heading()">
     <app-row>
       <app-date-time-field
         label="Dates"

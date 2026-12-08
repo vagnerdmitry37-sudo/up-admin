@@ -4,6 +4,7 @@ import {
   DestroyRef,
   effect,
   inject,
+  input,
   model,
   untracked,
 } from '@angular/core';
@@ -61,6 +62,8 @@ const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overrides {
+  heading = input('Override');
+
   value = model<OverrideValue[]>([]);
 
   selectionModes = SELECTION_MODES;

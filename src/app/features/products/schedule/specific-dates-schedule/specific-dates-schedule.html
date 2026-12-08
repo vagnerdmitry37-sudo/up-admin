@@ -1,12 +1,2 @@
 <app-duration [(value)]="durationMinutes" />
-<app-form-section heading="Departure dates">
-  <app-dates-picker [(value)]="dates" />
-</app-form-section>
-
-@for (date of selectedDates(); track date.value) {
-  <app-form-section [heading]="date.heading">
-    <app-multi-time-field label="Departure times" [control]="timesControl(date.value)" />
-  </app-form-section>
-}
-
-<app-overrides [(value)]="overrides" />
+<app-overrides heading="Departure dates" [(value)]="departureDates" />

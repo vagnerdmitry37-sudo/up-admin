@@ -17,6 +17,5 @@ export const toUpdateScheduleRequest = (
   durationMinutes: null,
   dailyDepartureTimes: [],
   weekdayDepartures: [],
-  dateDepartures: [],
   overrides: [],
 });

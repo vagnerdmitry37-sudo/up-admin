@@ -5014,18 +5014,6 @@ export interface components {
       value: components['schemas']['ScheduleAvailability'];
       label: string;
     };
-    ScheduleDateDepartureRequest: {
-      /** Format: date */
-      date: string;
-      /** Format: time */
-      departureTime: null | string;
-    };
-    ScheduleDateDepartureResponse: {
-      /** Format: date */
-      date: string;
-      /** Format: time */
-      departureTime: null | string;
-    };
     ScheduleOverrideRequest: {
       /** Format: date */
       from: string;
@@ -5050,7 +5038,6 @@ export interface components {
       durationMinutes: null | number;
       dailyDepartureTimes: string[];
       weekdayDepartures: components['schemas']['ScheduleWeekdayDepartureResponse'][];
-      dateDepartures: components['schemas']['ScheduleDateDepartureResponse'][];
       overrides: components['schemas']['ScheduleOverrideResponse'][];
     };
     ScheduleWeekdayDepartureRequest: {
@@ -5193,7 +5180,6 @@ export interface components {
       durationMinutes: null | number;
       dailyDepartureTimes: string[];
       weekdayDepartures: components['schemas']['ScheduleWeekdayDepartureRequest'][];
-      dateDepartures: components['schemas']['ScheduleDateDepartureRequest'][];
       overrides: components['schemas']['ScheduleOverrideRequest'][];
     };
     UpdateUserSettingsRequest: {
