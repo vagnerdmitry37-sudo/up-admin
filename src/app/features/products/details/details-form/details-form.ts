@@ -27,12 +27,12 @@ import { LanguageTextsSection } from '@shared/language-texts-section/language-te
 import { of, startWith, switchMap } from 'rxjs';
 import {
   MeetingPointOption,
-  ProductFormValue,
+  DetailsFormValue,
   VehicleOption,
-  toProductFormValue,
-} from '../product-form-value';
+  toDetailsFormValue,
+} from '../details-form-value';
 import { maxMeetingPoints, pricingTypeLabel } from '../product-types';
-import { ProductsService } from '../products.service';
+import { DetailsService } from '../details.service';
 
 type LanguageTextsGroup = FormGroup<{
   name: FormControl<string>;
@@ -117,7 +117,7 @@ const limitsMeetingPoints =
   };
 
 @Component({
-  selector: 'app-product-form',
+  selector: 'app-details-form',
   imports: [
     NumberField,
     SearchField,
@@ -132,10 +132,10 @@ const limitsMeetingPoints =
     LanguageTexts,
     LanguageTextsSection,
   ],
-  templateUrl: './product-form.html',
+  templateUrl: './details-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ProductForm {
+export class DetailsForm {
   readonly product = input<ProductDetails>();
   readonly copyOf = input<ProductDetails>();
   readonly currencies = input<Currency[]>();
@@ -153,12 +153,12 @@ export class ProductForm {
   });
   protected readonly formValue = computed(() => {
     const product = this.product();
-    return product ? toProductFormValue(product, this.defaultLanguageCode()) : undefined;
+    return product ? toDetailsFormValue(product, this.defaultLanguageCode()) : undefined;
   });
-  protected readonly copyValue = computed((): ProductFormValue | undefined => {
+  protected readonly copyValue = computed((): DetailsFormValue | undefined => {
     const copyOf = this.copyOf();
     return copyOf
-      ? { ...toProductFormValue(copyOf, this.defaultLanguageCode()), status: NEW_PRODUCT_STATUS }
+      ? { ...toDetailsFormValue(copyOf, this.defaultLanguageCode()), status: NEW_PRODUCT_STATUS }
       : undefined;
   });
 
@@ -192,11 +192,11 @@ export class ProductForm {
   }));
   protected readonly meetingPointLabel = (meetingPoint: MeetingPointOption) => meetingPoint.name;
 
-  private readonly productsService = inject(ProductsService);
-  protected readonly imageWriter = this.productsService.imageWriter;
-  protected readonly searchMeetingPoints = this.productsService.searchMeetingPoints;
+  private readonly detailsService = inject(DetailsService);
+  protected readonly imageWriter = this.detailsService.imageWriter;
+  protected readonly searchMeetingPoints = this.detailsService.searchMeetingPoints;
   protected readonly vehicleLabel = (vehicle: VehicleOption) => vehicle.name;
-  protected readonly searchVehicles = this.productsService.searchVehicles;
+  protected readonly searchVehicles = this.detailsService.searchVehicles;
 
   protected readonly priceLabel = (currency: Currency) =>
     `${currency.code} ${currency.symbol}${currency.isBase ? ' (base)' : ''}`;

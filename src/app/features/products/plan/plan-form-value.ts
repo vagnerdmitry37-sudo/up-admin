@@ -4,7 +4,7 @@ import {
   UpdateProductPlanStepRequest,
 } from '@core/api/models';
 import { EntityUpdate } from '@core/entity-api';
-import { toTimeOfDay } from '../time-of-day';
+import { toTimeOfDay } from '@shared/form-fields/time-of-day';
 
 type LocalizedText = Record<string, string>;
 
@@ -48,8 +48,8 @@ const toLocalizedText = (
 
 export const toPlanFormValue = (step: ProductPlanStep): PlanFormValue => ({
   icon: step.icon,
-  startTime: toTimeOfDay(step.startTime),
-  endTime: toTimeOfDay(step.endTime),
+  startTime: step.startTime ? toTimeOfDay(step.startTime) : null,
+  endTime: step.endTime ? toTimeOfDay(step.endTime) : null,
   texts: toPlanTexts(step),
 });
 

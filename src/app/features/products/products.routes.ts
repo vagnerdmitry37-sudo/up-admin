@@ -18,7 +18,7 @@ const routes: Routes = [
       {
         path: '',
         loadComponent: () =>
-          import('./products-edit-page/products-edit-page').then((m) => m.ProductsEditPage),
+          import('./details/details-page/details-page').then((m) => m.DetailsPage),
       },
       {
         path: 'plan',

@@ -4,7 +4,7 @@ track unsaved tabs
 
 currency management
 
-
+add pricing strategy
 
 Suggestions:
 

@@ -4,7 +4,7 @@ import { format, parseISO, startOfToday } from 'date-fns';
 import { ActivePeriodDates, activePeriodGroup } from './active-period/active-period';
 import { DURATION_VALIDATORS } from './duration/duration';
 import { OverrideValue } from './overrides/overrides';
-import { toTimeOfDay } from './time-options';
+import { toApiTime, toTimeOfDay } from '@shared/form-fields/time-of-day';
 
 export const DAYS_OF_WEEK: DayOfWeek[] = [
   'Sunday',
@@ -46,8 +46,6 @@ export type ScheduleFormGroup = ReturnType<typeof scheduleFormGroup>;
 const toDate = (isoDate: string | null) => (isoDate ? parseISO(isoDate) : null);
 
 const toIsoDate = (date: Date | null) => (date ? format(date, 'yyyy-MM-dd') : null);
-
-const toApiTime = (timeOfDay: string) => `${timeOfDay}:00`;
 
 const toWeekdayDepartureTimes = (schedule: Schedule | null): WeekdayDepartureTimes =>
   Object.fromEntries(

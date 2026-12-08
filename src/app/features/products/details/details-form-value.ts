@@ -39,7 +39,7 @@ export interface VehicleOption {
   name: string;
 }
 
-export interface ProductFormValue {
+export interface DetailsFormValue {
   type: ProductType | null;
   status: ProductStatus;
   texts: ProductTexts;
@@ -49,7 +49,7 @@ export interface ProductFormValue {
   images: readonly GalleryImage[];
 }
 
-export interface CompleteProductFormValue extends ProductFormValue {
+export interface CompleteDetailsFormValue extends DetailsFormValue {
   type: ProductType;
 }
 
@@ -116,10 +116,10 @@ const toVehicleOption = (vehicle: VehicleDetails, languageCode: string): Vehicle
   name: vehicle.name[languageCode] ?? Object.values(vehicle.name)[0] ?? '',
 });
 
-export const toProductFormValue = (
+export const toDetailsFormValue = (
   product: ProductDetails,
   defaultLanguageCode: string,
-): ProductFormValue => ({
+): DetailsFormValue => ({
   type: product.type,
   status: product.status,
   texts: toProductTexts(product),
@@ -131,7 +131,7 @@ export const toProductFormValue = (
   images: [],
 });
 
-export const toCreateProductRequest = (value: CompleteProductFormValue): CreateProductRequest => ({
+export const toCreateProductRequest = (value: CompleteDetailsFormValue): CreateProductRequest => ({
   type: value.type,
   status: value.status,
   name: toLocalizedText(value.texts, (texts) => texts.name),
@@ -148,5 +148,5 @@ export const toCreateProductRequest = (value: CompleteProductFormValue): CreateP
 });
 
 export const toUpdateProductRequest = (
-  value: EntityUpdate<CompleteProductFormValue>,
+  value: EntityUpdate<CompleteDetailsFormValue>,
 ): UpdateProductRequest => ({ id: value.id, ...toCreateProductRequest(value) });

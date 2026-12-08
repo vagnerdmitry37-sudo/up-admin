@@ -17,7 +17,7 @@ import { FormSection } from '@shared/form-section/form-section';
 import { Row } from '@shared/row/row';
 import { formatISO, parseISO } from 'date-fns';
 import { startWith, switchMap } from 'rxjs';
-import { toTimeOfDay } from '../time-options';
+import { toTimeOfDay } from '@shared/form-fields/time-of-day';
 
 export interface OverrideValue {
   from: string;
