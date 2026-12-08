@@ -8,27 +8,10 @@
   (pressed)="toggle()"
 >
   <ng-template #item let-slot>
-    @switch (slot.name) {
-      @case ('create') {
-        @if (actions().create; as action) {
-          <app-create-action [action]="action" />
-        }
-      }
-      @case ('edit') {
-        @if (actions().edit; as action) {
-          <app-edit-action [action]="action" />
-        }
-      }
-      @case ('delete') {
-        @if (actions().delete; as action) {
-          <app-delete-action [action]="action" />
-        }
-      }
-      @case ('save') {
-        @if (actions().save; as action) {
-          <app-save-action [action]="action" />
-        }
-      }
+    @if (confirmedAction(slot); as action) {
+      <app-confirmed-action [label]="slot.label" [icon]="slot.icon" [action]="action" />
+    } @else if (immediateAction(slot); as action) {
+      <app-immediate-action [label]="slot.label" [icon]="slot.icon" [action]="action" />
     }
   </ng-template>
 </app-speed-menu>

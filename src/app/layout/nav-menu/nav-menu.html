@@ -9,27 +9,8 @@
   (pressed)="menu.toggle($event)"
 >
   <ng-template #item let-slot>
-    @switch (slot.name) {
-      @case ('back') {
-        @if (actions().back; as action) {
-          <app-back-action [action]="action" />
-        }
-      }
-      @case ('details') {
-        @if (actions().details; as action) {
-          <app-details-action [action]="action" />
-        }
-      }
-      @case ('plan') {
-        @if (actions().plan; as action) {
-          <app-plan-action [action]="action" />
-        }
-      }
-      @case ('schedule') {
-        @if (actions().schedule; as action) {
-          <app-schedule-action [action]="action" />
-        }
-      }
+    @if (immediateAction(slot); as action) {
+      <app-immediate-action [label]="slot.label" [icon]="slot.icon" [action]="action" />
     }
   </ng-template>
 </app-speed-menu>

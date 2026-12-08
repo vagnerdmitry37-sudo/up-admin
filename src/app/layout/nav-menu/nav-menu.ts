@@ -10,11 +10,9 @@ import {
 import { MenuItem, OpenngIcons } from '@openng/optimus-ui/api';
 import { Menu } from '@openng/optimus-ui/menu';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
-import { BackAction } from '@shared/actions/back-action/back-action';
-import { DetailsAction } from '@shared/actions/details-action/details-action';
-import { PlanAction } from '@shared/actions/plan-action/plan-action';
-import { ScheduleAction } from '@shared/actions/schedule-action/schedule-action';
-import { ActionName, ActionService } from '@shared/actions/action.service';
+import { ActionService } from '@shared/actions/action.service';
+import { ActionSlot, immediateActionOf } from '@shared/actions/action-slot';
+import { ImmediateAction } from '@shared/actions/immediate-action/immediate-action';
 import { Router } from '@angular/router';
 import { RequestTracker } from '@core/request-tracker/request-tracker';
 import { ENTITY_NAMES, RequestOperation } from '@core/request-tracker/tracked-request';
@@ -23,13 +21,9 @@ import { currentItem } from './current-item';
 
 const PAGE_DATA_OPERATIONS: readonly RequestOperation[] = ['list', 'get'];
 
-interface ActionSlot extends MenuItem {
-  name: ActionName;
-}
-
 @Component({
   selector: 'app-nav-menu',
-  imports: [SpeedMenu, Menu, BackAction, DetailsAction, PlanAction, ScheduleAction],
+  imports: [SpeedMenu, Menu, ImmediateAction],
   templateUrl: './nav-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -60,11 +54,13 @@ export class NavMenu {
   protected readonly menuMotion = { onBeforeLeave: () => this.open.set(false) };
 
   protected readonly slots: ActionSlot[] = [
-    { name: 'back' },
-    { name: 'details' },
-    { name: 'plan' },
-    { name: 'schedule' },
+    { name: 'back', label: 'Back', icon: OpenngIcons.ARROW_LEFT },
+    { name: 'details', label: 'Details', icon: OpenngIcons.FILE_EDIT },
+    { name: 'plan', label: 'Plan', icon: OpenngIcons.LIST },
+    { name: 'schedule', label: 'Schedule', icon: OpenngIcons.CALENDAR_CLOCK },
   ];
+
+  immediateAction = (slot: ActionSlot) => immediateActionOf(this.actions(), slot);
 
   protected readonly items: MenuItem[] = navItems(this.router).map((item) => ({
     ...item,

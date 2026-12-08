@@ -1,19 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { MenuItem, OpenngIcons } from '@openng/optimus-ui/api';
+import { OpenngIcons } from '@openng/optimus-ui/api';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
-import { CreateAction } from '@shared/actions/create-action/create-action';
-import { EditAction } from '@shared/actions/edit-action/edit-action';
-import { SaveAction } from '@shared/actions/save-action/save-action';
-import { DeleteAction } from '@shared/actions/delete-action/delete-action';
-import { ActionName, ActionService } from '@shared/actions/action.service';
-
-interface ActionSlot extends MenuItem {
-  name: ActionName;
-}
+import { ActionService } from '@shared/actions/action.service';
+import { ActionSlot, confirmedActionOf, immediateActionOf } from '@shared/actions/action-slot';
+import { ConfirmedAction } from '@shared/actions/confirmed-action/confirmed-action';
+import { ImmediateAction } from '@shared/actions/immediate-action/immediate-action';
 
 @Component({
   selector: 'app-action-menu',
-  imports: [SpeedMenu, CreateAction, EditAction, DeleteAction, SaveAction],
+  imports: [SpeedMenu, ImmediateAction, ConfirmedAction],
   templateUrl: './action-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -25,11 +20,14 @@ export class ActionMenu {
   protected readonly actionsVisible = signal(true);
 
   protected readonly slots: ActionSlot[] = [
-    { name: 'create' },
-    { name: 'edit' },
-    { name: 'save' },
-    { name: 'delete' },
+    { name: 'create', label: 'Create', icon: OpenngIcons.PLUS },
+    { name: 'edit', label: 'Edit', icon: OpenngIcons.PENCIL },
+    { name: 'save', label: 'Save', icon: OpenngIcons.SAVE, confirmed: true },
+    { name: 'delete', label: 'Delete', icon: OpenngIcons.TRASH, confirmed: true },
   ];
+
+  immediateAction = (slot: ActionSlot) => immediateActionOf(this.actions(), slot);
+  confirmedAction = (slot: ActionSlot) => confirmedActionOf(this.actions(), slot);
 
   protected readonly toggle = () => this.actionsVisible.update((visible) => !visible);
 }

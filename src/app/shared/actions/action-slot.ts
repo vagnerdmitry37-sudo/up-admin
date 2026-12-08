@@ -1,0 +1,17 @@
+import { MenuItem } from '@openng/optimus-ui/api';
+import { Action, ActionName, Actions, RunAction } from './action.service';
+
+export interface ActionSlot extends MenuItem {
+  name: ActionName;
+  label: string;
+  icon: string;
+  confirmed?: boolean;
+}
+
+export const immediateActionOf = (actions: Actions, slot: ActionSlot): Action | undefined =>
+  slot.confirmed ? undefined : (actions[slot.name] ?? undefined);
+
+export const confirmedActionOf = (actions: Actions, slot: ActionSlot): RunAction | undefined => {
+  const action = actions[slot.name];
+  return slot.confirmed && action && 'run' in action ? action : undefined;
+};
