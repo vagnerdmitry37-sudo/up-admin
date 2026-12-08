@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Vehicle } from '@core/api/models';
 import { TableColumn } from '@shared/data-table/data-table';
-import { EntityPage } from '@shared/entity/entity-page/entity-page';
+import { EntityList } from '@shared/entity/entity-list/entity-list';
 import { VehiclesService } from '../vehicles.service';
 
 @Component({
   selector: 'app-vehicles-page',
-  imports: [EntityPage],
+  imports: [EntityList],
   templateUrl: './vehicles-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

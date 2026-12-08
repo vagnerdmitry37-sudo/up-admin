@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { EntityPage } from '@shared/entity/entity-page/entity-page';
+import { EntityList } from '@shared/entity/entity-list/entity-list';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { planStepColumns } from '../plan-step-columns';
 import { PlanStepsService } from '../plan-steps.service';
 
 @Component({
   selector: 'app-plan-steps-page',
-  imports: [EntityPage],
+  imports: [EntityList],
   templateUrl: './plan-steps-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

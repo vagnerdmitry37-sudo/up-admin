@@ -9,5 +9,5 @@
 }
 
 <app-form-section heading="Currencies">
-  <app-entity-page [api]="listApi()" [columns]="columns" (deleted)="currencies.reload()" />
+  <app-entity-list [api]="listApi()" [columns]="columns" (deleted)="currencies.reload()" />
 </app-form-section>

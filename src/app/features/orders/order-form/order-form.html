@@ -13,7 +13,9 @@
         [api]="itemsApi"
         [columns]="itemColumns"
         entity="item"
-        [(selection)]="selection"
+        [editorQueryParams]="itemEditorQueryParams()"
+        [editorLink]="itemEditorLink"
+        [canOpenEditor]="canOpenItemEditor()"
       />
     </app-form-section>
   }

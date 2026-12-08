@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { ActionService } from '@shared/actions/action.service';
-import { registerEntityPageActions } from './entity-page-actions';
+import { registerEntityListActions } from './entity-list-actions';
 
 const deleteEntities = vi.fn<(ids: string[]) => Promise<void>>();
 const afterDelete = vi.fn();
@@ -13,10 +13,12 @@ class ListPage {
   readonly selectedId = signal<string | undefined>(undefined);
 
   constructor() {
-    registerEntityPageActions({
-      entityName: 'product',
+    registerEntityListActions({
+      entityName: () => 'product',
       selectedId: this.selectedId,
       editorQueryParams: () => ({}),
+      editorLink: () => undefined,
+      canOpenEditor: () => true,
       deleteEntities: () => deleteEntities,
       afterDelete,
     });
@@ -26,7 +28,7 @@ class ListPage {
 @Component({ template: '' })
 class EditorPage {}
 
-describe('registerEntityPageActions', () => {
+describe('registerEntityListActions', () => {
   let listPage: ListPage;
   let router: Router;
   let actionService: ActionService;

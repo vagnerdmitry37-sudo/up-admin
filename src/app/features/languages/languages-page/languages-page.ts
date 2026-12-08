@@ -4,7 +4,7 @@ import { Language } from '@core/api/models';
 import { TableColumn } from '@shared/data-table/data-table';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
-import { EntityPage } from '@shared/entity/entity-page/entity-page';
+import { EntityList } from '@shared/entity/entity-list/entity-list';
 import { loadedListApi } from '@shared/entity/loaded-list-api';
 import { FormSection } from '@shared/form-section/form-section';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
@@ -13,7 +13,7 @@ import { registerLanguagesPageActions } from './languages-page-actions';
 
 @Component({
   selector: 'app-languages-page',
-  imports: [EntityForm, EntityPage, FormSection, SelectField],
+  imports: [EntityForm, EntityList, FormSection, SelectField],
   providers: [EntityDrafts],
   templateUrl: './languages-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

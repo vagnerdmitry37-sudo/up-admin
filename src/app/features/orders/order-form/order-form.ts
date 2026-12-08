@@ -1,20 +1,14 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { NonNullableFormBuilder, Validators } from '@angular/forms';
-import { Customer, Order, OrderItem } from '@core/api/models';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Customer, Order } from '@core/api/models';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
+import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 import { EntityList } from '@shared/entity/entity-list/entity-list';
+import { EditorLink } from '@shared/entity/entity-list/entity-list-actions';
 import { FormSection } from '@shared/form-section/form-section';
 import { orderItemColumns } from '../items/order-item-columns';
-import { registerOrderItemsActions } from '../items/order-items-actions';
 import { OrderItemsService } from '../items/order-items.service';
 import { OrdersService } from '../orders.service';
 
@@ -30,7 +24,9 @@ export class OrderForm {
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
   private readonly orderItemsService = inject(OrderItemsService);
-  private readonly itemList = viewChild(EntityList);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly entityDrafts = inject(EntityDrafts);
 
   protected readonly searchCustomers = inject(OrdersService).searchCustomers;
   protected readonly customerLabel = (customer: Customer) => `${customer.name} · ${customer.email}`;
@@ -42,17 +38,8 @@ export class OrderForm {
     const orderId = this.order()?.id;
     return orderId ? this.orderItemsService.forOrder(orderId) : undefined;
   });
-  protected readonly selection = signal<OrderItem | undefined>(undefined);
-
-  constructor() {
-    registerOrderItemsActions({
-      orderId: () => this.order()?.id,
-      itemsApi: this.itemsApi,
-      selectedId: () => this.selection()?.id,
-      afterDelete: () => {
-        this.selection.set(undefined);
-        this.itemList()?.reload();
-      },
-    });
-  }
+  protected readonly itemEditorQueryParams = computed(() => ({ order: this.order()?.id }));
+  protected readonly itemEditorLink: EditorLink = (queryParams) =>
+    this.router.createUrlTree(['items'], { relativeTo: this.route.parent, queryParams });
+  protected readonly canOpenItemEditor = computed(() => !this.entityDrafts.hasChanges());
 }
