@@ -10,7 +10,6 @@ export class ReferenceDataService {
 
   readonly productTypes = computed(() => this.referenceData.value()?.productTypes ?? []);
   readonly productStatuses = computed(() => this.referenceData.value()?.productStatuses ?? []);
-  readonly pricingTypes = computed(() => this.referenceData.value()?.pricingTypes ?? []);
   readonly themes = computed(() => this.referenceData.value()?.themes ?? []);
   readonly daysOfWeek = computed(() => this.referenceData.value()?.daysOfWeek ?? []);
   readonly scheduleAvailabilities = computed(

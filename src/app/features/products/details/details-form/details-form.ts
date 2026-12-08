@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
-import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import {
   FormControl,
   FormGroup,
@@ -24,15 +23,14 @@ import { ImageUpload } from '@shared/image-upload/image-upload';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import { of, startWith, switchMap } from 'rxjs';
 import {
   MeetingPointOption,
   DetailsFormValue,
   VehicleOption,
   toDetailsFormValue,
 } from '../details-form-value';
-import { maxMeetingPoints, pricingTypeLabel } from '../product-types';
 import { DetailsService } from '../details.service';
+import { pricingTypeLabel } from '../pricing-types';
 
 type LanguageTextsGroup = FormGroup<{
   name: FormControl<string>;
@@ -47,11 +45,6 @@ type LanguageTextsGroup = FormGroup<{
 
 type ProductTextsForm = FormGroup<{
   texts: FormRecord<LanguageTextsGroup>;
-}>;
-
-type ProductMeetingPointsForm = FormGroup<{
-  type: FormControl<ProductType | null>;
-  meetingPoints: FormControl<MeetingPointOption[]>;
 }>;
 
 const NAME_MAX_LENGTH = 200;
@@ -99,19 +92,6 @@ const requiresTextsInUsedLanguages =
       for (const field of [name, seoDescription, from, to]) {
         setRequired(field, used);
       }
-    }
-    return null;
-  };
-
-const limitsMeetingPoints =
-  (maxFor: (type: ProductType | null) => number | null): ValidatorFn =>
-  (control) => {
-    const form = control as ProductMeetingPointsForm;
-    const field = form.controls.meetingPoints;
-    const max = maxFor(form.controls.type.value);
-    const tooMany = max !== null && field.value.length > max;
-    if (tooMany !== field.hasError('maxMeetingPoints')) {
-      field.setErrors(tooMany ? { maxMeetingPoints: true } : null);
     }
     return null;
   };
@@ -166,30 +146,11 @@ export class DetailsForm {
     defaultLanguageCode(this.languages() ?? []),
   );
 
-  private readonly type = toSignal(
-    toObservable(this.form).pipe(
-      switchMap((form) =>
-        form ? form.controls.type.valueChanges.pipe(startWith(form.controls.type.value)) : of(null),
-      ),
-    ),
-    { initialValue: null },
-  );
-
   protected readonly pricesHeading = computed(() => {
-    const label = pricingTypeLabel(
-      this.productTypes(),
-      this.referenceDataService.pricingTypes(),
-      this.type(),
-    );
-    return label ? `Prices · ${label}` : 'Prices';
+    const pricingType = this.product()?.pricingType;
+    return pricingType ? `Prices · ${pricingTypeLabel(pricingType)}` : 'Prices';
   });
 
-  private readonly maxMeetingPoints = computed(() =>
-    maxMeetingPoints(this.productTypes(), this.type()),
-  );
-  protected readonly meetingPointsMessages = computed(() => ({
-    maxMeetingPoints: `Select at most ${this.maxMeetingPoints()} meeting point for this type.`,
-  }));
   protected readonly meetingPointLabel = (meetingPoint: MeetingPointOption) => meetingPoint.name;
 
   private readonly detailsService = inject(DetailsService);
@@ -245,10 +206,7 @@ export class DetailsForm {
         images: this.formBuilder.control<readonly GalleryImage[]>([]),
       },
       {
-        validators: [
-          requiresTextsInUsedLanguages(defaultLanguageCode(languages)),
-          limitsMeetingPoints((type) => maxMeetingPoints(this.productTypes(), type)),
-        ],
+        validators: [requiresTextsInUsedLanguages(defaultLanguageCode(languages))],
       },
     );
   }

@@ -4876,11 +4876,7 @@ export interface components {
       label: string;
     };
     /** @enum {unknown} */
-    PricingType: 'PerPerson' | 'PerGroup' | 'PerVehicle';
-    PricingTypeOption: {
-      value: components['schemas']['PricingType'];
-      label: string;
-    };
+    PricingType: 'PerPerson' | 'PerGroup';
     ProblemDetails: {
       type?: null | string;
       title?: null | string;
@@ -4893,6 +4889,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
+      pricingType: components['schemas']['PricingType'];
       status: components['schemas']['ProductStatus'];
       name: {
         [key: string]: string;
@@ -4966,6 +4963,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       type: components['schemas']['ProductType'];
+      pricingType: components['schemas']['PricingType'];
       status: components['schemas']['ProductStatus'];
       name: string;
       seoDescription: string;
@@ -4991,14 +4989,10 @@ export interface components {
     ProductTypeOption: {
       value: components['schemas']['ProductType'];
       label: string;
-      pricingType: components['schemas']['PricingType'];
-      /** Format: int32 */
-      maxMeetingPoints: null | number;
     };
     ReferenceDataResponse: {
       productTypes: components['schemas']['ProductTypeOption'][];
       productStatuses: components['schemas']['ProductStatusOption'][];
-      pricingTypes: components['schemas']['PricingTypeOption'][];
       orderStatuses: components['schemas']['OrderStatusOption'][];
       themes: components['schemas']['ThemeOption'][];
       daysOfWeek: components['schemas']['DayOfWeekOption'][];
