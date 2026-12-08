@@ -158,6 +158,9 @@ export const NoirPreset = definePreset(Aura, {
     },
     multiselect: {
       css: `
+        .p-multiselect-label {
+          line-height: normal;
+        }
         .p-multiselect-display-chip .p-multiselect-label {
           flex-wrap: wrap;
           white-space: normal;

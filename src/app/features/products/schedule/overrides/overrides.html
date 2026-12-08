@@ -1,19 +1,19 @@
 @for (row of rows.controls; track row) {
   <app-form-section heading="Override">
-    <app-date-time-field
-      label="Dates"
-      [withTime]="false"
-      [selectionModes]="selectionModes"
-      [selectionMode]="row.controls.mode.value"
-      (selectionModeChange)="row.controls.mode.setValue($event)"
-      [control]="row.controls.dates"
-    />
-    @if (hasDates(row)) {
+    <app-row>
+      <app-date-time-field
+        label="Dates"
+        [withTime]="false"
+        [selectionModes]="selectionModes"
+        [selectionMode]="row.controls.mode.value"
+        (selectionModeChange)="row.controls.mode.setValue($event)"
+        [control]="row.controls.dates"
+      />
       <app-multi-time-field
         label="Departure times"
-        placeholder="No departures – cancelled"
+        [placeholder]="hasDates(row) ? 'No departures – cancelled' : undefined"
         [control]="row.controls.departureTimes"
       />
-    }
+    </app-row>
   </app-form-section>
 }

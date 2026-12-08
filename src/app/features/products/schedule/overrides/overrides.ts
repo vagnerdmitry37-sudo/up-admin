@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   effect,
   inject,
   model,
@@ -14,6 +15,7 @@ import {
 } from '@shared/form-fields/date-time-field/date-time-field';
 import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
+import { Row } from '@shared/row/row';
 import { formatISO, parseISO } from 'date-fns';
 import { toTimeOfDay } from '../time-options';
 
@@ -53,7 +55,7 @@ const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
 
 @Component({
   selector: 'app-overrides',
-  imports: [DateTimeField, FormSection, MultiTimeField],
+  imports: [DateTimeField, FormSection, MultiTimeField, Row],
   templateUrl: './overrides.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -65,12 +67,27 @@ export class Overrides {
 
   private formBuilder = inject(NonNullableFormBuilder);
 
-  private row = (dates: Date[] | null = null, departureTimes: string[] = []): OverrideRow =>
-    this.formBuilder.group({
+  private destroyRef = inject(DestroyRef);
+
+  private row = (dates: Date[] | null = null, departureTimes: string[] = []): OverrideRow => {
+    const row = this.formBuilder.group({
       mode: this.formBuilder.control<DateSelectionMode>('range'),
       dates: this.formBuilder.control<(Date | null)[] | null>(dates),
-      departureTimes: this.formBuilder.control<string[] | null>(departureTimes),
+      departureTimes: this.formBuilder.control<string[] | null>({
+        value: departureTimes,
+        disabled: !dates?.length,
+      }),
     });
+    row.controls.dates.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      const times = row.controls.departureTimes;
+      if (isEmpty(row)) {
+        times.disable({ emitEvent: false });
+      } else {
+        times.enable({ emitEvent: false });
+      }
+    });
+    return row;
+  };
 
   rows = this.formBuilder.array<OverrideRow>([this.row()]);
 
