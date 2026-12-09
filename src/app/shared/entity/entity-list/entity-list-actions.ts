@@ -8,7 +8,6 @@ export interface EntityListActionsOptions {
   selectedId: () => string | undefined;
   editorQueryParams: () => Params;
   editorLink: () => EditorLink | undefined;
-  editorIdParam: () => string;
   canOpenEditor: () => boolean;
   deleteEntities: () => (ids: string[]) => Promise<void>;
   afterDelete: () => void;
@@ -35,7 +34,7 @@ export const registerEntityListActions = (list: EntityListActionsOptions) => {
 
   const editSelectedLink = () => {
     const id = list.selectedId();
-    return id ? editorLink({ [list.editorIdParam()]: id }) : null;
+    return id ? editorLink({ id }) : null;
   };
 
   const deleteSelected = async () => {

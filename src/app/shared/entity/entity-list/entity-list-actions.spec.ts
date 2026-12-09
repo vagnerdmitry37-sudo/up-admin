@@ -17,7 +17,6 @@ class ListPage {
       selectedId: this.selectedId,
       editorQueryParams: () => ({}),
       editorLink: () => undefined,
-      editorIdParam: () => 'id',
       canOpenEditor: () => true,
       deleteEntities: () => deleteEntities,
       afterDelete,

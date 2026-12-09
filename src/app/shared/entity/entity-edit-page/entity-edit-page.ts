@@ -32,7 +32,6 @@ export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
 
   readonly id = input<string>();
   readonly copy = input<string>();
-  readonly idParam = input('id');
   readonly api = input.required<EntityEditApi<T, C, U>>();
 
   protected readonly entityTemplate =
@@ -44,7 +43,6 @@ export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
       entity: () => this.context()?.$implicit,
       create: (values) => this.api().create(values as C[]),
       update: (values) => this.api().update(values as U[]),
-      idParam: this.idParam,
       showSaved: (entity) => this.context.set({ $implicit: entity, copyOf: undefined }),
     });
   }

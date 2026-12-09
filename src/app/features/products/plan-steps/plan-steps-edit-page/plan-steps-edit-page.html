@@ -1,5 +1,7 @@
-<app-entity-edit-page [id]="stepId()" [copy]="copy()" [api]="stepsApi()" idParam="stepId">
-  <ng-template let-step let-copyOf="copyOf">
-    <app-plan-step-form [step]="step" [copyOf]="copyOf" [languages]="languages.value()?.items" />
-  </ng-template>
-</app-entity-edit-page>
+@if (loaded(); as loaded) {
+  <app-plan-step-form
+    [step]="loaded.step"
+    [copyOf]="loaded.copyOf"
+    [languages]="languages.value()?.items"
+  />
+}
