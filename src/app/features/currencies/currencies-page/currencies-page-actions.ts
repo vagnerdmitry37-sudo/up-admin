@@ -12,7 +12,6 @@ export const registerCurrenciesPageActions = (page: CurrenciesPageActionsOptions
   inject(ActionService).register(() => ({
     save: {
       run: page.saveBaseCurrency,
-      request: { entity: 'currency', operation: 'save' },
       visible: entityDrafts.canSave,
     },
   }));

@@ -22,7 +22,7 @@ export class PlanService {
       ProductPlanStep,
       CreateProductPlanStepRequest,
       UpdateProductPlanStepRequest
-    >(this.apiClient, { url: `products/${productId}/plan-steps`, entity: 'plan-step' });
+    >(this.apiClient, { url: `products/${productId}/plan-steps` });
     return {
       ...stepsApi,
       create: (values) => stepsApi.create(values.map(toCreatePlanRequest)),

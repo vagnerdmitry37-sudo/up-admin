@@ -1,10 +1,8 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { UrlTree } from '@angular/router';
-import { TrackedRequest } from '@core/request-tracker/tracked-request';
 
 export interface RunAction {
   run: () => unknown;
-  request?: TrackedRequest;
   visible?: () => boolean;
 }
 

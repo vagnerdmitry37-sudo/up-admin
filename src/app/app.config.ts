@@ -10,7 +10,8 @@ import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angula
 import { AppTitleStrategy } from '@core/app-title-strategy';
 import { AppErrorHandler } from '@core/app-error-handler';
 import { authInterceptor } from '@core/auth.interceptor';
-import { requestTrackerInterceptor } from '@core/request-tracker/request-tracker.interceptor';
+import { pageLoadingInterceptor } from '@core/page-loading';
+import { requestErrorInterceptor } from '@core/request-error.interceptor';
 import { provideBackAction } from '@core/back-action';
 import { NoirPreset } from '@core/noir-preset';
 import { SessionService } from '@core/session.service';
@@ -25,7 +26,9 @@ export const appConfig: ApplicationConfig = {
     { provide: ErrorHandler, useClass: AppErrorHandler },
     provideRouter(routes, withComponentInputBinding()),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
-    provideHttpClient(withInterceptors([requestTrackerInterceptor, authInterceptor])),
+    provideHttpClient(
+      withInterceptors([requestErrorInterceptor, pageLoadingInterceptor, authInterceptor]),
+    ),
     provideOptimus({
       theme: { preset: NoirPreset, options: { darkModeSelector: `.${DARK_THEME_CLASS}` } },
     }),

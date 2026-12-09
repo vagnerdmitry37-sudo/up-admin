@@ -14,7 +14,6 @@ class ListPage {
 
   constructor() {
     registerEntityListActions({
-      entityName: () => 'product',
       selectedId: this.selectedId,
       editorQueryParams: () => ({}),
       editorLink: () => undefined,

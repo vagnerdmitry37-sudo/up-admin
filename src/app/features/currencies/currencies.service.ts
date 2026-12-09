@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
+import { failureSummaries } from '@core/request-error';
 import {
   CreateCurrencyRequest,
   Currency,
@@ -19,7 +20,6 @@ export class CurrenciesService {
 
   readonly api = entityApi<Currency, CreateCurrencyRequest, UpdateCurrencyRequest>(this.apiClient, {
     url: this.url,
-    entity: 'currency',
   });
 
   currencies = () => rxResource({ stream: () => this.api.list(0, MAX_CURRENCIES) });
@@ -27,7 +27,7 @@ export class CurrenciesService {
   updateBaseCurrency = (request: UpdateBaseCurrencyRequest) =>
     firstValueFrom(
       this.apiClient.put<Currency>(`${this.url}/base-currency`, request, {
-        track: { entity: 'currency', operation: 'save' },
+        failureSummary: failureSummaries.save,
       }),
     );
 }

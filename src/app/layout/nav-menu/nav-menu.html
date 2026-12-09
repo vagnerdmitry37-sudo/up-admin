@@ -4,8 +4,8 @@
   label="Menu"
   [icon]="icon()"
   [expanded]="open()"
-  [loading]="loading()"
-  [failure]="failure()"
+  [loading]="pageLoading.isLoading()"
+  [failure]="pageLoading.failure()"
   (pressed)="menu.toggle($event)"
 >
   <ng-template #item let-slot>

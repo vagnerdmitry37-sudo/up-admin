@@ -17,7 +17,7 @@ export class OrdersService {
   private readonly apiClient = inject(ApiClient);
   private readonly ordersApi = entityApi<Order, CreateOrderRequest, UpdateOrderRequest>(
     this.apiClient,
-    { url: 'orders', entity: 'order' },
+    { url: 'orders' },
   );
 
   readonly api: EntityApi<Order, OrderFormValue, EntityUpdate<OrderFormValue>> = {

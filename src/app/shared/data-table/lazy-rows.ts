@@ -26,6 +26,7 @@ export interface LazyRowsOptions<T> {
 export interface LazyRows<T> {
   rows: Signal<(T | undefined)[] | undefined>;
   empty: Signal<boolean>;
+  isLoading: Signal<boolean>;
   load: (range: TableRange) => void;
   reload: () => void;
 }
@@ -39,6 +40,7 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
   const firstPageFailed = signal(false);
   const pendingRows = new Set<number>();
   const reloads = new Subject<void>();
+  const loadingPages = signal(0);
 
   inject(DestroyRef).onDestroy(() => reloads.next());
 
@@ -64,9 +66,13 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
     }
     const indexes = Array.from({ length: missing.rows }, (_, offset) => missing.first + offset);
     indexes.forEach((index) => pendingRows.add(index));
+    loadingPages.update((count) => count + 1);
     untracked(loadPage)(missing.first, missing.rows)
       .pipe(
-        finalize(() => indexes.forEach((index) => pendingRows.delete(index))),
+        finalize(() => {
+          indexes.forEach((index) => pendingRows.delete(index));
+          loadingPages.update((count) => count - 1);
+        }),
         takeUntil(reloads),
       )
       .subscribe({
@@ -100,6 +106,7 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
   return {
     rows: rows.asReadonly(),
     empty: computed(() => rows()?.length === 0 && !firstPageFailed()),
+    isLoading: computed(() => loadingPages() > 0),
     load,
     reload,
   };

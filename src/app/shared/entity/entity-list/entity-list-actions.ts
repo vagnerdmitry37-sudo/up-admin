@@ -1,12 +1,10 @@
 import { computed, inject } from '@angular/core';
 import { ActivatedRoute, Params, Router, UrlTree } from '@angular/router';
-import { EntityName } from '@core/request-tracker/tracked-request';
 import { ActionService } from '@shared/actions/action.service';
 
 export type EditorLink = (queryParams: Params) => UrlTree;
 
 export interface EntityListActionsOptions {
-  entityName: () => EntityName;
   selectedId: () => string | undefined;
   editorQueryParams: () => Params;
   editorLink: () => EditorLink | undefined;
@@ -52,7 +50,6 @@ export const registerEntityListActions = (list: EntityListActionsOptions) => {
     edit: { link: editSelectedLink, visible: canEdit },
     delete: {
       run: deleteSelected,
-      request: { entity: list.entityName(), operation: 'delete' },
       visible: hasSelection,
     },
   }));

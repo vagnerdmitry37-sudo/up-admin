@@ -2,13 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  inject,
+  effect,
   input,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
-import { RequestTracker } from '@core/request-tracker/request-tracker';
-import { RequestState } from '@core/request-tracker/tracked-request';
 import { ActionButton } from '@shared/actions/action-button/action-button';
 import { RunAction } from '@shared/actions/action.service';
 import { ButtonRing } from '@shared/button-ring/button-ring';
@@ -18,8 +17,6 @@ import { AppMotion } from '@shared/motion/motion';
 import { Outcome, outcomeLook } from '@shared/outcome/outcome';
 
 const HOLD_MS = 800;
-
-const IDLE: RequestState = { loading: false, error: null };
 
 @Component({
   selector: 'app-confirmed-action',
@@ -33,27 +30,36 @@ export class ConfirmedAction {
   readonly action = input.required<RunAction>();
   readonly holdDuration = input(HOLD_MS);
 
-  private readonly requestTracker = inject(RequestTracker);
   private readonly ring = viewChild.required(ButtonRing);
   private readonly outcome = signal<Outcome | undefined>(undefined);
 
-  private readonly state = computed(() => {
-    const request = this.action().request;
-    return request ? this.requestTracker.track(request.entity, request.operation)() : IDLE;
-  });
-
-  protected readonly loading = computed(() => this.state().loading);
+  protected readonly loading = signal(false);
 
   protected readonly look = outcomeLook(this.outcome, () => this.ring().spinning());
 
   protected readonly blocked = computed(() => Boolean(this.look()) || this.loading());
 
+  private readonly busy = computed(
+    () => this.loading() || this.ring().spinning() || Boolean(this.look()),
+  );
+
+  readonly busyChange = output<boolean>();
+
+  constructor() {
+    effect(() => this.busyChange.emit(this.busy()));
+  }
+
   protected async run(): Promise<void> {
     this.outcome.set(undefined);
+    this.loading.set(true);
     try {
       await this.action().run();
+      this.outcome.set('succeeded');
+    } catch (error) {
+      this.outcome.set('failed');
+      throw error;
     } finally {
-      this.outcome.set(this.state().error ? 'failed' : 'succeeded');
+      this.loading.set(false);
     }
   }
 }

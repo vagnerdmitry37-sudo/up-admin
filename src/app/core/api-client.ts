@@ -1,22 +1,26 @@
 import { HttpClient, HttpContext, HttpParams, httpResource } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_BASE_URL } from '@core/api-base-url';
-import { TrackedRequest } from '@core/request-tracker/tracked-request';
-import { TRACKED_REQUEST } from '@core/request-tracker/request-tracker.interceptor';
+import { PAGE_DATA } from '@core/page-loading';
+import { FAILURE_SUMMARY } from '@core/request-error.interceptor';
 
 type ParamValue = string | number | boolean;
 
 export interface ApiRequestOptions {
   readonly params?: HttpParams | Record<string, ParamValue | readonly ParamValue[]>;
-  readonly track?: TrackedRequest;
+  readonly failureSummary?: string;
+  readonly pageData?: boolean;
 }
 
-const httpOptions = (options?: ApiRequestOptions) => {
-  return {
-    params: options?.params,
-    context: new HttpContext().set(TRACKED_REQUEST, options?.track),
-  };
+const httpContext = (options?: ApiRequestOptions) => {
+  const context = new HttpContext().set(PAGE_DATA, Boolean(options?.pageData));
+  return options?.failureSummary ? context.set(FAILURE_SUMMARY, options.failureSummary) : context;
 };
+
+const httpOptions = (options?: ApiRequestOptions) => ({
+  params: options?.params,
+  context: httpContext(options),
+});
 
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
@@ -37,5 +41,6 @@ export class ApiClient {
   readonly delete = <T>(path: string, options?: ApiRequestOptions) =>
     this.httpClient.delete<T>(this.apiUrl(path), httpOptions(options));
 
-  readonly resource = <T>(path: () => string) => httpResource<T>(() => this.apiUrl(path()));
+  readonly resource = <T>(path: () => string, options?: ApiRequestOptions) =>
+    httpResource<T>(() => ({ url: this.apiUrl(path()), context: httpContext(options) }));
 }

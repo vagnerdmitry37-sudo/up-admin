@@ -7,6 +7,6 @@ import { entityApi } from '@core/entity-api';
 export class CustomersService {
   readonly api = entityApi<Customer, CreateCustomerRequest, UpdateCustomerRequest>(
     inject(ApiClient),
-    { url: 'customers', entity: 'customer' },
+    { url: 'customers' },
   );
 }

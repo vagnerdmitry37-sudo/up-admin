@@ -21,7 +21,7 @@ const routes: Routes = [
       {
         path: 'plan',
         title: 'Plan',
-        data: { entity: 'plan-step', upQueryParams: keepProduct },
+        data: { upQueryParams: keepProduct },
         children: [
           {
             path: '',

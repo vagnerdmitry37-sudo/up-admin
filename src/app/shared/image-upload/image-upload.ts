@@ -58,7 +58,6 @@ export class ImageUpload {
     inject(ActionService).register(() => ({
       delete: {
         run: this.deleteSelected,
-        request: { entity: 'image', operation: 'delete' },
         visible: () => this.gallery.selection().length > 0,
       },
     }));

@@ -1,12 +1,10 @@
 import { inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { EntityUpdate } from '@core/entity-api';
-import { EntityName } from '@core/request-tracker/tracked-request';
 import { ActionService } from '@shared/actions/action.service';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
 
 export interface EntityEditPageActionsOptions<T extends { id: string }> {
-  readonly entityName: EntityName;
   readonly entity: () => T | undefined;
   readonly create: (values: object[]) => Promise<readonly T[]>;
   readonly update: (values: EntityUpdate<object>[]) => Promise<readonly T[]>;
@@ -42,7 +40,6 @@ export function registerEntityEditPageActions<T extends { id: string }>(
   inject(ActionService).register(() => ({
     save: {
       run: save,
-      request: { entity: page.entityName, operation: 'save' },
       visible: entityDrafts.canSave,
     },
   }));

@@ -26,7 +26,7 @@ export class OrderItemsService {
   ): EntityApi<OrderItem, CompleteOrderItemFormValue, EntityUpdate<CompleteOrderItemFormValue>> => {
     const itemsApi = entityApi<OrderItem, CreateOrderItemRequest, UpdateOrderItemRequest>(
       this.apiClient,
-      { url: `orders/${orderId}/items`, entity: 'item' },
+      { url: `orders/${orderId}/items` },
     );
     return {
       ...itemsApi,

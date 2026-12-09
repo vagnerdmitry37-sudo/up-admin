@@ -14,6 +14,6 @@ export class ProductsService {
 
   readonly api = entityApi<ProductDetails, CreateProductRequest, UpdateProductRequest, Product>(
     this.apiClient,
-    { url: 'products', entity: 'product' },
+    { url: 'products' },
   );
 }

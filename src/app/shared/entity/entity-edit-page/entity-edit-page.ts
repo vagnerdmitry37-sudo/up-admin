@@ -12,7 +12,6 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EntityEditApi } from '@core/entity-api';
-import { injectRouteEntity } from '@core/route-entity';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
 import { registerEntityEditPageActions } from './entity-edit-page-actions';
 
@@ -30,7 +29,6 @@ export interface EntityEditContext<T> {
 })
 export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
-  private readonly entityName = injectRouteEntity();
 
   readonly id = input<string>();
   readonly copy = input<string>();
@@ -42,7 +40,6 @@ export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
 
   constructor() {
     registerEntityEditPageActions<T>({
-      entityName: this.entityName,
       entity: () => this.context()?.$implicit,
       create: (values) => this.api().create(values as C[]),
       update: (values) => this.api().update(values as U[]),

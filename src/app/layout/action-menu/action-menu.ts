@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, linkedSignal, signal } from '@angular/core';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
-import { ActionService } from '@shared/actions/action.service';
+import { ActionName, ActionService, Actions, RunAction } from '@shared/actions/action.service';
 import { ActionSlot, confirmedActionOf, immediateActionOf } from '@shared/actions/action-slot';
 import { ConfirmedAction } from '@shared/actions/confirmed-action/confirmed-action';
 import { ImmediateAction } from '@shared/actions/immediate-action/immediate-action';
@@ -27,7 +27,26 @@ export class ActionMenu {
   ];
 
   immediateAction = (slot: ActionSlot) => immediateActionOf(this.actions(), slot);
-  confirmedAction = (slot: ActionSlot) => confirmedActionOf(this.actions(), slot);
+  private busySlots = signal<ReadonlySet<ActionName>>(new Set());
+
+  private confirmedActions = linkedSignal<Actions, Partial<Record<ActionName, RunAction>>>({
+    source: this.actions,
+    computation: (actions, previous) =>
+      Object.fromEntries(
+        this.slots.map((slot) => [
+          slot.name,
+          confirmedActionOf(actions, slot) ??
+            (this.busySlots().has(slot.name) ? previous?.value[slot.name] : undefined),
+        ]),
+      ),
+  });
+
+  confirmedAction = (slot: ActionSlot) => this.confirmedActions()[slot.name];
+
+  setBusy = ({ name }: ActionSlot, busy: boolean) =>
+    this.busySlots.update((slots) =>
+      busy ? new Set([...slots, name]) : new Set([...slots].filter((slot) => slot !== name)),
+    );
 
   protected readonly toggle = () => this.actionsVisible.update((visible) => !visible);
 }

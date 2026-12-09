@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
+import { failureSummaries } from '@core/request-error';
 import { SessionService } from '@core/session.service';
 import { firstValueFrom } from 'rxjs';
 import { Theme, UpdateUserSettingsRequest, UserSettings } from './api/models';
@@ -15,7 +16,8 @@ export class UserSettingsService {
     params: () => this.sessionService.isAuthenticated() || undefined,
     stream: () =>
       this.apiClient.get<UserSettings>(this.url, {
-        track: { entity: 'setting', operation: 'get' },
+        failureSummary: failureSummaries.load,
+        pageData: true,
       }),
   });
 
@@ -28,7 +30,7 @@ export class UserSettingsService {
   async update(request: UpdateUserSettingsRequest): Promise<void> {
     const settings = await firstValueFrom(
       this.apiClient.put<UserSettings>(this.url, request, {
-        track: { entity: 'setting', operation: 'save' },
+        failureSummary: failureSummaries.save,
       }),
     );
     this.saved.set(settings);

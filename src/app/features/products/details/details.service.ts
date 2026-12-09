@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
+import { failureSummaries } from '@core/request-error';
 import {
   CreateProductRequest,
   CurrenciesPageResponse,
@@ -38,7 +39,7 @@ export class DetailsService {
     CreateProductRequest,
     UpdateProductRequest,
     Product
-  >(this.apiClient, { url: 'products', entity: 'product' });
+  >(this.apiClient, { url: 'products' });
 
   product = (id: string) => this.productsApi.get([id]).pipe(map(([product]) => product));
 
@@ -59,7 +60,10 @@ export class DetailsService {
   };
 
   currencies = () =>
-    this.apiClient.resource<CurrenciesPageResponse>(() => `currencies?rows=${MAX_CURRENCIES}`);
+    this.apiClient.resource<CurrenciesPageResponse>(() => `currencies?rows=${MAX_CURRENCIES}`, {
+      failureSummary: failureSummaries.load,
+      pageData: true,
+    });
 
   searchMeetingPoints = (query: string): Observable<MeetingPointOption[]> =>
     this.apiClient
@@ -76,7 +80,10 @@ export class DetailsService {
       .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
 
   languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`);
+    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`, {
+      failureSummary: failureSummaries.load,
+      pageData: true,
+    });
 
   private withImages = async (
     product: ProductDetails | undefined,
@@ -95,7 +102,7 @@ export class DetailsService {
     firstValueFrom(
       this.apiClient.delete<void>(this.imagesUrl, {
         params: { ids },
-        track: { entity: 'image', operation: 'delete' },
+        failureSummary: failureSummaries.delete,
       }),
     );
 
@@ -117,7 +124,7 @@ export class DetailsService {
     }
     return firstValueFrom(
       this.apiClient.post<Image[]>(this.imagesUrl, form, {
-        track: { entity: 'product', operation: 'save' },
+        failureSummary: failureSummaries.save,
       }),
     );
   }

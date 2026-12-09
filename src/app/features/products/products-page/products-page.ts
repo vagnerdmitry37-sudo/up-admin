@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Product, ProductPrice } from '@core/api/models';
-import { RequestTracker } from '@core/request-tracker/request-tracker';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -17,7 +16,6 @@ import { ProductsService } from '../products.service';
 })
 export class ProductsPage {
   private productsService = inject(ProductsService);
-  private requestTracker = inject(RequestTracker);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -34,7 +32,7 @@ export class ProductsPage {
 
   selection = signal<Product | undefined>(undefined);
   rows = lazyRows<Product>(() => this.productsService.api.list);
-  loading = computed(() => this.requestTracker.track('product', 'list')().loading);
+  loading = this.rows.isLoading;
 
   private selectedId = computed(() => this.selection()?.id);
   private hasSelection = computed(() => Boolean(this.selectedId()));
@@ -45,21 +43,13 @@ export class ProductsPage {
       edit: { link: this.editLink, visible: this.hasSelection },
       delete: {
         run: this.deleteSelected,
-        request: { entity: 'product', operation: 'delete' },
         visible: this.hasSelection,
       },
     }));
   }
 
-  async move({ row, target }: TableRowMove<Product>) {
-    try {
-      await this.productsService.api.move(row.id, target.id);
-    } finally {
-      if (this.requestTracker.track('product', 'reorder')().error) {
-        this.rows.reload();
-      }
-    }
-  }
+  move = ({ row, target }: TableRowMove<Product>) =>
+    this.productsService.api.move(row.id, target.id).catch(() => this.rows.reload());
 
   private editorLink = (queryParams: Params) =>
     this.router.createUrlTree(['editor'], { relativeTo: this.route, queryParams });

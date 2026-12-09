@@ -1,6 +1,6 @@
 import { Observable, firstValueFrom } from 'rxjs';
 import { ApiClient } from './api-client';
-import { EntityName, RequestOperation, TrackedRequest } from './request-tracker/tracked-request';
+import { failureSummaries } from './request-error';
 
 export type EntityUpdate<V> = V & { id: string };
 
@@ -25,23 +25,36 @@ export interface EntityApi<T, C, U, L = T> extends EntityListApi<L>, EntityEditA
 
 export const entityApi = <T, C, U, L = T>(
   apiClient: ApiClient,
-  { entity, url }: { entity: EntityName; url: string },
+  { url }: { url: string },
 ): EntityApi<T, C, U, L> => {
-  const track = (operation: RequestOperation): TrackedRequest => ({ entity, operation });
-
   return {
     list: (first, rows) =>
-      apiClient.get<EntityListPage<L>>(url, { params: { first, rows }, track: track('list') }),
-    get: (ids) => apiClient.get<T[]>(`${url}/by-ids`, { params: { ids }, track: track('get') }),
+      apiClient.get<EntityListPage<L>>(url, {
+        params: { first, rows },
+        failureSummary: failureSummaries.load,
+        pageData: true,
+      }),
+    get: (ids) =>
+      apiClient.get<T[]>(`${url}/by-ids`, {
+        params: { ids },
+        failureSummary: failureSummaries.load,
+        pageData: true,
+      }),
     create: (requests) =>
-      firstValueFrom(apiClient.post<T[]>(url, requests, { track: track('save') })),
+      firstValueFrom(apiClient.post<T[]>(url, requests, { failureSummary: failureSummaries.save })),
     update: (requests) =>
-      firstValueFrom(apiClient.put<T[]>(url, requests, { track: track('save') })),
+      firstValueFrom(apiClient.put<T[]>(url, requests, { failureSummary: failureSummaries.save })),
     delete: (ids) =>
-      firstValueFrom(apiClient.delete<void>(url, { params: { ids }, track: track('delete') })),
+      firstValueFrom(
+        apiClient.delete<void>(url, { params: { ids }, failureSummary: failureSummaries.delete }),
+      ),
     move: (id, targetId) =>
       firstValueFrom(
-        apiClient.put<void>(`${url}/order`, { id, targetId }, { track: track('reorder') }),
+        apiClient.put<void>(
+          `${url}/order`,
+          { id, targetId },
+          { failureSummary: failureSummaries.reorder },
+        ),
       ),
   };
 };

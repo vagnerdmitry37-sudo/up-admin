@@ -8,7 +8,7 @@ const httpClientRestriction = {
   name: '@angular/common/http',
   importNames: ['HttpClient', 'httpResource'],
   message:
-    'Send requests through ApiClient (core/api-client.ts) so every request is tracked by HttpActivity.',
+    'Send requests through ApiClient (core/api-client.ts) so every failed request is reported.',
 };
 
 module.exports = defineConfig([

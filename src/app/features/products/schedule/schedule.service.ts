@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
+import { failureSummaries } from '@core/request-error';
 import { Schedule, UpdateScheduleRequest } from '@core/api/models';
 import { firstValueFrom } from 'rxjs';
 
@@ -15,14 +16,15 @@ export class ScheduleService {
       params: () => productId() || undefined,
       stream: ({ params }) =>
         this.apiClient.get<Schedule | null>(this.url(params), {
-          track: { entity: 'schedule', operation: 'get' },
+          failureSummary: failureSummaries.load,
+          pageData: true,
         }),
     });
 
   save = (productId: string, request: UpdateScheduleRequest) =>
     firstValueFrom(
       this.apiClient.put<Schedule>(this.url(productId), request, {
-        track: { entity: 'schedule', operation: 'save' },
+        failureSummary: failureSummaries.save,
       }),
     );
 }

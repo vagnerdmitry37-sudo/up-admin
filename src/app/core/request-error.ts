@@ -21,3 +21,10 @@ export const requestErrorDetail = (error: HttpErrorResponse): string => {
   const problem = problemDetails(error);
   return problem?.detail?.trim() || firstValidationMessage(problem) || SERVER_FAILURE;
 };
+
+export const failureSummaries = {
+  load: "Couldn't load data",
+  save: 'Save failed',
+  delete: 'Delete failed',
+  reorder: 'Reorder failed',
+} as const;

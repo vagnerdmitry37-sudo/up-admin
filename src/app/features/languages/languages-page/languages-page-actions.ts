@@ -12,7 +12,6 @@ export const registerLanguagesPageActions = (page: LanguagesPageActionsOptions) 
   inject(ActionService).register(() => ({
     save: {
       run: page.saveDefaultLanguage,
-      request: { entity: 'language', operation: 'save' },
       visible: entityDrafts.canSave,
     },
   }));

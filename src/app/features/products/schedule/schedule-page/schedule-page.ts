@@ -24,7 +24,6 @@ export class SchedulePage {
     inject(ActionService).register(() => ({
       save: {
         run: () => this.save(),
-        request: { entity: 'schedule', operation: 'save' },
         visible: this.entityDrafts.canSave,
       },
     }));

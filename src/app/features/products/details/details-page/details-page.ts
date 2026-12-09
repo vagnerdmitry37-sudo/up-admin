@@ -46,7 +46,6 @@ export class DetailsPage implements OnInit {
     inject(ActionService).register(() => ({
       save: {
         run: this.save,
-        request: { entity: 'product', operation: 'save' },
         visible: this.entityDrafts.canSave,
       },
     }));

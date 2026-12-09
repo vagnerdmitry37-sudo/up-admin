@@ -108,7 +108,6 @@ describe('EntityEditPage', () => {
             {
               path: 'products',
               title: 'Products',
-              data: { entity: 'product' },
               children: [
                 { path: '', component: ProductsPage },
                 { path: 'editor', title: 'Editor', component: ProductsEditPage },

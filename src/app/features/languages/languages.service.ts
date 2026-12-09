@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
+import { failureSummaries } from '@core/request-error';
 import {
   CreateLanguageRequest,
   Language,
@@ -19,7 +20,6 @@ export class LanguagesService {
 
   readonly api = entityApi<Language, CreateLanguageRequest, UpdateLanguageRequest>(this.apiClient, {
     url: this.url,
-    entity: 'language',
   });
 
   languages = () => rxResource({ stream: () => this.api.list(0, MAX_LANGUAGES) });
@@ -27,7 +27,7 @@ export class LanguagesService {
   updateDefaultLanguage = (request: UpdateDefaultLanguageRequest) =>
     firstValueFrom(
       this.apiClient.put<Language>(`${this.url}/default-language`, request, {
-        track: { entity: 'language', operation: 'save' },
+        failureSummary: failureSummaries.save,
       }),
     );
 }

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
+import { failureSummaries } from '@core/request-error';
 import {
   CreateMeetingPointRequest,
   Image,
@@ -31,7 +32,7 @@ export class MeetingPointsService {
     CreateMeetingPointRequest,
     UpdateMeetingPointRequest,
     MeetingPoint
-  >(this.apiClient, { url: 'meeting-points', entity: 'meeting-point' });
+  >(this.apiClient, { url: 'meeting-points' });
 
   readonly api: EntityApi<
     MeetingPointDetails,
@@ -89,7 +90,7 @@ export class MeetingPointsService {
     firstValueFrom(
       this.apiClient.delete<void>(this.imagesUrl, {
         params: { ids },
-        track: { entity: 'image', operation: 'delete' },
+        failureSummary: failureSummaries.delete,
       }),
     );
 
@@ -111,7 +112,7 @@ export class MeetingPointsService {
     }
     return firstValueFrom(
       this.apiClient.post<Image[]>(this.imagesUrl, form, {
-        track: { entity: 'meeting-point', operation: 'save' },
+        failureSummary: failureSummaries.save,
       }),
     );
   }
