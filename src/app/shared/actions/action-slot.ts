@@ -6,6 +6,7 @@ export interface ActionSlot extends MenuItem {
   label: string;
   icon: string;
   confirmed?: boolean;
+  alternatives?: ActionSlot[];
 }
 
 export const immediateActionOf = (actions: Actions, slot: ActionSlot): Action | undefined =>

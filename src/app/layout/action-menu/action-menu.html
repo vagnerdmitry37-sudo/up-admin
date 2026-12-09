@@ -8,15 +8,18 @@
   (pressed)="toggle()"
 >
   <ng-template #item let-slot>
-    @if (confirmedAction(slot); as action) {
-      <app-confirmed-action
-        [label]="slot.label"
-        [icon]="slot.icon"
-        [action]="action"
-        (busyChange)="setBusy(slot, $event)"
-      />
-    } @else if (immediateAction(slot); as action) {
-      <app-immediate-action [label]="slot.label" [icon]="slot.icon" [action]="action" />
-    }
+    @let shown = shownSlot(slot);
+    <div class="slot">
+      @if (confirmedAction(shown); as action) {
+        <app-confirmed-action
+          [label]="shown.label"
+          [icon]="shown.icon"
+          [action]="action"
+          (busyChange)="setBusy(shown, $event)"
+        />
+      } @else if (immediateAction(shown); as action) {
+        <app-immediate-action [label]="shown.label" [icon]="shown.icon" [action]="action" />
+      }
+    </div>
   </ng-template>
 </app-speed-menu>

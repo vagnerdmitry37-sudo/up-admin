@@ -40,15 +40,12 @@ export class ProductsPage {
   );
   private hasSelection = computed(() => this.selectedIds().length > 0);
   private hasOneSelected = computed(() => this.selectedId() !== undefined);
-  private hasManySelected = computed(() => this.selectedIds().length > 1);
+  private hasNoSelection = computed(() => this.selectedIds().length === 0);
 
   constructor() {
     inject(ActionService).register(() => ({
-      create: this.hasManySelected()
-        ? null
-        : this.hasOneSelected()
-          ? { run: this.copySelected }
-          : { link: this.createLink },
+      create: { link: this.createLink, visible: this.hasNoSelection },
+      copy: { run: this.copySelected, visible: this.hasOneSelected },
       edit: { link: this.editLink, visible: this.hasOneSelected },
       delete: {
         run: this.deleteSelected,

@@ -55,8 +55,7 @@ describe('registerEntityListActions', () => {
   });
 
   const linkOf = (name: 'create' | 'edit') => {
-    const action = actionService.actions()[name];
-    const link = action && 'link' in action ? action.link() : undefined;
+    const link = actionService.actions()[name]?.link();
     return link ? router.serializeUrl(link) : link;
   };
 
