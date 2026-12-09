@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { InputNumber } from '@openng/optimus-ui/inputnumber';
 import { FieldFrame } from '../field-frame/field-frame';
@@ -12,10 +12,18 @@ import { FormField, formFieldHost } from '../form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NumberField {
+  field = inject(FormField);
+
   min = input<number>();
   fractionDigits = input(0);
   maxFractionDigits = input<number>();
   placeholder = input<string>();
+  prefix = input<string>();
+  suffix = input<string>();
 
-  field = inject(FormField);
+  describedBy = computed(() =>
+    [this.prefix() && this.field.prefixId, this.suffix() && this.field.suffixId, this.field.errorId]
+      .filter(Boolean)
+      .join(' '),
+  );
 }

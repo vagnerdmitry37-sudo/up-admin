@@ -43,6 +43,18 @@ const fieldDropdownButton = (component: string) => `
   }
 `;
 
+const fieldChips = (container: string, chip: string) => `
+  .p-iftalabel ${container}:has(${chip}) {
+    --app-field-chips-gap: calc(var(--p-iftalabel-input-padding-bottom) - var(--p-form-field-padding-y) / 2);
+    padding-inline-start: var(--app-field-chips-gap);
+    padding-block-end: var(--app-field-chips-gap);
+  }
+  .p-iftalabel ${container} ${chip} {
+    padding-block: calc(var(--p-form-field-padding-y) / 4);
+    padding-inline: var(--p-chip-padding-x);
+  }
+`;
+
 export const NoirPreset = definePreset(Aura, {
   semantic: {
     primary: zincSurface,
@@ -151,8 +163,12 @@ export const NoirPreset = definePreset(Aura, {
     },
     autocomplete: {
       css: `
-        .p-iftalabel .p-autocomplete-input-multiple:has(.p-autocomplete-chip) {
-          padding-inline-start: var(--p-iftalabel-position-x);
+        ${fieldChips('.p-autocomplete-input-multiple', '.p-autocomplete-chip')}
+        span.p-autocomplete-chip-icon {
+          display: flex;
+          cursor: pointer;
+          color: var(--p-chip-remove-icon-color);
+          border-radius: 50%;
         }
       `,
     },
@@ -166,12 +182,7 @@ export const NoirPreset = definePreset(Aura, {
           white-space: normal;
         }
         ${fieldDropdownButton('multiselect')}
-        .p-iftalabel .p-multiselect-display-chip .p-multiselect-label:has(.p-chip) {
-          padding-block-end: calc(var(--p-iftalabel-input-padding-bottom) - var(--p-form-field-padding-y) / 2);
-        }
-        .p-iftalabel .p-multiselect-display-chip .p-multiselect-label .p-chip {
-          padding-block: calc(var(--p-form-field-padding-y) / 4);
-        }
+        ${fieldChips('.p-multiselect-display-chip .p-multiselect-label', '.p-chip')}
       `,
     },
     select: {

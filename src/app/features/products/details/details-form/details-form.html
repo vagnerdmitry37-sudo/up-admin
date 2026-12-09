@@ -17,6 +17,7 @@
     @for (currency of currencies(); track currency.id) {
       <app-number-field
         [label]="priceLabel(currency)"
+        [prefix]="currency.symbol"
         [control]="form().controls.prices.controls[currency.id]"
         [min]="0"
         [fractionDigits]="2"

@@ -19,6 +19,8 @@ export class FormField {
   inputId = `field-${nextId++}`;
   errorId = `${this.inputId}-error`;
   labelId = `${this.inputId}-label`;
+  prefixId = `${this.inputId}-prefix`;
+  suffixId = `${this.inputId}-suffix`;
 
   private state = toSignal(
     toObservable(this.control).pipe(

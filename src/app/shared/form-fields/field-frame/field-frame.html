@@ -1,9 +1,24 @@
-<p-iftalabel>
-  <ng-content />
-  <label [id]="field.labelId" [attr.for]="labelFor() ? field.inputId : null">{{
-    field.label()
-  }}</label>
-</p-iftalabel>
+<ng-template #frame>
+  <p-iftalabel>
+    <ng-content />
+    <label [id]="field.labelId" [attr.for]="labelFor() ? field.inputId : null">{{
+      field.label()
+    }}</label>
+  </p-iftalabel>
+</ng-template>
+@if (prefix() || suffix()) {
+  <p-inputgroup>
+    @if (prefix(); as prefix) {
+      <p-inputgroup-addon [attr.id]="field.prefixId">{{ prefix }}</p-inputgroup-addon>
+    }
+    <ng-container [ngTemplateOutlet]="frame" />
+    @if (suffix(); as suffix) {
+      <p-inputgroup-addon [attr.id]="field.suffixId">{{ suffix }}</p-inputgroup-addon>
+    }
+  </p-inputgroup>
+} @else {
+  <ng-container [ngTemplateOutlet]="frame" />
+}
 @if (field.message(); as message) {
   <p-message
     styleClass="app-field-error"

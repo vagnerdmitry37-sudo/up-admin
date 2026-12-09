@@ -1,4 +1,4 @@
-<app-field-frame>
+<app-field-frame [prefix]="prefix()" [suffix]="suffix()">
   <p-inputnumber
     [inputId]="field.inputId"
     [formControl]="field.control()"
@@ -9,6 +9,6 @@
     [min]="min()"
     fluid
     [invalid]="field.invalid()"
-    [ariaDescribedBy]="field.errorId"
+    [ariaDescribedBy]="describedBy()"
   />
 </app-field-frame>

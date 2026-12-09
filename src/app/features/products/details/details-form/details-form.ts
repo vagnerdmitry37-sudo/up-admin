@@ -58,8 +58,7 @@ export class DetailsForm {
   vehicleLabel = (vehicle: VehicleOption) => vehicle.name;
   searchVehicles = this.detailsService.searchVehicles;
 
-  priceLabel = (currency: Currency) =>
-    `${currency.code} ${currency.symbol}${currency.isBase ? ' (base)' : ''}`;
+  priceLabel = (currency: Currency) => `${currency.code}${currency.isBase ? ' (base)' : ''}`;
 
   calculatedPrices = computed(() =>
     Object.fromEntries(
