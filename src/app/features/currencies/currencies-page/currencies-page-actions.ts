@@ -3,7 +3,7 @@ import { ActionService } from '@shared/actions/action.service';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 
 export interface CurrenciesPageActionsOptions {
-  readonly saveBaseCurrency: () => Promise<unknown>;
+  saveBaseCurrency: () => Promise<unknown>;
 }
 
 export const registerCurrenciesPageActions = (page: CurrenciesPageActionsOptions) => {

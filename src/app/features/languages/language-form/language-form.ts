@@ -17,12 +17,12 @@ export interface LanguageFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageForm {
-  readonly language = input<Language>();
-  readonly copyOf = input<Language>();
+  language = input<Language>();
+  copyOf = input<Language>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly form = this.formBuilder.group({
+  form = this.formBuilder.group({
     code: ['', [Validators.required, Validators.pattern('^[a-z]{2}$')]],
     name: ['', [Validators.required, Validators.maxLength(100)]],
     nativeName: ['', [Validators.required, Validators.maxLength(100)]],

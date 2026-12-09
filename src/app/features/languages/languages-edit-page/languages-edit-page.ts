@@ -10,8 +10,8 @@ import { LanguagesService } from '../languages.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguagesEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
+  id = input<string>();
+  copy = input<string>();
 
-  protected readonly languagesService = inject(LanguagesService);
+  languagesService = inject(LanguagesService);
 }

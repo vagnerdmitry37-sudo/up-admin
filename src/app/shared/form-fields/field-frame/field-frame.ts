@@ -11,7 +11,7 @@ import { Message } from '@openng/optimus-ui/message';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FieldFrame {
-  readonly labelFor = input(true);
+  labelFor = input(true);
 
-  protected readonly field = inject(FormField);
+  field = inject(FormField);
 }

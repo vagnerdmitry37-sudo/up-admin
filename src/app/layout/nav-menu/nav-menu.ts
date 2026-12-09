@@ -17,16 +17,16 @@ import { currentItem } from './current-item';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavMenu {
-  protected readonly actions = inject(ActionService).actions;
-  private readonly router = inject(Router);
-  protected readonly pageLoading = inject(PageLoading);
+  actions = inject(ActionService).actions;
+  private router = inject(Router);
+  pageLoading = inject(PageLoading);
 
-  protected readonly openIcon = OpenngIcons.BARS;
-  protected readonly closeIcon = OpenngIcons.TIMES;
-  protected readonly open = signal(false);
-  protected readonly menuMotion = { onBeforeLeave: () => this.open.set(false) };
+  openIcon = OpenngIcons.BARS;
+  closeIcon = OpenngIcons.TIMES;
+  open = signal(false);
+  menuMotion = { onBeforeLeave: () => this.open.set(false) };
 
-  protected readonly slots: ActionSlot[] = [
+  slots: ActionSlot[] = [
     { name: 'back', label: 'Back', icon: OpenngIcons.ARROW_LEFT },
     { name: 'details', label: 'Details', icon: OpenngIcons.FILE_EDIT },
     { name: 'plan', label: 'Plan', icon: OpenngIcons.LIST },
@@ -35,14 +35,14 @@ export class NavMenu {
 
   immediateAction = (slot: ActionSlot) => immediateActionOf(this.actions(), slot);
 
-  protected readonly items: MenuItem[] = navItems(this.router).map((item) => ({
+  items: MenuItem[] = navItems(this.router).map((item) => ({
     ...item,
     command: () => this.open.set(false),
   }));
 
-  private readonly current = currentItem(this.router, this.items);
+  private current = currentItem(this.router, this.items);
 
-  protected readonly icon = computed(() => {
+  icon = computed(() => {
     const currentItemIcon = this.current()?.icon || OpenngIcons.QUESTION_CIRCLE;
     return this.open() ? OpenngIcons.TIMES : currentItemIcon;
   });

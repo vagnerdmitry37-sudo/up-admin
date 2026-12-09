@@ -28,9 +28,9 @@ const MAX_VEHICLE_OPTIONS = 20;
 
 @Injectable({ providedIn: 'root' })
 export class DetailsService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly imagesUrl = 'images';
-  private readonly productsUrl = 'products';
+  private apiClient = inject(ApiClient);
+  private imagesUrl = 'images';
+  private productsUrl = 'products';
 
   product = (id: string) =>
     this.apiClient
@@ -59,7 +59,7 @@ export class DetailsService {
     return this.withImages(product, value);
   };
 
-  readonly imageWriter: ImageWriter = {
+  imageWriter: ImageWriter = {
     upload: (productId, files) => this.uploadImages(productId, files),
     delete: (ids) => this.deleteImages(ids),
     reorder: (productId, imageIds) => this.updateImageOrder(productId, imageIds),
@@ -104,7 +104,7 @@ export class DetailsService {
     return images ? { ...product, images } : product;
   };
 
-  private readonly deleteImages = (ids: string[]) =>
+  private deleteImages = (ids: string[]) =>
     firstValueFrom(
       this.apiClient.delete<void>(this.imagesUrl, {
         params: { ids },
@@ -112,7 +112,7 @@ export class DetailsService {
       }),
     );
 
-  private readonly updateImageOrder = (productId: string, imageIds: string[]) =>
+  private updateImageOrder = (productId: string, imageIds: string[]) =>
     firstValueFrom(
       this.apiClient.put<Image[]>(`${this.imagesUrl}/order`, {
         entityType: 'Product',

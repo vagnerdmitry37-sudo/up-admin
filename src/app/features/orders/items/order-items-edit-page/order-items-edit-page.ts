@@ -10,11 +10,11 @@ import { OrderItemsService } from '../order-items.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderItemsEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
-  readonly order = input<string>('');
+  id = input<string>();
+  copy = input<string>();
+  order = input<string>('');
 
-  private readonly orderItemsService = inject(OrderItemsService);
+  private orderItemsService = inject(OrderItemsService);
 
-  protected readonly itemsApi = computed(() => this.orderItemsService.forOrder(this.order()));
+  itemsApi = computed(() => this.orderItemsService.forOrder(this.order()));
 }

@@ -11,9 +11,9 @@ import { MeetingPointsService } from '../meeting-points.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MeetingPointsPage {
-  protected readonly meetingPointsService = inject(MeetingPointsService);
+  meetingPointsService = inject(MeetingPointsService);
 
-  protected readonly columns: TableColumn<MeetingPoint>[] = [
+  columns: TableColumn<MeetingPoint>[] = [
     { header: 'Image', image: (meetingPoint) => meetingPoint.thumbnailUrl },
     { header: 'Name', value: (meetingPoint) => meetingPoint.name },
     { header: 'Map link', value: (meetingPoint) => meetingPoint.mapUrl },

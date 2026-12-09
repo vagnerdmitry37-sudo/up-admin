@@ -25,31 +25,29 @@ const HOLD_MS = 800;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmedAction {
-  readonly label = input.required<string>();
-  readonly icon = input.required<string>();
-  readonly action = input.required<RunAction>();
-  readonly holdDuration = input(HOLD_MS);
+  label = input.required<string>();
+  icon = input.required<string>();
+  action = input.required<RunAction>();
+  holdDuration = input(HOLD_MS);
 
-  private readonly ring = viewChild.required(ButtonRing);
-  private readonly outcome = signal<Outcome | undefined>(undefined);
+  private ring = viewChild.required(ButtonRing);
+  private outcome = signal<Outcome | undefined>(undefined);
 
-  protected readonly loading = signal(false);
+  loading = signal(false);
 
-  protected readonly look = outcomeLook(this.outcome, () => this.ring().spinning());
+  look = outcomeLook(this.outcome, () => this.ring().spinning());
 
-  protected readonly blocked = computed(() => Boolean(this.look()) || this.loading());
+  blocked = computed(() => Boolean(this.look()) || this.loading());
 
-  private readonly busy = computed(
-    () => this.loading() || this.ring().spinning() || Boolean(this.look()),
-  );
+  private busy = computed(() => this.loading() || this.ring().spinning() || Boolean(this.look()));
 
-  readonly busyChange = output<boolean>();
+  busyChange = output<boolean>();
 
   constructor() {
     effect(() => this.busyChange.emit(this.busy()));
   }
 
-  protected async run(): Promise<void> {
+  async run(): Promise<void> {
     this.outcome.set(undefined);
     this.loading.set(true);
     try {

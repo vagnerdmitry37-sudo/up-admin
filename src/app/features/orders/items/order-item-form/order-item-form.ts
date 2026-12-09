@@ -20,23 +20,23 @@ const MAX_PASSENGERS = 100;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderItemForm {
-  readonly item = input<OrderItem>();
-  readonly copyOf = input<OrderItem>();
+  item = input<OrderItem>();
+  copyOf = input<OrderItem>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly searchProducts = inject(OrderItemsService).searchProducts;
-  protected readonly productLabel = (product: ProductOption) => product.name;
-  protected readonly minPassengers = MIN_PASSENGERS;
-  protected readonly formValue = computed(() => {
+  searchProducts = inject(OrderItemsService).searchProducts;
+  productLabel = (product: ProductOption) => product.name;
+  minPassengers = MIN_PASSENGERS;
+  formValue = computed(() => {
     const item = this.item();
     return item ? toOrderItemFormValue(item) : undefined;
   });
-  protected readonly copyValue = computed(() => {
+  copyValue = computed(() => {
     const copyOf = this.copyOf();
     return copyOf ? toOrderItemFormValue(copyOf) : undefined;
   });
-  protected readonly form = this.formBuilder.group({
+  form = this.formBuilder.group({
     product: this.formBuilder.control<ProductOption | null>(null, Validators.required),
     startsAt: this.formBuilder.control<Date | null>(null, Validators.required),
     passengers: this.formBuilder.control<number>(MIN_PASSENGERS, [

@@ -8,11 +8,11 @@ import { Theme, UpdateUserSettingsRequest, UserSettings } from './api/models';
 
 @Injectable({ providedIn: 'root' })
 export class UserSettingsService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly sessionService = inject(SessionService);
-  private readonly url = 'user-settings';
+  private apiClient = inject(ApiClient);
+  private sessionService = inject(SessionService);
+  private url = 'user-settings';
 
-  private readonly saved = rxResource({
+  private saved = rxResource({
     params: () => this.sessionService.isAuthenticated() || undefined,
     stream: () =>
       this.apiClient.get<UserSettings>(this.url, {
@@ -21,11 +21,11 @@ export class UserSettingsService {
       }),
   });
 
-  private readonly selectedTheme = signal<Theme | undefined>(undefined);
+  private selectedTheme = signal<Theme | undefined>(undefined);
 
-  readonly settings = computed(() => (this.saved.hasValue() ? this.saved.value() : undefined));
+  settings = computed(() => (this.saved.hasValue() ? this.saved.value() : undefined));
 
-  readonly theme = computed(() => this.selectedTheme() ?? this.settings()?.theme);
+  theme = computed(() => this.selectedTheme() ?? this.settings()?.theme);
 
   async update(request: UpdateUserSettingsRequest): Promise<void> {
     const settings = await firstValueFrom(

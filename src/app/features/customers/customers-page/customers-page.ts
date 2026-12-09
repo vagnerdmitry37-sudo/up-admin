@@ -11,9 +11,9 @@ import { CustomersService } from '../customers.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomersPage {
-  protected readonly customersService = inject(CustomersService);
+  customersService = inject(CustomersService);
 
-  protected readonly columns: TableColumn<Customer>[] = [
+  columns: TableColumn<Customer>[] = [
     { header: 'Name', value: (customer) => customer.name },
     { header: 'Email', value: (customer) => customer.email },
     { header: 'Phone', value: (customer) => customer.phone },

@@ -10,14 +10,14 @@ const REFRESH_LOCK_NAME = 'up-auth-refresh';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {
-  private readonly api = inject(ApiClient);
-  private readonly authUrl = 'auth';
-  private readonly token = signal<string | null>(null);
+  private api = inject(ApiClient);
+  private authUrl = 'auth';
+  private token = signal<string | null>(null);
   private expiresAt: number | null = null;
   private refreshing: Promise<string | null> | null = null;
 
-  readonly accessToken = this.token.asReadonly();
-  readonly isAuthenticated = computed(() => this.token() !== null);
+  accessToken = this.token.asReadonly();
+  isAuthenticated = computed(() => this.token() !== null);
 
   async login(email: string, password: string): Promise<boolean> {
     try {

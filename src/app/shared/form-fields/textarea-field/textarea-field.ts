@@ -24,13 +24,13 @@ import { startWith, switchMap } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextareaField {
-  readonly rows = input(4);
+  rows = input(4);
 
-  protected readonly field = inject(FormField);
+  field = inject(FormField);
 
-  private readonly textarea = viewChild.required(Textarea);
-  private readonly textareaElement = viewChild.required(Textarea, { read: ElementRef });
-  private readonly value = toSignal(
+  private textarea = viewChild.required(Textarea);
+  private textareaElement = viewChild.required(Textarea, { read: ElementRef });
+  private value = toSignal(
     toObservable(this.field.control).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
     ),

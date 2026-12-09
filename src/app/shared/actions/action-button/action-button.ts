@@ -12,11 +12,11 @@ import { AppMotion, IconMotion } from '@shared/motion/motion';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActionButton {
-  readonly label = input.required<string>();
-  readonly icon = input.required<string>();
-  readonly iconMotion = input<IconMotion>('icon-swap');
-  readonly disabled = input(false);
-  readonly link = input<UrlTree | null>();
+  label = input.required<string>();
+  icon = input.required<string>();
+  iconMotion = input<IconMotion>('icon-swap');
+  disabled = input(false);
+  link = input<UrlTree | null>();
 
-  readonly pressed = output<void>();
+  pressed = output<void>();
 }

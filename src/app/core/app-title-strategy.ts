@@ -5,7 +5,7 @@ import { routeTitles } from './route-titles';
 
 @Injectable()
 export class AppTitleStrategy extends TitleStrategy {
-  private readonly title = inject(Title);
+  private title = inject(Title);
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const pageTitle = routeTitles(snapshot.root).join(' / ');

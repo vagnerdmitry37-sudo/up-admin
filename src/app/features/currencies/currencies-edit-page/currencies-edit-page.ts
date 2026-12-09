@@ -10,8 +10,8 @@ import { CurrenciesService } from '../currencies.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CurrenciesEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
+  id = input<string>();
+  copy = input<string>();
 
-  protected readonly currenciesService = inject(CurrenciesService);
+  currenciesService = inject(CurrenciesService);
 }

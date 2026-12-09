@@ -13,10 +13,10 @@ import { FormField, formFieldHost } from '../form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectField {
-  readonly options = input.required<Select['options']>();
-  readonly withIcons = input(false);
-  readonly searchable = input(false);
-  readonly placeholder = input<string>();
-  readonly clearable = input(false);
-  protected readonly field = inject(FormField);
+  options = input.required<Select['options']>();
+  withIcons = input(false);
+  searchable = input(false);
+  placeholder = input<string>();
+  clearable = input(false);
+  field = inject(FormField);
 }

@@ -19,7 +19,7 @@ const MAX_PRODUCT_OPTIONS = 20;
 
 @Injectable({ providedIn: 'root' })
 export class OrderItemsService {
-  private readonly apiClient = inject(ApiClient);
+  private apiClient = inject(ApiClient);
 
   forOrder = (
     orderId: string,

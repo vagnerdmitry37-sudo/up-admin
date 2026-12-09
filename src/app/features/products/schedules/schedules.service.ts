@@ -7,9 +7,9 @@ import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class SchedulesService {
-  private readonly apiClient = inject(ApiClient);
+  private apiClient = inject(ApiClient);
 
-  private readonly url = (productId: string) => `products/${productId}/schedule`;
+  private url = (productId: string) => `products/${productId}/schedule`;
 
   schedule = (productId: () => string) =>
     rxResource({

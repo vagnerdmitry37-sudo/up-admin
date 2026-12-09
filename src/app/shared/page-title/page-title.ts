@@ -7,5 +7,5 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PageTitle {
-  readonly heading = input.required<string>();
+  heading = input.required<string>();
 }

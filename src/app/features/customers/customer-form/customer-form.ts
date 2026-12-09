@@ -17,12 +17,12 @@ export interface CustomerFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomerForm {
-  readonly customer = input<Customer>();
-  readonly copyOf = input<Customer>();
+  customer = input<Customer>();
+  copyOf = input<Customer>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly form = this.formBuilder.group({
+  form = this.formBuilder.group({
     name: ['', [Validators.required, Validators.maxLength(200)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
     phone: ['', [Validators.required, Validators.maxLength(50)]],

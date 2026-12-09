@@ -34,16 +34,16 @@ const MAX_FILE_BYTES = 10 * MEGABYTE;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImageUpload {
-  readonly entityId = input<string>();
-  readonly savedImages = input<Image[]>();
-  readonly writer = input.required<ImageWriter>();
-  readonly control = input.required<FormControl<readonly GalleryImage[]>>();
+  entityId = input<string>();
+  savedImages = input<Image[]>();
+  writer = input.required<ImageWriter>();
+  control = input.required<FormControl<readonly GalleryImage[]>>();
 
-  private readonly appMessageService = inject(AppMessageService);
-  private readonly fileUpload = viewChild(FileUpload);
+  private appMessageService = inject(AppMessageService);
+  private fileUpload = viewChild(FileUpload);
 
-  protected readonly gallery = imageGallery(this.savedImages);
-  protected readonly maxFileBytes = MAX_FILE_BYTES;
+  gallery = imageGallery(this.savedImages);
+  maxFileBytes = MAX_FILE_BYTES;
 
   constructor() {
     inject(DestroyRef).onDestroy(this.gallery.dispose);
@@ -63,14 +63,13 @@ export class ImageUpload {
     }));
   }
 
-  protected readonly isSelected = (image: GalleryImage) =>
-    this.gallery.selection().includes(image.id);
+  isSelected = (image: GalleryImage) => this.gallery.selection().includes(image.id);
 
-  protected readonly openFilePicker = () => this.fileUpload()?.choose();
+  openFilePicker = () => this.fileUpload()?.choose();
 
-  protected readonly keepsUploadCardLast = (index: number) => index < this.gallery.images().length;
+  keepsUploadCardLast = (index: number) => index < this.gallery.images().length;
 
-  protected stage(files: File[]): void {
+  stage(files: File[]): void {
     const accepted = [...files];
     const fileUpload = this.fileUpload();
     for (const rejection of (fileUpload?.msgs ?? []) as FileRejection[]) {
@@ -87,7 +86,7 @@ export class ImageUpload {
     this.gallery.stage(accepted);
   }
 
-  protected async reorder({ previousIndex, currentIndex }: CdkDragDrop<unknown>): Promise<void> {
+  async reorder({ previousIndex, currentIndex }: CdkDragDrop<unknown>): Promise<void> {
     const previous = this.gallery.move(previousIndex, currentIndex);
     const entityId = this.entityId();
     const savedOrder = savedIdsOf(this.gallery.images());
@@ -102,7 +101,7 @@ export class ImageUpload {
     }
   }
 
-  private readonly deleteSelected = async () => {
+  private deleteSelected = async () => {
     const selected = this.gallery.selection();
     const savedIds = savedIdsOf(this.gallery.images()).filter((id) => selected.includes(id));
     if (savedIds.length > 0) {
@@ -111,6 +110,6 @@ export class ImageUpload {
     this.gallery.remove(selected);
   };
 
-  private readonly showUploadError = (detail: string) =>
+  private showUploadError = (detail: string) =>
     this.appMessageService.error('Image not added', detail);
 }

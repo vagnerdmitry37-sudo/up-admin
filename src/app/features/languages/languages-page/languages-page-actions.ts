@@ -3,7 +3,7 @@ import { ActionService } from '@shared/actions/action.service';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 
 export interface LanguagesPageActionsOptions {
-  readonly saveDefaultLanguage: () => Promise<unknown>;
+  saveDefaultLanguage: () => Promise<unknown>;
 }
 
 export const registerLanguagesPageActions = (page: LanguagesPageActionsOptions) => {

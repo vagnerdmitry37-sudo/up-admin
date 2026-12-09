@@ -4,15 +4,11 @@ import { ReferenceData } from '@core/api/models';
 
 @Injectable({ providedIn: 'root' })
 export class ReferenceDataService {
-  private readonly referenceData = inject(ApiClient).resource<ReferenceData>(
-    () => 'reference-data',
-  );
+  private referenceData = inject(ApiClient).resource<ReferenceData>(() => 'reference-data');
 
-  readonly productTypes = computed(() => this.referenceData.value()?.productTypes ?? []);
-  readonly productStatuses = computed(() => this.referenceData.value()?.productStatuses ?? []);
-  readonly themes = computed(() => this.referenceData.value()?.themes ?? []);
-  readonly daysOfWeek = computed(() => this.referenceData.value()?.daysOfWeek ?? []);
-  readonly scheduleAvailabilities = computed(
-    () => this.referenceData.value()?.scheduleAvailabilities ?? [],
-  );
+  productTypes = computed(() => this.referenceData.value()?.productTypes ?? []);
+  productStatuses = computed(() => this.referenceData.value()?.productStatuses ?? []);
+  themes = computed(() => this.referenceData.value()?.themes ?? []);
+  daysOfWeek = computed(() => this.referenceData.value()?.daysOfWeek ?? []);
+  scheduleAvailabilities = computed(() => this.referenceData.value()?.scheduleAvailabilities ?? []);
 }

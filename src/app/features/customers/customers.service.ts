@@ -5,8 +5,7 @@ import { entityApi } from '@core/entity-api';
 
 @Injectable({ providedIn: 'root' })
 export class CustomersService {
-  readonly api = entityApi<Customer, CreateCustomerRequest, UpdateCustomerRequest>(
-    inject(ApiClient),
-    { url: 'customers' },
-  );
+  api = entityApi<Customer, CreateCustomerRequest, UpdateCustomerRequest>(inject(ApiClient), {
+    url: 'customers',
+  });
 }

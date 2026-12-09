@@ -7,9 +7,9 @@ import { FAILURE_SUMMARY } from '@core/request-error.interceptor';
 type ParamValue = string | number | boolean;
 
 export interface ApiRequestOptions {
-  readonly params?: HttpParams | Record<string, ParamValue | readonly ParamValue[]>;
-  readonly failureSummary?: string;
-  readonly pageData?: boolean;
+  params?: HttpParams | Record<string, ParamValue | readonly ParamValue[]>;
+  failureSummary?: string;
+  pageData?: boolean;
 }
 
 const httpContext = (options?: ApiRequestOptions) => {
@@ -24,23 +24,23 @@ const httpOptions = (options?: ApiRequestOptions) => ({
 
 @Injectable({ providedIn: 'root' })
 export class ApiClient {
-  private readonly httpClient = inject(HttpClient);
-  private readonly apiBaseUrl = inject(API_BASE_URL);
+  private httpClient = inject(HttpClient);
+  private apiBaseUrl = inject(API_BASE_URL);
 
-  private readonly apiUrl = (path: string) => `${this.apiBaseUrl}/${path}`;
+  private apiUrl = (path: string) => `${this.apiBaseUrl}/${path}`;
 
-  readonly get = <T>(path: string, options?: ApiRequestOptions) =>
+  get = <T>(path: string, options?: ApiRequestOptions) =>
     this.httpClient.get<T>(this.apiUrl(path), httpOptions(options));
 
-  readonly post = <T>(path: string, body: unknown, options?: ApiRequestOptions) =>
+  post = <T>(path: string, body: unknown, options?: ApiRequestOptions) =>
     this.httpClient.post<T>(this.apiUrl(path), body, httpOptions(options));
 
-  readonly put = <T>(path: string, body: unknown, options?: ApiRequestOptions) =>
+  put = <T>(path: string, body: unknown, options?: ApiRequestOptions) =>
     this.httpClient.put<T>(this.apiUrl(path), body, httpOptions(options));
 
-  readonly delete = <T>(path: string, options?: ApiRequestOptions) =>
+  delete = <T>(path: string, options?: ApiRequestOptions) =>
     this.httpClient.delete<T>(this.apiUrl(path), httpOptions(options));
 
-  readonly resource = <T>(path: () => string, options?: ApiRequestOptions) =>
+  resource = <T>(path: () => string, options?: ApiRequestOptions) =>
     httpResource<T>(() => ({ url: this.apiUrl(path()), context: httpContext(options) }));
 }

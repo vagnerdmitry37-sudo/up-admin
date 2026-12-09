@@ -62,24 +62,24 @@ const requiresNameInUsedLanguages =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VehicleForm {
-  readonly vehicle = input<VehicleDetails>();
-  readonly copyOf = input<VehicleDetails>();
-  readonly languages = input<Language[]>();
+  vehicle = input<VehicleDetails>();
+  copyOf = input<VehicleDetails>();
+  languages = input<Language[]>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly minPassengers = MIN_PASSENGERS;
-  protected readonly imageWriter = inject(VehiclesService).imageWriter;
+  minPassengers = MIN_PASSENGERS;
+  imageWriter = inject(VehiclesService).imageWriter;
 
-  protected readonly form = computed(() => {
+  form = computed(() => {
     const languages = this.languages();
     return languages ? this.vehicleForm(languages) : undefined;
   });
-  protected readonly formValue = computed(() => {
+  formValue = computed(() => {
     const vehicle = this.vehicle();
     return vehicle ? toVehicleFormValue(vehicle) : undefined;
   });
-  protected readonly copyValue = computed((): VehicleFormValue | undefined => {
+  copyValue = computed((): VehicleFormValue | undefined => {
     const copyOf = this.copyOf();
     return copyOf ? toVehicleFormValue(copyOf) : undefined;
   });
@@ -101,14 +101,14 @@ export class VehicleForm {
     });
   }
 
-  private readonly luggageControl = () =>
+  private luggageControl = () =>
     this.formBuilder.control<number | null>(0, [
       Validators.required,
       Validators.min(0),
       Validators.max(MAX_CAPACITY),
     ]);
 
-  private readonly languageTextsGroup = (): LanguageTextsGroup =>
+  private languageTextsGroup = (): LanguageTextsGroup =>
     this.formBuilder.group({
       name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
       description: ['', [Validators.maxLength(DESCRIPTION_MAX_LENGTH)]],

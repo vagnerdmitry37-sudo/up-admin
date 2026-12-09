@@ -19,10 +19,10 @@ import { registerCurrenciesPageActions } from './currencies-page-actions';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CurrenciesPage {
-  protected readonly currenciesService = inject(CurrenciesService);
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  currenciesService = inject(CurrenciesService);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly columns: TableColumn<Currency>[] = [
+  columns: TableColumn<Currency>[] = [
     { header: 'Code', value: (currency) => currency.code },
     { header: 'Name', value: (currency) => currency.name },
     { header: 'Symbol', value: (currency) => currency.symbol },
@@ -30,22 +30,20 @@ export class CurrenciesPage {
     { header: 'Created', value: (currency) => currency.createdAt },
   ];
 
-  protected readonly currencies = this.currenciesService.currencies();
-  protected readonly listApi = loadedListApi(this.currencies, this.currenciesService.api);
-  private readonly items = computed(() =>
-    this.currencies.hasValue() ? this.currencies.value().items : [],
-  );
-  protected readonly currencyOptions = computed(() =>
+  currencies = this.currenciesService.currencies();
+  listApi = loadedListApi(this.currencies, this.currenciesService.api);
+  private items = computed(() => (this.currencies.hasValue() ? this.currencies.value().items : []));
+  currencyOptions = computed(() =>
     this.items().map((currency) => ({
       label: `${currency.code} · ${currency.name}`,
       value: currency.id,
     })),
   );
-  protected readonly baseCurrency = computed(() => {
+  baseCurrency = computed(() => {
     const base = this.items().find((currency) => currency.isBase);
     return base ? { currencyId: base.id } : undefined;
   });
-  protected readonly form = this.formBuilder.group({ currencyId: [''] });
+  form = this.formBuilder.group({ currencyId: [''] });
 
   constructor() {
     registerCurrenciesPageActions({

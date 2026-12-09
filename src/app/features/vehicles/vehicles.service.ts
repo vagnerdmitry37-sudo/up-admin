@@ -25,21 +25,16 @@ const IMAGE_ENTITY_TYPE: ImageEntityType = 'Vehicle';
 
 @Injectable({ providedIn: 'root' })
 export class VehiclesService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly imagesUrl = 'images';
-  private readonly vehiclesApi = entityApi<
+  private apiClient = inject(ApiClient);
+  private imagesUrl = 'images';
+  private vehiclesApi = entityApi<
     VehicleDetails,
     CreateVehicleRequest,
     UpdateVehicleRequest,
     Vehicle
   >(this.apiClient, { url: 'vehicles' });
 
-  readonly api: EntityApi<
-    VehicleDetails,
-    VehicleFormValue,
-    EntityUpdate<VehicleFormValue>,
-    Vehicle
-  > = {
+  api: EntityApi<VehicleDetails, VehicleFormValue, EntityUpdate<VehicleFormValue>, Vehicle> = {
     ...this.vehiclesApi,
     create: async (values) =>
       this.withImages(
@@ -53,7 +48,7 @@ export class VehiclesService {
       ),
   };
 
-  readonly imageWriter: ImageWriter = {
+  imageWriter: ImageWriter = {
     upload: (vehicleId, files) => this.uploadImages(vehicleId, files),
     delete: (ids) => this.deleteImages(ids),
     reorder: (vehicleId, imageIds) => this.updateImageOrder(vehicleId, imageIds),
@@ -79,7 +74,7 @@ export class VehiclesService {
     });
   }
 
-  private readonly deleteImages = (ids: string[]) =>
+  private deleteImages = (ids: string[]) =>
     firstValueFrom(
       this.apiClient.delete<void>(this.imagesUrl, {
         params: { ids },
@@ -87,7 +82,7 @@ export class VehiclesService {
       }),
     );
 
-  private readonly updateImageOrder = (vehicleId: string, imageIds: string[]) =>
+  private updateImageOrder = (vehicleId: string, imageIds: string[]) =>
     firstValueFrom(
       this.apiClient.put<Image[]>(`${this.imagesUrl}/order`, {
         entityType: IMAGE_ENTITY_TYPE,

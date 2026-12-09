@@ -25,16 +25,16 @@ const IMAGE_ENTITY_TYPE: ImageEntityType = 'MeetingPoint';
 
 @Injectable({ providedIn: 'root' })
 export class MeetingPointsService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly imagesUrl = 'images';
-  private readonly meetingPointsApi = entityApi<
+  private apiClient = inject(ApiClient);
+  private imagesUrl = 'images';
+  private meetingPointsApi = entityApi<
     MeetingPointDetails,
     CreateMeetingPointRequest,
     UpdateMeetingPointRequest,
     MeetingPoint
   >(this.apiClient, { url: 'meeting-points' });
 
-  readonly api: EntityApi<
+  api: EntityApi<
     MeetingPointDetails,
     MeetingPointFormValue,
     EntityUpdate<MeetingPointFormValue>,
@@ -53,7 +53,7 @@ export class MeetingPointsService {
       ),
   };
 
-  readonly imageWriter: ImageWriter = {
+  imageWriter: ImageWriter = {
     upload: (meetingPointId, files) => this.uploadImages(meetingPointId, files),
     delete: (ids) => this.deleteImages(ids),
     reorder: (meetingPointId, imageIds) => this.updateImageOrder(meetingPointId, imageIds),
@@ -86,7 +86,7 @@ export class MeetingPointsService {
     });
   }
 
-  private readonly deleteImages = (ids: string[]) =>
+  private deleteImages = (ids: string[]) =>
     firstValueFrom(
       this.apiClient.delete<void>(this.imagesUrl, {
         params: { ids },
@@ -94,7 +94,7 @@ export class MeetingPointsService {
       }),
     );
 
-  private readonly updateImageOrder = (meetingPointId: string, imageIds: string[]) =>
+  private updateImageOrder = (meetingPointId: string, imageIds: string[]) =>
     firstValueFrom(
       this.apiClient.put<Image[]>(`${this.imagesUrl}/order`, {
         entityType: IMAGE_ENTITY_TYPE,

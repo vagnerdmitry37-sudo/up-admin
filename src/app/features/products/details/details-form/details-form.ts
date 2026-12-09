@@ -116,53 +116,51 @@ const requiresTextsInUsedLanguages =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DetailsForm {
-  readonly product = input<ProductDetails>();
-  readonly copyOf = input<ProductDetails>();
-  readonly currencies = input<Currency[]>();
-  readonly languages = input<Language[]>();
+  product = input<ProductDetails>();
+  copyOf = input<ProductDetails>();
+  currencies = input<Currency[]>();
+  languages = input<Language[]>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  private readonly referenceDataService = inject(ReferenceDataService);
-  protected readonly productTypes = this.referenceDataService.productTypes;
-  protected readonly productStatuses = this.referenceDataService.productStatuses;
-  protected readonly form = computed(() => {
+  private referenceDataService = inject(ReferenceDataService);
+  productTypes = this.referenceDataService.productTypes;
+  productStatuses = this.referenceDataService.productStatuses;
+  form = computed(() => {
     const currencies = this.currencies();
     const languages = this.languages();
     return currencies && languages ? this.productForm(currencies, languages) : undefined;
   });
-  protected readonly formValue = computed(() => {
+  formValue = computed(() => {
     const product = this.product();
     return product ? toDetailsFormValue(product, this.defaultLanguageCode()) : undefined;
   });
-  protected readonly copyValue = computed((): DetailsFormValue | undefined => {
+  copyValue = computed((): DetailsFormValue | undefined => {
     const copyOf = this.copyOf();
     return copyOf
       ? { ...toDetailsFormValue(copyOf, this.defaultLanguageCode()), status: NEW_PRODUCT_STATUS }
       : undefined;
   });
 
-  private readonly defaultLanguageCode = computed(() =>
-    defaultLanguageCode(this.languages() ?? []),
-  );
+  private defaultLanguageCode = computed(() => defaultLanguageCode(this.languages() ?? []));
 
-  protected readonly pricesHeading = computed(() => {
+  pricesHeading = computed(() => {
     const pricingType = this.product()?.pricingType;
     return pricingType ? `Prices · ${pricingTypeLabel(pricingType)}` : 'Prices';
   });
 
-  protected readonly meetingPointLabel = (meetingPoint: MeetingPointOption) => meetingPoint.name;
+  meetingPointLabel = (meetingPoint: MeetingPointOption) => meetingPoint.name;
 
-  private readonly detailsService = inject(DetailsService);
-  protected readonly imageWriter = this.detailsService.imageWriter;
-  protected readonly searchMeetingPoints = this.detailsService.searchMeetingPoints;
-  protected readonly vehicleLabel = (vehicle: VehicleOption) => vehicle.name;
-  protected readonly searchVehicles = this.detailsService.searchVehicles;
+  private detailsService = inject(DetailsService);
+  imageWriter = this.detailsService.imageWriter;
+  searchMeetingPoints = this.detailsService.searchMeetingPoints;
+  vehicleLabel = (vehicle: VehicleOption) => vehicle.name;
+  searchVehicles = this.detailsService.searchVehicles;
 
-  protected readonly priceLabel = (currency: Currency) =>
+  priceLabel = (currency: Currency) =>
     `${currency.code} ${currency.symbol}${currency.isBase ? ' (base)' : ''}`;
 
-  protected readonly calculatedPrices = computed(() =>
+  calculatedPrices = computed(() =>
     Object.fromEntries(
       (this.product() ?? this.copyOf())?.prices
         .filter((price) => price.isCalculated)
@@ -211,7 +209,7 @@ export class DetailsForm {
     );
   }
 
-  private readonly languageTextsGroup = (): LanguageTextsGroup =>
+  private languageTextsGroup = (): LanguageTextsGroup =>
     this.formBuilder.group({
       name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
       shortDescription: ['', [Validators.maxLength(SHORT_DESCRIPTION_MAX_LENGTH)]],

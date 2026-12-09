@@ -16,13 +16,13 @@ const HEADING_FORMAT = 'header';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditorField {
-  protected readonly field = inject(FormField);
-  protected readonly formats = [HEADING_FORMAT];
-  protected readonly passThrough: EditorPassThrough = {
+  field = inject(FormField);
+  formats = [HEADING_FORMAT];
+  passThrough: EditorPassThrough = {
     toolbar: { style: { paddingBottom: '0' } },
   };
 
-  protected readonly labelEditor = ({ editor }: EditorInitEvent) => {
+  labelEditor = ({ editor }: EditorInitEvent) => {
     const root = (editor as { root: HTMLElement }).root;
     root.setAttribute('aria-labelledby', this.field.labelId);
     root.setAttribute('aria-describedby', this.field.errorId);

@@ -16,22 +16,22 @@ import { AppButton } from '@shared/button/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
-  private readonly sessionService = inject(SessionService);
-  private readonly router = inject(Router);
+  private sessionService = inject(SessionService);
+  private router = inject(Router);
 
-  protected readonly form = inject(NonNullableFormBuilder).group({
+  form = inject(NonNullableFormBuilder).group({
     email: ['', [Validators.required, Validators.email, Validators.maxLength(256)]],
     password: ['', [Validators.required, Validators.maxLength(128)]],
   });
-  protected readonly submitting = signal(false);
-  protected readonly credentialsRejected = signal(false);
+  submitting = signal(false);
+  credentialsRejected = signal(false);
 
-  protected showsError(field: keyof typeof this.form.controls): boolean {
+  showsError(field: keyof typeof this.form.controls): boolean {
     const control = this.form.controls[field];
     return control.touched && control.invalid;
   }
 
-  protected async submit(): Promise<void> {
+  async submit(): Promise<void> {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

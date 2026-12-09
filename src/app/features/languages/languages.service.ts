@@ -15,10 +15,10 @@ const MAX_LANGUAGES = 100;
 
 @Injectable({ providedIn: 'root' })
 export class LanguagesService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly url = 'languages';
+  private apiClient = inject(ApiClient);
+  private url = 'languages';
 
-  readonly api = entityApi<Language, CreateLanguageRequest, UpdateLanguageRequest>(this.apiClient, {
+  api = entityApi<Language, CreateLanguageRequest, UpdateLanguageRequest>(this.apiClient, {
     url: this.url,
   });
 

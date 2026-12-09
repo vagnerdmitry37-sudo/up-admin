@@ -14,17 +14,16 @@ import { FormField, formFieldHost } from '../form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchField<T> {
-  readonly search = input.required<(query: string) => Observable<T[]>>();
-  readonly optionLabel = input.required<(option: T) => string>();
-  readonly multiple = input(false);
+  search = input.required<(query: string) => Observable<T[]>>();
+  optionLabel = input.required<(option: T) => string>();
+  multiple = input(false);
 
-  protected readonly field = inject(FormField);
-  private readonly queries = new Subject<string>();
-  protected readonly suggestions = toSignal(
+  field = inject(FormField);
+  private queries = new Subject<string>();
+  suggestions = toSignal(
     this.queries.pipe(switchMap((query) => this.search()(query).pipe(catchError(() => of([]))))),
     { initialValue: [] },
   );
 
-  protected readonly complete = (event: AutoCompleteCompleteEvent) =>
-    this.queries.next(event.query);
+  complete = (event: AutoCompleteCompleteEvent) => this.queries.next(event.query);
 }

@@ -6,8 +6,8 @@ import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly url = 'products';
+  private apiClient = inject(ApiClient);
+  private url = 'products';
 
   list = (first: number, rows: number) =>
     this.apiClient.get<ProductsPageResponse>(this.url, {

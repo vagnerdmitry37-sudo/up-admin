@@ -21,25 +21,25 @@ export interface SelectButtonOption<Value> {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectButtonField<Value> {
-  readonly options = input.required<SelectButtonOption<Value>[]>();
-  readonly allLabel = input('');
+  options = input.required<SelectButtonOption<Value>[]>();
+  allLabel = input('');
 
-  protected readonly field = inject(FormField);
-  protected readonly allToggleId = `${this.field.inputId}-all`;
+  field = inject(FormField);
+  allToggleId = `${this.field.inputId}-all`;
 
-  private readonly control = computed(() => this.field.control() as FormControl<Value[] | null>);
-  private readonly selected = toSignal(
+  private control = computed(() => this.field.control() as FormControl<Value[] | null>);
+  private selected = toSignal(
     toObservable(this.control).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
     ),
     { initialValue: null },
   );
-  protected readonly allSelected = computed(() => {
+  allSelected = computed(() => {
     const selected = this.selected() ?? [];
     return this.options().every((option) => selected.includes(option.value));
   });
 
-  protected readonly selectAll = (all: boolean) => {
+  selectAll = (all: boolean) => {
     const control = this.control();
     control.setValue(all ? this.options().map((option) => option.value) : []);
     control.markAsDirty();

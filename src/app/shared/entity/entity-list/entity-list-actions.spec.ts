@@ -10,7 +10,7 @@ const afterDelete = vi.fn();
 
 @Component({ template: '' })
 class ListPage {
-  readonly selectedId = signal<string | undefined>(undefined);
+  selectedId = signal<string | undefined>(undefined);
 
   constructor() {
     registerEntityListActions({

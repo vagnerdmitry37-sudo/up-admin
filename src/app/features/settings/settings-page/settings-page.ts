@@ -13,10 +13,10 @@ import { SelectButton } from '@openng/optimus-ui/selectbutton';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SettingsPage {
-  private readonly userSettingsService = inject(UserSettingsService);
+  private userSettingsService = inject(UserSettingsService);
 
-  protected readonly themes = inject(ReferenceDataService).themes;
-  protected readonly theme = this.userSettingsService.theme;
+  themes = inject(ReferenceDataService).themes;
+  theme = this.userSettingsService.theme;
 
-  protected readonly selectTheme = (theme: Theme) => this.userSettingsService.selectTheme(theme);
+  selectTheme = (theme: Theme) => this.userSettingsService.selectTheme(theme);
 }

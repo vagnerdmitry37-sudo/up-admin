@@ -13,12 +13,12 @@ import { SchedulesService } from '../schedules.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SchedulePage {
-  readonly id = input('');
+  id = input('');
 
-  private readonly schedulesService = inject(SchedulesService);
-  private readonly entityDrafts = inject(EntityDrafts);
+  private schedulesService = inject(SchedulesService);
+  private entityDrafts = inject(EntityDrafts);
 
-  protected readonly schedule = this.schedulesService.schedule(this.id);
+  schedule = this.schedulesService.schedule(this.id);
 
   constructor() {
     inject(ActionService).register(() => ({

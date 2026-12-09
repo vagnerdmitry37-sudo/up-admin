@@ -10,9 +10,9 @@ import { MeetingPointsService } from '../meeting-points.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MeetingPointsEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
+  id = input<string>();
+  copy = input<string>();
 
-  protected readonly meetingPointsService = inject(MeetingPointsService);
-  protected readonly languages = this.meetingPointsService.languages();
+  meetingPointsService = inject(MeetingPointsService);
+  languages = this.meetingPointsService.languages();
 }

@@ -20,19 +20,19 @@ const HOLD_MS = 800;
   },
 })
 export class Hold {
-  readonly holdDuration = input(HOLD_MS);
-  readonly holdDisabled = input(false);
-  readonly held = output<void>();
+  holdDuration = input(HOLD_MS);
+  holdDisabled = input(false);
+  held = output<void>();
 
-  private readonly holdProgress = signal<number | undefined>(undefined);
-  readonly progress = this.holdProgress.asReadonly();
+  private holdProgress = signal<number | undefined>(undefined);
+  progress = this.holdProgress.asReadonly();
   private frame = 0;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.cancel());
   }
 
-  protected start(event: Event): void {
+  start(event: Event): void {
     const secondaryButton = event instanceof MouseEvent && event.button !== 0;
     const repeatedKey = event instanceof KeyboardEvent && event.repeat;
     if (
@@ -61,7 +61,7 @@ export class Hold {
     this.frame = requestAnimationFrame(advance);
   }
 
-  protected cancel(): void {
+  cancel(): void {
     cancelAnimationFrame(this.frame);
     this.holdProgress.set(undefined);
   }

@@ -22,13 +22,13 @@ import { EntityDrafts } from '../entity-drafts/entity-drafts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EntityForm {
-  readonly form = input.required<FormGroup>();
-  readonly value = input<object>();
-  readonly copyOf = input<object>();
+  form = input.required<FormGroup>();
+  value = input<object>();
+  copyOf = input<object>();
 
-  private readonly entityDrafts = inject(EntityDrafts, { optional: true });
-  private readonly savedValue = signal<unknown>(undefined);
-  private readonly formState = toSignal(
+  private entityDrafts = inject(EntityDrafts, { optional: true });
+  private savedValue = signal<unknown>(undefined);
+  private formState = toSignal(
     toObservable(this.form).pipe(
       switchMap((form) =>
         form.events.pipe(
@@ -38,11 +38,11 @@ export class EntityForm {
       ),
     ),
   );
-  private readonly changed = computed(() => {
+  private changed = computed(() => {
     const state = this.formState();
     return state !== undefined && !ObjectUtils.equals(state.value, this.savedValue());
   });
-  private readonly valid = computed(() => this.formState()?.valid ?? true);
+  private valid = computed(() => this.formState()?.valid ?? true);
 
   constructor() {
     effect(() => {

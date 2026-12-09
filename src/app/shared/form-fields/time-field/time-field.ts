@@ -13,6 +13,6 @@ import { FormField, formFieldHost } from '../form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TimeField {
-  protected readonly field = inject(FormField);
-  protected readonly showClear = showClearAfterFirstRender();
+  field = inject(FormField);
+  showClear = showClearAfterFirstRender();
 }

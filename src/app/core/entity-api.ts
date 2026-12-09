@@ -10,15 +10,15 @@ export interface EntityListPage<L> {
 }
 
 export interface EntityListApi<L> {
-  readonly list: (first: number, rows: number) => Observable<EntityListPage<L>>;
-  readonly delete: (ids: string[]) => Promise<void>;
-  readonly move: (id: string, targetId: string) => Promise<void>;
+  list: (first: number, rows: number) => Observable<EntityListPage<L>>;
+  delete: (ids: string[]) => Promise<void>;
+  move: (id: string, targetId: string) => Promise<void>;
 }
 
 export interface EntityEditApi<T, C, U> {
-  readonly get: (ids: string[]) => Observable<T[]>;
-  readonly create: (requests: C[]) => Promise<T[]>;
-  readonly update: (requests: U[]) => Promise<T[]>;
+  get: (ids: string[]) => Observable<T[]>;
+  create: (requests: C[]) => Promise<T[]>;
+  update: (requests: U[]) => Promise<T[]>;
 }
 
 export interface EntityApi<T, C, U, L = T> extends EntityListApi<L>, EntityEditApi<T, C, U> {}

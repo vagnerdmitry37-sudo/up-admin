@@ -4,7 +4,7 @@ import { AppMessageService } from '@core/app-message.service';
 
 @Injectable()
 export class AppErrorHandler implements ErrorHandler {
-  private readonly messageService = inject(AppMessageService);
+  private messageService = inject(AppMessageService);
 
   handleError(error: unknown): void {
     console.error(error);

@@ -8,10 +8,10 @@ import { Button as OptimusButton } from '@openng/optimus-ui/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppButton {
-  readonly label = input.required<string>();
-  readonly icon = input<string>();
-  readonly type = input<'button' | 'submit'>('button');
-  readonly disabled = input(false, { transform: booleanAttribute });
-  readonly loading = input(false, { transform: booleanAttribute });
-  readonly fluid = input(false, { transform: booleanAttribute });
+  label = input.required<string>();
+  icon = input<string>();
+  type = input<'button' | 'submit'>('button');
+  disabled = input(false, { transform: booleanAttribute });
+  loading = input(false, { transform: booleanAttribute });
+  fluid = input(false, { transform: booleanAttribute });
 }

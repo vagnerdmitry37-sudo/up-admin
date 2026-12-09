@@ -19,12 +19,12 @@ export interface CurrencyFormValue {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CurrencyForm {
-  readonly currency = input<Currency>();
-  readonly copyOf = input<Currency>();
+  currency = input<Currency>();
+  copyOf = input<Currency>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly form = this.formBuilder.group({
+  form = this.formBuilder.group({
     code: ['', [Validators.required, Validators.pattern('^[A-Z]{3}$')]],
     name: ['', [Validators.required, Validators.maxLength(100)]],
     symbol: ['', [Validators.required, Validators.maxLength(5)]],
@@ -33,7 +33,7 @@ export class CurrencyForm {
       Validators.min(0.000001),
     ]),
   });
-  private readonly savedAsBase = computed(() => this.currency()?.isBase ?? false);
+  private savedAsBase = computed(() => this.currency()?.isBase ?? false);
 
   constructor() {
     effect(() => {

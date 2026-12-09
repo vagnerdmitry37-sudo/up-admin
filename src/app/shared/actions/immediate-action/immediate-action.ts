@@ -9,16 +9,16 @@ import { Action } from '@shared/actions/action.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ImmediateAction {
-  readonly label = input.required<string>();
-  readonly icon = input.required<string>();
-  readonly action = input.required<Action>();
+  label = input.required<string>();
+  icon = input.required<string>();
+  action = input.required<Action>();
 
-  protected readonly link = computed(() => {
+  link = computed(() => {
     const action = this.action();
     return 'link' in action ? action.link() : undefined;
   });
 
-  protected readonly run = () => {
+  run = () => {
     const action = this.action();
     return 'run' in action ? action.run() : undefined;
   };

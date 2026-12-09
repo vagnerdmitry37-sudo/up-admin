@@ -12,5 +12,5 @@ import { FormField, formFieldHost } from '../form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TextField {
-  protected readonly field = inject(FormField);
+  field = inject(FormField);
 }

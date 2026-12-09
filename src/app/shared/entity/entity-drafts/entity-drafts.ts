@@ -2,17 +2,17 @@ import { Injectable, Signal, computed, signal } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
 export interface EntityDraft {
-  readonly form: FormGroup;
-  readonly changed: Signal<boolean>;
-  readonly valid: Signal<boolean>;
+  form: FormGroup;
+  changed: Signal<boolean>;
+  valid: Signal<boolean>;
 }
 
 @Injectable()
 export class EntityDrafts {
-  private readonly draft = signal<EntityDraft | undefined>(undefined);
+  private draft = signal<EntityDraft | undefined>(undefined);
 
-  readonly hasChanges = computed(() => this.draft()?.changed() ?? false);
-  readonly canSave = computed(() => this.hasChanges() && (this.draft()?.valid() ?? false));
+  hasChanges = computed(() => this.draft()?.changed() ?? false);
+  canSave = computed(() => this.hasChanges() && (this.draft()?.valid() ?? false));
 
   value = () => this.draft()?.form.getRawValue() as object | undefined;
 

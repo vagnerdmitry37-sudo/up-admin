@@ -11,9 +11,9 @@ import { VehiclesService } from '../vehicles.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VehiclesPage {
-  protected readonly vehiclesService = inject(VehiclesService);
+  vehiclesService = inject(VehiclesService);
 
-  protected readonly columns: TableColumn<Vehicle>[] = [
+  columns: TableColumn<Vehicle>[] = [
     { header: 'Image', image: (vehicle) => vehicle.thumbnailUrl },
     { header: 'Name', value: (vehicle) => vehicle.name },
     { header: 'Passengers', value: (vehicle) => String(vehicle.passengerCapacity) },

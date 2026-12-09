@@ -12,15 +12,15 @@ let nextId = 0;
 
 @Directive({ selector: '[appFormField]' })
 export class FormField {
-  readonly label = input.required<string>();
-  readonly control = input.required<FormControl<unknown>>();
-  readonly messages = input<Record<string, string>>({});
+  label = input.required<string>();
+  control = input.required<FormControl<unknown>>();
+  messages = input<Record<string, string>>({});
 
-  readonly inputId = `field-${nextId++}`;
-  readonly errorId = `${this.inputId}-error`;
-  readonly labelId = `${this.inputId}-label`;
+  inputId = `field-${nextId++}`;
+  errorId = `${this.inputId}-error`;
+  labelId = `${this.inputId}-label`;
 
-  private readonly state = toSignal(
+  private state = toSignal(
     toObservable(this.control).pipe(
       switchMap((control) =>
         control.events.pipe(
@@ -32,8 +32,8 @@ export class FormField {
     { initialValue: { touched: false, errors: null } },
   );
 
-  readonly invalid = computed(() => this.state().touched && this.state().errors !== null);
-  readonly message = computed(() => {
+  invalid = computed(() => this.state().touched && this.state().errors !== null);
+  message = computed(() => {
     const { errors } = this.state();
     if (!this.invalid() || !errors) {
       return '';

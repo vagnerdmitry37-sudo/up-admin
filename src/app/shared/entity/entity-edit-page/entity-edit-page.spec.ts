@@ -39,9 +39,9 @@ const api = {
   `,
 })
 class ProductTestForm {
-  readonly product = input<Product>();
-  readonly copyOf = input<Product>();
-  readonly form = new FormGroup({
+  product = input<Product>();
+  copyOf = input<Product>();
+  form = new FormGroup({
     name: new FormControl('', { nonNullable: true, validators: Validators.required }),
   });
 }
@@ -57,9 +57,9 @@ class ProductTestForm {
   `,
 })
 class ProductsEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
-  protected readonly api = api;
+  id = input<string>();
+  copy = input<string>();
+  api = api;
 }
 
 @Component({ template: '' })

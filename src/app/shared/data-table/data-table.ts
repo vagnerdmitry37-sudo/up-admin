@@ -60,23 +60,23 @@ export interface TableRange {
   },
 })
 export class DataTable<T extends object> {
-  readonly rows = input.required<(T | undefined)[]>();
-  readonly columns = input.required<TableColumn<T>[]>();
-  readonly dataKey = input('id');
-  readonly lazy = input(false);
-  readonly loading = input(false);
-  readonly reorderable = input(false);
-  readonly selection = model<T | undefined>();
-  readonly lazyLoad = output<TableRange>();
-  readonly rowMoved = output<TableRowMove<T>>();
+  rows = input.required<(T | undefined)[]>();
+  columns = input.required<TableColumn<T>[]>();
+  dataKey = input('id');
+  lazy = input(false);
+  loading = input(false);
+  reorderable = input(false);
+  selection = model<T | undefined>();
+  lazyLoad = output<TableRange>();
+  rowMoved = output<TableRowMove<T>>();
 
-  protected readonly shownRows = computed(() =>
+  shownRows = computed(() =>
     this.loading() && this.rows().length === 0 ? skeletonRows : this.rows(),
   );
-  protected readonly rowHeight = ROW_HEIGHT;
-  protected readonly missingImageIcon = OpenngIcons.IMAGE;
-  protected readonly brokenImageUrls = signal<ReadonlySet<string>>(new Set());
-  protected readonly thumbnailPassThrough: AvatarPassThrough = {
+  rowHeight = ROW_HEIGHT;
+  missingImageIcon = OpenngIcons.IMAGE;
+  brokenImageUrls = signal<ReadonlySet<string>>(new Set());
+  thumbnailPassThrough: AvatarPassThrough = {
     image: {
       alt: '',
       loading: 'lazy',
@@ -84,23 +84,23 @@ export class DataTable<T extends object> {
       style: { objectFit: 'cover', borderRadius: 'inherit' },
     },
   };
-  protected readonly footerTemplate = contentChild<TemplateRef<unknown>>('footer');
-  protected readonly fixedTableLayout = { 'table-layout': 'fixed', width: '100%' };
-  protected readonly contentHeight = computed(() => {
+  footerTemplate = contentChild<TemplateRef<unknown>>('footer');
+  fixedTableLayout = { 'table-layout': 'fixed', width: '100%' };
+  contentHeight = computed(() => {
     const headerAndFooterRows = this.footerTemplate() ? 2 : 1;
     return (this.shownRows().length + headerAndFooterRows) * ROW_HEIGHT;
   });
-  protected readonly markImageBroken = (imageUrl: string) =>
+  markImageBroken = (imageUrl: string) =>
     this.brokenImageUrls.update((urls) => new Set(urls).add(imageUrl));
-  protected readonly trackRow = (index: number, row: T | undefined) => row ?? index;
+  trackRow = (index: number, row: T | undefined) => row ?? index;
 
-  protected loadRange({ first, rows }: TableLazyLoadEvent) {
+  loadRange({ first, rows }: TableLazyLoadEvent) {
     if (rows) {
       this.lazyLoad.emit({ first: first ?? 0, rows });
     }
   }
 
-  protected emitRowMove({ dragIndex, dropIndex }: TableRowReorderEvent) {
+  emitRowMove({ dragIndex, dropIndex }: TableRowReorderEvent) {
     if (dragIndex === undefined || dropIndex === undefined || dragIndex === dropIndex) {
       return;
     }

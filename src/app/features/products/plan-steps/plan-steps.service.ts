@@ -16,7 +16,7 @@ const stepsUrl = (productId: string) => `products/${productId}/plan-steps`;
 
 @Injectable({ providedIn: 'root' })
 export class PlanStepsService {
-  private readonly apiClient = inject(ApiClient);
+  private apiClient = inject(ApiClient);
 
   list = (productId: string, first: number, rows: number) =>
     this.apiClient.get<RowsPage<PlanStep>>(stepsUrl(productId), {

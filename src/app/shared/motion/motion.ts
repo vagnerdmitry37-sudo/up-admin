@@ -12,5 +12,5 @@ export type MotionName = 'slide' | 'scale' | 'pop' | 'fade' | IconMotion;
   },
 })
 export class AppMotion {
-  readonly appMotion = input.required<MotionName>();
+  appMotion = input.required<MotionName>();
 }

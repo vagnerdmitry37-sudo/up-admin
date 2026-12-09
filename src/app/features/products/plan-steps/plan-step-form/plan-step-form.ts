@@ -80,23 +80,23 @@ const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlanStepForm {
-  readonly step = input<PlanStep>();
-  readonly copyOf = input<PlanStep>();
-  readonly languages = input<Language[]>();
+  step = input<PlanStep>();
+  copyOf = input<PlanStep>();
+  languages = input<Language[]>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly iconOptions = planStepIconOptions;
+  iconOptions = planStepIconOptions;
 
-  protected readonly form = computed(() => {
+  form = computed(() => {
     const languages = this.languages();
     return languages ? this.planForm(languages) : undefined;
   });
-  protected readonly formValue = computed(() => {
+  formValue = computed(() => {
     const step = this.step();
     return step ? toPlanStepFormValue(step) : undefined;
   });
-  protected readonly copyValue = computed(() => {
+  copyValue = computed(() => {
     const copyOf = this.copyOf();
     return copyOf ? toPlanStepFormValue(copyOf) : undefined;
   });
@@ -118,7 +118,7 @@ export class PlanStepForm {
     );
   }
 
-  private readonly languageTextsGroup = (): LanguageTextsGroup =>
+  private languageTextsGroup = (): LanguageTextsGroup =>
     this.formBuilder.group({
       title: ['', [Validators.maxLength(TITLE_MAX_LENGTH)]],
       description: ['', [Validators.maxLength(DESCRIPTION_MAX_LENGTH)]],

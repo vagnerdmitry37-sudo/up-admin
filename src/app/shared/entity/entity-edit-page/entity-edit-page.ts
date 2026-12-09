@@ -28,15 +28,14 @@ export interface EntityEditContext<T> {
   providers: [EntityDrafts],
 })
 export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
-  private readonly destroyRef = inject(DestroyRef);
+  private destroyRef = inject(DestroyRef);
 
-  readonly id = input<string>();
-  readonly copy = input<string>();
-  readonly api = input.required<EntityEditApi<T, C, U>>();
+  id = input<string>();
+  copy = input<string>();
+  api = input.required<EntityEditApi<T, C, U>>();
 
-  protected readonly entityTemplate =
-    contentChild.required<TemplateRef<EntityEditContext<T>>>(TemplateRef);
-  protected readonly context = signal<EntityEditContext<T> | undefined>(undefined);
+  entityTemplate = contentChild.required<TemplateRef<EntityEditContext<T>>>(TemplateRef);
+  context = signal<EntityEditContext<T> | undefined>(undefined);
 
   constructor() {
     registerEntityEditPageActions<T>({
@@ -59,7 +58,7 @@ export class EntityEditPage<T extends { id: string }, C, U> implements OnInit {
     }
   }
 
-  private readonly load = (id: string, contextOf: (entity: T) => EntityEditContext<T>) =>
+  private load = (id: string, contextOf: (entity: T) => EntityEditContext<T>) =>
     this.api()
       .get([id])
       .pipe(takeUntilDestroyed(this.destroyRef))

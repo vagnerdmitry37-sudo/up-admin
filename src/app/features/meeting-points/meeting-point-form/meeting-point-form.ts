@@ -64,29 +64,29 @@ const requiresNameInUsedLanguages =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MeetingPointForm {
-  readonly meetingPoint = input<MeetingPointDetails>();
-  readonly copyOf = input<MeetingPointDetails>();
-  readonly languages = input<Language[]>();
+  meetingPoint = input<MeetingPointDetails>();
+  copyOf = input<MeetingPointDetails>();
+  languages = input<Language[]>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly sanitizer = inject(DomSanitizer);
+  private formBuilder = inject(NonNullableFormBuilder);
+  private sanitizer = inject(DomSanitizer);
 
-  protected readonly imageWriter = inject(MeetingPointsService).imageWriter;
+  imageWriter = inject(MeetingPointsService).imageWriter;
 
-  protected readonly form = computed(() => {
+  form = computed(() => {
     const languages = this.languages();
     return languages ? this.meetingPointForm(languages) : undefined;
   });
-  protected readonly formValue = computed(() => {
+  formValue = computed(() => {
     const meetingPoint = this.meetingPoint();
     return meetingPoint ? toMeetingPointFormValue(meetingPoint) : undefined;
   });
-  protected readonly copyValue = computed((): MeetingPointFormValue | undefined => {
+  copyValue = computed((): MeetingPointFormValue | undefined => {
     const copyOf = this.copyOf();
     return copyOf ? toMeetingPointFormValue(copyOf) : undefined;
   });
 
-  protected readonly mapUrl = toSignal(
+  mapUrl = toSignal(
     toObservable(this.form).pipe(
       switchMap((form) => {
         const mapUrlControl = form?.controls.mapUrl;
@@ -98,9 +98,7 @@ export class MeetingPointForm {
     { initialValue: '' },
   );
 
-  protected readonly mapPreviewUrl = computed(() =>
-    this.sanitizer.bypassSecurityTrustResourceUrl(this.mapUrl()),
-  );
+  mapPreviewUrl = computed(() => this.sanitizer.bypassSecurityTrustResourceUrl(this.mapUrl()));
 
   private meetingPointForm(languages: Language[]) {
     return this.formBuilder.group({
@@ -120,7 +118,7 @@ export class MeetingPointForm {
     });
   }
 
-  private readonly languageTextsGroup = (): LanguageTextsGroup =>
+  private languageTextsGroup = (): LanguageTextsGroup =>
     this.formBuilder.group({
       name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
       description: ['', [Validators.maxLength(DESCRIPTION_MAX_LENGTH)]],

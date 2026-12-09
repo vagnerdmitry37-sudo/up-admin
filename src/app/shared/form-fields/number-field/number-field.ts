@@ -12,10 +12,10 @@ import { FormField, formFieldHost } from '../form-field';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NumberField {
-  readonly min = input<number>();
-  readonly fractionDigits = input(0);
-  readonly maxFractionDigits = input<number>();
-  readonly placeholder = input<string>();
+  min = input<number>();
+  fractionDigits = input(0);
+  maxFractionDigits = input<number>();
+  placeholder = input<string>();
 
-  protected readonly field = inject(FormField);
+  field = inject(FormField);
 }

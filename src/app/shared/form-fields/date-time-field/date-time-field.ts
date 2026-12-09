@@ -31,18 +31,18 @@ const isSorted = (dates: Date[]) =>
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DateTimeField {
-  readonly withTime = input(true);
+  withTime = input(true);
   selectionMode = model<DateSelectionMode>('single');
   selectionModes = input<DateSelectionMode[]>([]);
-  readonly placeholder = input<string>();
-  readonly symbolPlaceholder = input(false);
-  readonly minDate = input<Date | null>(null);
-  readonly maxDate = input<Date | null>(null);
-  readonly disabledDays = input<number[]>([]);
-  readonly disabledDates = input<Date[]>([]);
+  placeholder = input<string>();
+  symbolPlaceholder = input(false);
+  minDate = input<Date | null>(null);
+  maxDate = input<Date | null>(null);
+  disabledDays = input<number[]>([]);
+  disabledDates = input<Date[]>([]);
 
-  protected readonly field = inject(FormField);
-  protected readonly showClear = showClearAfterFirstRender();
+  field = inject(FormField);
+  showClear = showClearAfterFirstRender();
 
   selectionModeOptions = computed(() =>
     this.selectionModes().map((mode) => ({ value: mode, label: SELECTION_MODE_LABELS[mode] })),

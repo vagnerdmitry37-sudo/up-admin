@@ -5,10 +5,10 @@ import { ActionService } from '@shared/actions/action.service';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
 
 export interface EntityEditPageActionsOptions<T extends { id: string }> {
-  readonly entity: () => T | undefined;
-  readonly create: (values: object[]) => Promise<readonly T[]>;
-  readonly update: (values: EntityUpdate<object>[]) => Promise<readonly T[]>;
-  readonly showSaved: (entity: T) => void;
+  entity: () => T | undefined;
+  create: (values: object[]) => Promise<readonly T[]>;
+  update: (values: EntityUpdate<object>[]) => Promise<readonly T[]>;
+  showSaved: (entity: T) => void;
 }
 
 export function registerEntityEditPageActions<T extends { id: string }>(

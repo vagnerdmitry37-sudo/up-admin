@@ -38,9 +38,9 @@ const withoutHiddenActions = (actions: Actions): Actions =>
 
 @Injectable({ providedIn: 'root' })
 export class ActionService {
-  private readonly layers = signal<ActionLayer[]>([]);
+  private layers = signal<ActionLayer[]>([]);
 
-  readonly actions = computed<Actions>(() =>
+  actions = computed<Actions>(() =>
     withoutHiddenActions(Object.assign({}, ...this.layers().map((layer) => layer()))),
   );
 

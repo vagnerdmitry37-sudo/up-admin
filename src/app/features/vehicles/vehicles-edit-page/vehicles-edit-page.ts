@@ -10,9 +10,9 @@ import { VehiclesService } from '../vehicles.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class VehiclesEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
+  id = input<string>();
+  copy = input<string>();
 
-  protected readonly vehiclesService = inject(VehiclesService);
-  protected readonly languages = this.vehiclesService.languages();
+  vehiclesService = inject(VehiclesService);
+  languages = this.vehiclesService.languages();
 }

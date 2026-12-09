@@ -10,6 +10,6 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyState {
-  readonly heading = input.required<string>();
-  readonly message = input.required<string>();
+  heading = input.required<string>();
+  message = input.required<string>();
 }

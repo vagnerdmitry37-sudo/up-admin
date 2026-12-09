@@ -13,13 +13,13 @@ import { ImmediateAction } from '@shared/actions/immediate-action/immediate-acti
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ActionMenu {
-  protected readonly actions = inject(ActionService).actions;
+  actions = inject(ActionService).actions;
 
-  protected readonly openIcon = OpenngIcons.PLUS;
-  protected readonly closeIcon = OpenngIcons.TIMES;
-  protected readonly actionsVisible = signal(true);
+  openIcon = OpenngIcons.PLUS;
+  closeIcon = OpenngIcons.TIMES;
+  actionsVisible = signal(true);
 
-  protected readonly slots: ActionSlot[] = [
+  slots: ActionSlot[] = [
     { name: 'create', label: 'Create', icon: OpenngIcons.PLUS },
     { name: 'edit', label: 'Edit', icon: OpenngIcons.PENCIL },
     { name: 'save', label: 'Save', icon: OpenngIcons.SAVE, confirmed: true },
@@ -48,5 +48,5 @@ export class ActionMenu {
       busy ? new Set([...slots, name]) : new Set([...slots].filter((slot) => slot !== name)),
     );
 
-  protected readonly toggle = () => this.actionsVisible.update((visible) => !visible);
+  toggle = () => this.actionsVisible.update((visible) => !visible);
 }

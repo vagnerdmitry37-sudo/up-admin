@@ -15,13 +15,9 @@ const CIRCUMFERENCE = 2 * Math.PI * 20;
   },
 })
 export class HoldRing {
-  readonly progress = input.required<number>();
+  progress = input.required<number>();
 
-  protected readonly circumference = CIRCUMFERENCE;
-  protected readonly percent = computed(() =>
-    Math.min(100, Math.max(1, Math.ceil(this.progress() * 100))),
-  );
-  protected readonly dashOffset = computed(
-    () => CIRCUMFERENCE * (1 - Math.min(1, this.progress())),
-  );
+  circumference = CIRCUMFERENCE;
+  percent = computed(() => Math.min(100, Math.max(1, Math.ceil(this.progress() * 100))));
+  dashOffset = computed(() => CIRCUMFERENCE * (1 - Math.min(1, this.progress())));
 }

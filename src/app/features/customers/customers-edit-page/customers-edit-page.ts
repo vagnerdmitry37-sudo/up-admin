@@ -10,8 +10,8 @@ import { CustomersService } from '../customers.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomersEditPage {
-  readonly id = input<string>();
-  readonly copy = input<string>();
+  id = input<string>();
+  copy = input<string>();
 
-  protected readonly customersService = inject(CustomersService);
+  customersService = inject(CustomersService);
 }

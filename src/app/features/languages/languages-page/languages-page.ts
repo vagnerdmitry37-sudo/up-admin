@@ -19,32 +19,30 @@ import { registerLanguagesPageActions } from './languages-page-actions';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguagesPage {
-  protected readonly languagesService = inject(LanguagesService);
-  private readonly formBuilder = inject(NonNullableFormBuilder);
+  languagesService = inject(LanguagesService);
+  private formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly columns: TableColumn<Language>[] = [
+  columns: TableColumn<Language>[] = [
     { header: 'Code', value: (language) => language.code },
     { header: 'Name', value: (language) => language.name },
     { header: 'Native name', value: (language) => language.nativeName },
     { header: 'Created', value: (language) => language.createdAt },
   ];
 
-  protected readonly languages = this.languagesService.languages();
-  protected readonly listApi = loadedListApi(this.languages, this.languagesService.api);
-  private readonly items = computed(() =>
-    this.languages.hasValue() ? this.languages.value().items : [],
-  );
-  protected readonly languageOptions = computed(() =>
+  languages = this.languagesService.languages();
+  listApi = loadedListApi(this.languages, this.languagesService.api);
+  private items = computed(() => (this.languages.hasValue() ? this.languages.value().items : []));
+  languageOptions = computed(() =>
     this.items().map((language) => ({
       label: `${language.code} · ${language.name}`,
       value: language.id,
     })),
   );
-  protected readonly defaultLanguage = computed(() => {
+  defaultLanguage = computed(() => {
     const defaultLanguage = this.items().find((language) => language.isDefault);
     return defaultLanguage ? { languageId: defaultLanguage.id } : undefined;
   });
-  protected readonly form = this.formBuilder.group({ languageId: [''] });
+  form = this.formBuilder.group({ languageId: [''] });
 
   constructor() {
     registerLanguagesPageActions({

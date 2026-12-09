@@ -14,13 +14,12 @@ const MAX_CUSTOMER_OPTIONS = 20;
 
 @Injectable({ providedIn: 'root' })
 export class OrdersService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly ordersApi = entityApi<Order, CreateOrderRequest, UpdateOrderRequest>(
-    this.apiClient,
-    { url: 'orders' },
-  );
+  private apiClient = inject(ApiClient);
+  private ordersApi = entityApi<Order, CreateOrderRequest, UpdateOrderRequest>(this.apiClient, {
+    url: 'orders',
+  });
 
-  readonly api: EntityApi<Order, OrderFormValue, EntityUpdate<OrderFormValue>> = {
+  api: EntityApi<Order, OrderFormValue, EntityUpdate<OrderFormValue>> = {
     ...this.ordersApi,
     create: (values) => this.ordersApi.create(values.map(toCreateOrderRequest)),
     update: (values) => this.ordersApi.update(values.map(toUpdateOrderRequest)),

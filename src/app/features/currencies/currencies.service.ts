@@ -15,10 +15,10 @@ const MAX_CURRENCIES = 200;
 
 @Injectable({ providedIn: 'root' })
 export class CurrenciesService {
-  private readonly apiClient = inject(ApiClient);
-  private readonly url = 'currencies';
+  private apiClient = inject(ApiClient);
+  private url = 'currencies';
 
-  readonly api = entityApi<Currency, CreateCurrencyRequest, UpdateCurrencyRequest>(this.apiClient, {
+  api = entityApi<Currency, CreateCurrencyRequest, UpdateCurrencyRequest>(this.apiClient, {
     url: this.url,
   });
 

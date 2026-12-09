@@ -19,27 +19,27 @@ import { OrdersService } from '../orders.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrderForm {
-  readonly order = input<Order>();
-  readonly copyOf = input<Order>();
+  order = input<Order>();
+  copyOf = input<Order>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly orderItemsService = inject(OrderItemsService);
-  private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
-  private readonly entityDrafts = inject(EntityDrafts);
+  private formBuilder = inject(NonNullableFormBuilder);
+  private orderItemsService = inject(OrderItemsService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private entityDrafts = inject(EntityDrafts);
 
-  protected readonly searchCustomers = inject(OrdersService).searchCustomers;
-  protected readonly customerLabel = (customer: Customer) => `${customer.name} · ${customer.email}`;
-  protected readonly form = this.formBuilder.group({
+  searchCustomers = inject(OrdersService).searchCustomers;
+  customerLabel = (customer: Customer) => `${customer.name} · ${customer.email}`;
+  form = this.formBuilder.group({
     customer: this.formBuilder.control<Customer | null>(null, Validators.required),
   });
-  protected readonly itemColumns = orderItemColumns;
-  protected readonly itemsApi = computed(() => {
+  itemColumns = orderItemColumns;
+  itemsApi = computed(() => {
     const orderId = this.order()?.id;
     return orderId ? this.orderItemsService.forOrder(orderId) : undefined;
   });
-  protected readonly itemEditorQueryParams = computed(() => ({ order: this.order()?.id }));
-  protected readonly itemEditorLink: EditorLink = (queryParams) =>
+  itemEditorQueryParams = computed(() => ({ order: this.order()?.id }));
+  itemEditorLink: EditorLink = (queryParams) =>
     this.router.createUrlTree(['items'], { relativeTo: this.route.parent, queryParams });
-  protected readonly canOpenItemEditor = computed(() => !this.entityDrafts.hasChanges());
+  canOpenItemEditor = computed(() => !this.entityDrafts.hasChanges());
 }

@@ -19,11 +19,11 @@ const ROTATION_MS = 2000;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonRing {
-  readonly loading = input(false);
+  loading = input(false);
 
-  protected readonly rotationDuration = `${ROTATION_MS}ms`;
-  private readonly spinningState = signal(false);
-  readonly spinning = this.spinningState.asReadonly();
+  rotationDuration = `${ROTATION_MS}ms`;
+  private spinningState = signal(false);
+  spinning = this.spinningState.asReadonly();
   private spinningSince = 0;
 
   constructor() {

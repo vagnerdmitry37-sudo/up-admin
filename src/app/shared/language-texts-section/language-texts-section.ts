@@ -23,24 +23,24 @@ import { LanguageTexts } from './language-texts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageTextsSection {
-  readonly languages = input<Language[]>();
+  languages = input<Language[]>();
 
-  private readonly formBuilder = inject(NonNullableFormBuilder);
-  private readonly languageTexts = contentChild.required(LanguageTexts);
+  private formBuilder = inject(NonNullableFormBuilder);
+  private languageTexts = contentChild.required(LanguageTexts);
 
-  protected readonly languageOptions = computed(() => languageOptions(this.languages() ?? []));
-  protected readonly selectedLanguage = computed(() =>
+  languageOptions = computed(() => languageOptions(this.languages() ?? []));
+  selectedLanguage = computed(() =>
     this.formBuilder.control(defaultLanguageCode(this.languages() ?? [])),
   );
-  private readonly selectedLanguageCode = toSignal(
+  private selectedLanguageCode = toSignal(
     toObservable(this.selectedLanguage).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
     ),
     { initialValue: '' },
   );
 
-  protected readonly fields = computed(() => this.languageTexts().template);
-  protected readonly selectedTexts = computed(
+  fields = computed(() => this.languageTexts().template);
+  selectedTexts = computed(
     () => this.languageTexts().appLanguageTexts().controls[this.selectedLanguageCode()],
   );
 }
