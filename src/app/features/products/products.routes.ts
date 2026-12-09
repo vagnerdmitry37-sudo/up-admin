@@ -1,27 +1,27 @@
 import { Routes } from '@angular/router';
 import { UpQueryParams } from '@core/back-action';
+import { provideProductsEditorActions } from './products-editor-actions';
 
-const keepProduct: UpQueryParams = ({ productId }) => ({ productId });
+const keepProduct: UpQueryParams = ({ id }) => ({ id });
 
 const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./products-page/products-page').then((m) => m.ProductsPage),
-  },
-  {
-    path: 'editor',
-    title: 'Editor',
-    loadComponent: () => import('./products-editor/products-editor').then((m) => m.ProductsEditor),
+    providers: [provideProductsEditorActions()],
     children: [
       {
         path: '',
+        loadComponent: () => import('./products-page/products-page').then((m) => m.ProductsPage),
+      },
+      {
+        path: 'details',
+        title: 'Details',
         loadComponent: () =>
           import('./details/details-page/details-page').then((m) => m.DetailsPage),
       },
       {
-        path: 'plan',
+        path: 'plan-steps',
         title: 'Plan',
-        data: { upQueryParams: keepProduct },
         children: [
           {
             path: '',
@@ -42,7 +42,6 @@ const routes: Routes = [
       {
         path: 'schedule',
         title: 'Schedule',
-        data: { upQueryParams: keepProduct },
         loadComponent: () =>
           import('./schedules/schedule-page/schedule-page').then((m) => m.SchedulePage),
       },

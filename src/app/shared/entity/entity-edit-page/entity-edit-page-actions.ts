@@ -9,6 +9,7 @@ export interface EntityEditPageActionsOptions<T extends { id: string }> {
   readonly create: (values: object[]) => Promise<readonly T[]>;
   readonly update: (values: EntityUpdate<object>[]) => Promise<readonly T[]>;
   readonly showSaved: (entity: T) => void;
+  readonly idParam: () => string;
 }
 
 export function registerEntityEditPageActions<T extends { id: string }>(
@@ -31,7 +32,7 @@ export function registerEntityEditPageActions<T extends { id: string }>(
     page.showSaved(saved);
     await router.navigate([], {
       relativeTo: route,
-      queryParams: { id: saved.id, copy: null },
+      queryParams: { [page.idParam()]: saved.id, copy: null },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

@@ -29,7 +29,7 @@ interface LoadedDetails {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DetailsPage implements OnInit {
-  productId = input<string>();
+  id = input<string>();
   copy = input<string>();
 
   private detailsService = inject(DetailsService);
@@ -52,7 +52,7 @@ export class DetailsPage implements OnInit {
   }
 
   ngOnInit() {
-    const id = this.productId();
+    const id = this.id();
     const copy = this.copy();
     if (id) {
       this.load(id, (product) => ({ product }));
@@ -88,7 +88,7 @@ export class DetailsPage implements OnInit {
     this.details.set({ product: saved });
     await this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { productId: saved.id, copy: null },
+      queryParams: { id: saved.id, copy: null },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

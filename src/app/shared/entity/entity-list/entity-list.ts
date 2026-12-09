@@ -18,6 +18,7 @@ export class EntityList<T extends { id: string }> {
   columns = input.required<TableColumn<T>[]>();
   editorQueryParams = input<Params>({});
   editorLink = input<EditorLink>();
+  editorIdParam = input('id');
   canOpenEditor = input(true);
 
   selection = model<T | undefined>();
@@ -31,6 +32,7 @@ export class EntityList<T extends { id: string }> {
       selectedId: () => this.selection()?.id,
       editorQueryParams: this.editorQueryParams,
       editorLink: this.editorLink,
+      editorIdParam: this.editorIdParam,
       canOpenEditor: this.canOpenEditor,
       deleteEntities: () => this.api().delete,
       afterDelete: () => {

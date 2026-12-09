@@ -11,13 +11,13 @@ import { PlanStepsService } from '../plan-steps.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlanStepsPage {
-  readonly productId = input<string>('');
+  readonly id = input('');
 
   private readonly planStepsService = inject(PlanStepsService);
   private readonly languages = this.planStepsService.languages();
 
-  protected readonly stepsApi = computed(() => this.planStepsService.forProduct(this.productId()));
-  protected readonly editorQueryParams = computed(() => ({ productId: this.productId() }));
+  protected readonly stepsApi = computed(() => this.planStepsService.forProduct(this.id()));
+  protected readonly editorQueryParams = computed(() => ({ id: this.id() }));
   protected readonly columns = computed(() =>
     planStepColumns(defaultLanguageCode(this.languages.value()?.items ?? [])),
   );

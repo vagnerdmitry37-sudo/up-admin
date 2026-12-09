@@ -52,7 +52,7 @@ export class ProductsPage {
     this.productsService.api.move(row.id, target.id).catch(() => this.rows.reload());
 
   private editorLink = (queryParams: Params) =>
-    this.router.createUrlTree(['editor'], { relativeTo: this.route, queryParams });
+    this.router.createUrlTree(['details'], { relativeTo: this.route, queryParams });
 
   private createOrCopyLink = () => {
     const id = this.selectedId();
@@ -60,8 +60,8 @@ export class ProductsPage {
   };
 
   private editLink = () => {
-    const productId = this.selectedId();
-    return productId ? this.editorLink({ productId }) : null;
+    const id = this.selectedId();
+    return id ? this.editorLink({ id }) : null;
   };
 
   private deleteSelected = async () => {

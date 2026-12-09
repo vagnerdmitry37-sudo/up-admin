@@ -10,12 +10,12 @@ import { PlanStepsService } from '../plan-steps.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlanStepsEditPage {
-  readonly id = input<string>();
+  readonly stepId = input<string>();
   readonly copy = input<string>();
-  readonly productId = input<string>('');
+  readonly id = input('');
 
   private readonly planStepsService = inject(PlanStepsService);
 
-  protected readonly stepsApi = computed(() => this.planStepsService.forProduct(this.productId()));
+  protected readonly stepsApi = computed(() => this.planStepsService.forProduct(this.id()));
   protected readonly languages = this.planStepsService.languages();
 }
