@@ -28,14 +28,14 @@ export class PlanStepsPage {
     planStepColumns(defaultLanguageCode(this.languages.value()?.items ?? [])),
   );
 
-  selection = signal<PlanStep | undefined>(undefined);
+  selection = signal<PlanStep[]>([]);
   rows = lazyRows<PlanStep>(() => {
     const productId = this.id();
     return (first, rows) => this.planStepsService.list(productId, first, rows);
   });
   loading = this.rows.isLoading;
 
-  private selectedId = computed(() => this.selection()?.id);
+  private selectedId = computed(() => this.selection()[0]?.id);
   private hasSelection = computed(() => Boolean(this.selectedId()));
 
   constructor() {
@@ -69,7 +69,7 @@ export class PlanStepsPage {
     const stepId = this.selectedId();
     if (!stepId) return;
     await this.planStepsService.delete(this.id(), stepId);
-    this.selection.set(undefined);
+    this.selection.set([]);
     this.rows.reload();
   };
 }

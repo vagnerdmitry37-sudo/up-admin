@@ -30,17 +30,26 @@ export class ProductsPage {
     { header: 'Prices', value: (product) => this.formatPrices(product.prices), align: 'end' },
   ];
 
-  selection = signal<Product | undefined>(undefined);
+  selection = signal<Product[]>([]);
   rows = lazyRows<Product>(() => this.productsService.list);
   loading = this.rows.isLoading;
 
-  private selectedId = computed(() => this.selection()?.id);
-  private hasSelection = computed(() => Boolean(this.selectedId()));
+  private selectedIds = computed(() => this.selection().map((product) => product.id));
+  private selectedId = computed(() =>
+    this.selectedIds().length === 1 ? this.selectedIds()[0] : undefined,
+  );
+  private hasSelection = computed(() => this.selectedIds().length > 0);
+  private hasOneSelected = computed(() => this.selectedId() !== undefined);
+  private hasManySelected = computed(() => this.selectedIds().length > 1);
 
   constructor() {
     inject(ActionService).register(() => ({
-      create: this.hasSelection() ? { run: this.copySelected } : { link: this.createLink },
-      edit: { link: this.editLink, visible: this.hasSelection },
+      create: this.hasManySelected()
+        ? null
+        : this.hasOneSelected()
+          ? { run: this.copySelected }
+          : { link: this.createLink },
+      edit: { link: this.editLink, visible: this.hasOneSelected },
       delete: {
         run: this.deleteSelected,
         visible: this.hasSelection,
@@ -65,15 +74,15 @@ export class ProductsPage {
     const id = this.selectedId();
     if (!id) return;
     await this.productsService.copy(id);
-    this.selection.set(undefined);
+    this.selection.set([]);
     this.rows.reload();
   };
 
   private deleteSelected = async () => {
-    const id = this.selectedId();
-    if (!id) return;
-    await this.productsService.delete(id);
-    this.selection.set(undefined);
+    const ids = this.selectedIds();
+    if (ids.length === 0) return;
+    await this.productsService.delete(ids);
+    this.selection.set([]);
     this.rows.reload();
   };
 }

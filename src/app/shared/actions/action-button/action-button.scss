@@ -2,7 +2,11 @@
   --p-button-icon-only-width: 2.8rem;
 
   position: relative;
-  display: flex;
+  display: grid;
+}
+
+:host > * {
+  grid-area: 1 / 1;
 }
 
 .link {

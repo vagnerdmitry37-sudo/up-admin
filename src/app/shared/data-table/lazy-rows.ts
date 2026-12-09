@@ -57,9 +57,7 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
     return { first: range.first + start, rows: isAvailable.lastIndexOf(false) - start + 1 };
   };
 
-  const load = (range: TableRange) => {
-    const missing = missingRange(range);
-    if (!missing) return;
+  const fetch = (missing: TableRange, replacesRows: boolean) => {
     const indexes = Array.from({ length: missing.rows }, (_, offset) => missing.first + offset);
     indexes.forEach((index) => pendingRows.add(index));
     loadingPages.update((count) => count + 1);
@@ -73,13 +71,14 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
       )
       .subscribe({
         next: (page) =>
-          rows.update((current = []) => {
+          rows.update((loaded = []) => {
+            const current = replacesRows ? [] : loaded;
             const next = Array.from({ length: page.totalRecords }, (_, index) => current[index]);
             next.splice(missing.first, page.items.length, ...page.items);
             return next;
           }),
         error: () => {
-          if (rows() === undefined) {
+          if (replacesRows || rows() === undefined) {
             firstPageFailed.set(true);
             rows.set([]);
           }
@@ -87,11 +86,15 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
       });
   };
 
+  const load = (range: TableRange) => {
+    const missing = missingRange(range);
+    if (missing) fetch(missing, false);
+  };
+
   const reload = () => {
     reloads.next();
-    rows.set(undefined);
     firstPageFailed.set(false);
-    load(FIRST_PAGE);
+    fetch(FIRST_PAGE, true);
   };
 
   effect(() => {

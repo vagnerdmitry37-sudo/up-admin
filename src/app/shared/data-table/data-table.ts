@@ -66,7 +66,8 @@ export class DataTable<T extends object> {
   lazy = input(false);
   loading = input(false);
   reorderable = input(false);
-  selection = model<T | undefined>();
+  multiple = input(false);
+  selection = model<T[]>([]);
   lazyLoad = output<TableRange>();
   rowMoved = output<TableRowMove<T>>();
 
@@ -93,6 +94,9 @@ export class DataTable<T extends object> {
   markImageBroken = (imageUrl: string) =>
     this.brokenImageUrls.update((urls) => new Set(urls).add(imageUrl));
   trackRow = (index: number, row: T | undefined) => row ?? index;
+  tableSelection = computed(() => (this.multiple() ? this.selection() : this.selection()[0]));
+  select = (selected: T | T[] | null | undefined) =>
+    this.selection.set(Array.isArray(selected) ? selected : selected ? [selected] : []);
 
   loadRange({ first, rows }: TableLazyLoadEvent) {
     if (rows) {

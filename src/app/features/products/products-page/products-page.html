@@ -10,6 +10,7 @@
     [lazy]="true"
     [loading]="loading()"
     [reorderable]="true"
+    [multiple]="true"
     (rowMoved)="move($event)"
     (lazyLoad)="rows.load($event)"
     [(selection)]="selection"

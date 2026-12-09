@@ -24,10 +24,10 @@ export class ProductsService {
       }),
     );
 
-  delete = (id: string) =>
+  delete = (ids: string[]) =>
     firstValueFrom(
       this.apiClient.delete<void>(this.url, {
-        params: { ids: [id] },
+        params: { ids },
         failureSummary: failureSummaries.delete,
       }),
     );

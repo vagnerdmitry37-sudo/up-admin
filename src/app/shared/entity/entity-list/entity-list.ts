@@ -20,7 +20,7 @@ export class EntityList<T extends { id: string }> {
   editorLink = input<EditorLink>();
   canOpenEditor = input(true);
 
-  selection = model<T | undefined>();
+  selection = model<T[]>([]);
   deleted = output<void>();
 
   lazyRows = lazyRows<T>(() => this.api().list);
@@ -28,13 +28,13 @@ export class EntityList<T extends { id: string }> {
 
   constructor() {
     registerEntityListActions({
-      selectedId: () => this.selection()?.id,
+      selectedId: () => this.selection()[0]?.id,
       editorQueryParams: this.editorQueryParams,
       editorLink: this.editorLink,
       canOpenEditor: this.canOpenEditor,
       deleteEntities: () => this.api().delete,
       afterDelete: () => {
-        this.selection.set(undefined);
+        this.selection.set([]);
         this.lazyRows.reload();
         this.deleted.emit();
       },
