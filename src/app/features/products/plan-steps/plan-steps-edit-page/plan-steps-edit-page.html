@@ -1,7 +1,3 @@
 @if (loaded(); as loaded) {
-  <app-plan-step-form
-    [step]="loaded.step"
-    [copyOf]="loaded.copyOf"
-    [languages]="languages.value()?.items"
-  />
+  <app-plan-step-form [step]="loaded.step" [languages]="languages.value()?.items" />
 }

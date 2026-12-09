@@ -81,7 +81,6 @@ const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
 })
 export class PlanStepForm {
   step = input<PlanStep>();
-  copyOf = input<PlanStep>();
   languages = input<Language[]>();
 
   private formBuilder = inject(NonNullableFormBuilder);
@@ -95,10 +94,6 @@ export class PlanStepForm {
   formValue = computed(() => {
     const step = this.step();
     return step ? toPlanStepFormValue(step) : undefined;
-  });
-  copyValue = computed(() => {
-    const copyOf = this.copyOf();
-    return copyOf ? toPlanStepFormValue(copyOf) : undefined;
   });
 
   private planForm(languages: Language[]) {

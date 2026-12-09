@@ -40,7 +40,7 @@ export class PlanStepsPage {
 
   constructor() {
     inject(ActionService).register(() => ({
-      create: { link: this.createOrCopyLink },
+      create: { link: this.createLink },
       edit: { link: this.editLink, visible: this.hasSelection },
       delete: {
         run: this.deleteSelected,
@@ -58,10 +58,7 @@ export class PlanStepsPage {
       queryParams: { id: this.id(), ...queryParams },
     });
 
-  private createOrCopyLink = () => {
-    const stepId = this.selectedId();
-    return this.editorLink(stepId ? { copy: stepId } : {});
-  };
+  private createLink = () => this.editorLink({});
 
   private editLink = () => {
     const stepId = this.selectedId();

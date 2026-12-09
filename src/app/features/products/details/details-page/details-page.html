@@ -1,7 +1,6 @@
 @if (details(); as loaded) {
   <app-details-form
     [product]="loaded.product"
-    [copyOf]="loaded.copyOf"
     [currencies]="currencies.value()?.items"
     [languages]="languages.value()?.items"
   />

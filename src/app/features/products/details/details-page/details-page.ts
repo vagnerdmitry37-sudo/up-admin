@@ -18,7 +18,6 @@ import { DetailsService } from '../details.service';
 
 interface LoadedDetails {
   product?: ProductDetails;
-  copyOf?: ProductDetails;
 }
 
 @Component({
@@ -30,7 +29,6 @@ interface LoadedDetails {
 })
 export class DetailsPage implements OnInit {
   id = input<string>();
-  copy = input<string>();
 
   private detailsService = inject(DetailsService);
   private entityDrafts = inject(EntityDrafts);
@@ -53,23 +51,20 @@ export class DetailsPage implements OnInit {
 
   ngOnInit() {
     const id = this.id();
-    const copy = this.copy();
     if (id) {
-      this.load(id, (product) => ({ product }));
-    } else if (copy) {
-      this.load(copy, (copyOf) => ({ copyOf }));
+      this.load(id);
     } else {
       this.details.set({});
     }
   }
 
-  private load = (id: string, detailsOf: (product: ProductDetails) => LoadedDetails) =>
+  private load = (id: string) =>
     this.detailsService
       .product(id)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((product) => {
         if (product) {
-          this.details.set(detailsOf(product));
+          this.details.set({ product });
         }
       });
 
@@ -88,7 +83,7 @@ export class DetailsPage implements OnInit {
     this.details.set({ product: saved });
     await this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { id: saved.id, copy: null },
+      queryParams: { id: saved.id },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

@@ -23,12 +23,7 @@ import { ImageUpload } from '@shared/image-upload/image-upload';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import {
-  MeetingPointOption,
-  DetailsFormValue,
-  VehicleOption,
-  toDetailsFormValue,
-} from '../details-form-value';
+import { MeetingPointOption, VehicleOption, toDetailsFormValue } from '../details-form-value';
 import { DetailsService } from '../details.service';
 import { pricingTypeLabel } from '../pricing-types';
 
@@ -117,7 +112,6 @@ const requiresTextsInUsedLanguages =
 })
 export class DetailsForm {
   product = input<ProductDetails>();
-  copyOf = input<ProductDetails>();
   currencies = input<Currency[]>();
   languages = input<Language[]>();
 
@@ -134,12 +128,6 @@ export class DetailsForm {
   formValue = computed(() => {
     const product = this.product();
     return product ? toDetailsFormValue(product, this.defaultLanguageCode()) : undefined;
-  });
-  copyValue = computed((): DetailsFormValue | undefined => {
-    const copyOf = this.copyOf();
-    return copyOf
-      ? { ...toDetailsFormValue(copyOf, this.defaultLanguageCode()), status: NEW_PRODUCT_STATUS }
-      : undefined;
   });
 
   private defaultLanguageCode = computed(() => defaultLanguageCode(this.languages() ?? []));
@@ -162,8 +150,8 @@ export class DetailsForm {
 
   calculatedPrices = computed(() =>
     Object.fromEntries(
-      (this.product() ?? this.copyOf())?.prices
-        .filter((price) => price.isCalculated)
+      this.product()
+        ?.prices.filter((price) => price.isCalculated)
         .map((price) => [price.currencyId, price.amount.toFixed(2)]) ?? [],
     ),
   );

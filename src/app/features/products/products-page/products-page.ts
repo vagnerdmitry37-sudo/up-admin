@@ -39,7 +39,7 @@ export class ProductsPage {
 
   constructor() {
     inject(ActionService).register(() => ({
-      create: { link: this.createOrCopyLink },
+      create: { link: this.createLink },
       edit: { link: this.editLink, visible: this.hasSelection },
       delete: {
         run: this.deleteSelected,
@@ -54,10 +54,7 @@ export class ProductsPage {
   private editorLink = (queryParams: Params) =>
     this.router.createUrlTree(['details'], { relativeTo: this.route, queryParams });
 
-  private createOrCopyLink = () => {
-    const id = this.selectedId();
-    return this.editorLink(id ? { copy: id } : {});
-  };
+  private createLink = () => this.editorLink({});
 
   private editLink = () => {
     const id = this.selectedId();

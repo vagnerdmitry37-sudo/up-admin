@@ -18,7 +18,6 @@ import { PlanStepsService } from '../plan-steps.service';
 
 interface LoadedStep {
   step?: PlanStep;
-  copyOf?: PlanStep;
 }
 
 @Component({
@@ -31,7 +30,6 @@ interface LoadedStep {
 export class PlanStepsEditPage implements OnInit {
   id = input('');
   stepId = input<string>();
-  copy = input<string>();
 
   private planStepsService = inject(PlanStepsService);
   private entityDrafts = inject(EntityDrafts);
@@ -50,23 +48,20 @@ export class PlanStepsEditPage implements OnInit {
 
   ngOnInit() {
     const stepId = this.stepId();
-    const copy = this.copy();
     if (stepId) {
-      this.load(stepId, (step) => ({ step }));
-    } else if (copy) {
-      this.load(copy, (copyOf) => ({ copyOf }));
+      this.load(stepId);
     } else {
       this.loaded.set({});
     }
   }
 
-  private load = (stepId: string, loadedOf: (step: PlanStep) => LoadedStep) =>
+  private load = (stepId: string) =>
     this.planStepsService
       .get(this.id(), stepId)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((step) => {
         if (step) {
-          this.loaded.set(loadedOf(step));
+          this.loaded.set({ step });
         }
       });
 
@@ -85,7 +80,7 @@ export class PlanStepsEditPage implements OnInit {
     this.loaded.set({ step: saved });
     await this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { stepId: saved.id, copy: null },
+      queryParams: { stepId: saved.id },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
