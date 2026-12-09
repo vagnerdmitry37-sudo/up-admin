@@ -9,7 +9,6 @@ import {
   ProductType,
   UpdateProductRequest,
 } from '@core/api/models';
-import { EntityUpdate } from '@core/entity-api';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
 
 export type PriceAmounts = Record<string, number | null>;
@@ -148,5 +147,5 @@ export const toCreateProductRequest = (value: CompleteDetailsFormValue): CreateP
 });
 
 export const toUpdateProductRequest = (
-  value: EntityUpdate<CompleteDetailsFormValue>,
+  value: CompleteDetailsFormValue & { id: string },
 ): UpdateProductRequest => ({ id: value.id, ...toCreateProductRequest(value) });

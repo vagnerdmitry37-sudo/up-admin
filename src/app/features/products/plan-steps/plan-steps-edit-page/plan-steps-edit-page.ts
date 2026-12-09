@@ -3,7 +3,6 @@ import {
   Component,
   DestroyRef,
   OnInit,
-  computed,
   inject,
   input,
   signal,
@@ -39,7 +38,6 @@ export class PlanStepsEditPage implements OnInit {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
-  private stepsApi = computed(() => this.planStepsService.forProduct(this.id()));
 
   languages = this.planStepsService.languages();
   loaded = signal<LoadedStep | undefined>(undefined);
@@ -63,10 +61,10 @@ export class PlanStepsEditPage implements OnInit {
   }
 
   private load = (stepId: string, loadedOf: (step: PlanStep) => LoadedStep) =>
-    this.stepsApi()
-      .get([stepId])
+    this.planStepsService
+      .get(this.id(), stepId)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(([step]) => {
+      .subscribe((step) => {
         if (step) {
           this.loaded.set(loadedOf(step));
         }
@@ -78,9 +76,9 @@ export class PlanStepsEditPage implements OnInit {
       return;
     }
     const stepId = this.loaded()?.step?.id;
-    const [saved] = stepId
-      ? await this.stepsApi().update([{ ...value, id: stepId }])
-      : await this.stepsApi().create([value]);
+    const saved = stepId
+      ? await this.planStepsService.update(this.id(), { ...value, id: stepId })
+      : await this.planStepsService.create(this.id(), value);
     if (!saved) {
       return;
     }

@@ -2,18 +2,14 @@ import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
 import { failureSummaries } from '@core/request-error';
 import {
-  CreateProductRequest,
   CurrenciesPageResponse,
   Image,
   LanguagesPageResponse,
   MeetingPointsPageResponse,
-  Product,
   ProductDetails,
   UpdateImageOrderRequest,
-  UpdateProductRequest,
   VehiclesPageResponse,
 } from '@core/api/models';
-import { EntityUpdate, entityApi } from '@core/entity-api';
 import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
 import { Observable, firstValueFrom, map } from 'rxjs';
 import {
@@ -34,22 +30,32 @@ const MAX_VEHICLE_OPTIONS = 20;
 export class DetailsService {
   private readonly apiClient = inject(ApiClient);
   private readonly imagesUrl = 'images';
-  private readonly productsApi = entityApi<
-    ProductDetails,
-    CreateProductRequest,
-    UpdateProductRequest,
-    Product
-  >(this.apiClient, { url: 'products' });
+  private readonly productsUrl = 'products';
 
-  product = (id: string) => this.productsApi.get([id]).pipe(map(([product]) => product));
+  product = (id: string) =>
+    this.apiClient
+      .get<ProductDetails[]>(`${this.productsUrl}/by-ids`, {
+        params: { ids: [id] },
+        failureSummary: failureSummaries.load,
+        pageData: true,
+      })
+      .pipe(map(([product]) => product));
 
   create = async (value: CompleteDetailsFormValue) => {
-    const [product] = await this.productsApi.create([toCreateProductRequest(value)]);
+    const [product] = await firstValueFrom(
+      this.apiClient.post<ProductDetails[]>(this.productsUrl, [toCreateProductRequest(value)], {
+        failureSummary: failureSummaries.save,
+      }),
+    );
     return this.withImages(product, value);
   };
 
-  update = async (value: EntityUpdate<CompleteDetailsFormValue>) => {
-    const [product] = await this.productsApi.update([toUpdateProductRequest(value)]);
+  update = async (value: CompleteDetailsFormValue & { id: string }) => {
+    const [product] = await firstValueFrom(
+      this.apiClient.put<ProductDetails[]>(this.productsUrl, [toUpdateProductRequest(value)], {
+        failureSummary: failureSummaries.save,
+      }),
+    );
     return this.withImages(product, value);
   };
 

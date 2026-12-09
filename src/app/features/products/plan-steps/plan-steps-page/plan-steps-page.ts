@@ -23,14 +23,16 @@ export class PlanStepsPage {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private languages = this.planStepsService.languages();
-  private stepsApi = computed(() => this.planStepsService.forProduct(this.id()));
 
   columns = computed(() =>
     planStepColumns(defaultLanguageCode(this.languages.value()?.items ?? [])),
   );
 
   selection = signal<PlanStep | undefined>(undefined);
-  rows = lazyRows<PlanStep>(() => this.stepsApi().list);
+  rows = lazyRows<PlanStep>(() => {
+    const productId = this.id();
+    return (first, rows) => this.planStepsService.list(productId, first, rows);
+  });
   loading = this.rows.isLoading;
 
   private selectedId = computed(() => this.selection()?.id);
@@ -48,9 +50,7 @@ export class PlanStepsPage {
   }
 
   move = ({ row, target }: TableRowMove<PlanStep>) =>
-    this.stepsApi()
-      .move(row.id, target.id)
-      .catch(() => this.rows.reload());
+    this.planStepsService.move(this.id(), row.id, target.id).catch(() => this.rows.reload());
 
   private editorLink = (queryParams: Params) =>
     this.router.createUrlTree(['editor'], {
@@ -73,7 +73,7 @@ export class PlanStepsPage {
     if (!stepId) {
       return;
     }
-    await this.stepsApi().delete([stepId]);
+    await this.planStepsService.delete(this.id(), stepId);
     this.selection.set(undefined);
     this.rows.reload();
   };

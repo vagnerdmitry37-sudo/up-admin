@@ -31,7 +31,7 @@ export class ProductsPage {
   ];
 
   selection = signal<Product | undefined>(undefined);
-  rows = lazyRows<Product>(() => this.productsService.api.list);
+  rows = lazyRows<Product>(() => this.productsService.list);
   loading = this.rows.isLoading;
 
   private selectedId = computed(() => this.selection()?.id);
@@ -49,7 +49,7 @@ export class ProductsPage {
   }
 
   move = ({ row, target }: TableRowMove<Product>) =>
-    this.productsService.api.move(row.id, target.id).catch(() => this.rows.reload());
+    this.productsService.move(row.id, target.id).catch(() => this.rows.reload());
 
   private editorLink = (queryParams: Params) =>
     this.router.createUrlTree(['details'], { relativeTo: this.route, queryParams });
@@ -69,7 +69,7 @@ export class ProductsPage {
     if (!id) {
       return;
     }
-    await this.productsService.api.delete([id]);
+    await this.productsService.delete(id);
     this.selection.set(undefined);
     this.rows.reload();
   };

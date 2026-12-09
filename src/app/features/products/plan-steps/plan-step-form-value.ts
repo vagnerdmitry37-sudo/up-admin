@@ -1,5 +1,4 @@
 import { CreatePlanStepRequest, PlanStep, UpdatePlanStepRequest } from '@core/api/models';
-import { EntityUpdate } from '@core/entity-api';
 import { toTimeOfDay } from '@shared/form-fields/time-of-day';
 
 type LocalizedText = Record<string, string>;
@@ -58,7 +57,7 @@ export const toCreatePlanStepRequest = (value: PlanStepFormValue): CreatePlanSte
 });
 
 export const toUpdatePlanStepRequest = (
-  value: EntityUpdate<PlanStepFormValue>,
+  value: PlanStepFormValue & { id: string },
 ): UpdatePlanStepRequest => ({
   id: value.id,
   ...toCreatePlanStepRequest(value),
