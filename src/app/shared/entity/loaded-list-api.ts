@@ -10,12 +10,8 @@ export const loadedListApi = <T>(
     const error = loaded.error();
     const items = loaded.hasValue() && !loaded.isLoading() ? loaded.value().items : undefined;
     const list: EntityListApi<T>['list'] = (first, rows) => {
-      if (error) {
-        return throwError(() => error);
-      }
-      if (!items) {
-        return NEVER;
-      }
+      if (error) return throwError(() => error);
+      if (!items) return NEVER;
       return of({ items: items.slice(first, first + rows), totalRecords: items.length });
     };
     return { list, delete: changes.delete, move: changes.move };

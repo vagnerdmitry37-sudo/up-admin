@@ -20,14 +20,10 @@ export function registerEntityEditPageActions<T extends { id: string }>(
 
   const save = async () => {
     const value = entityDrafts.value();
-    if (!value) {
-      return;
-    }
+    if (!value) return;
     const id = page.entity()?.id;
     const [saved] = id ? await page.update([{ ...value, id }]) : await page.create([value]);
-    if (!saved) {
-      return;
-    }
+    if (!saved) return;
     page.showSaved(saved);
     await router.navigate([], {
       relativeTo: route,

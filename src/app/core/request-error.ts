@@ -15,9 +15,7 @@ const firstValidationMessage = (problem: ValidationProblem | null) =>
   Object.values(problem?.errors ?? {}).flat()[0];
 
 export const requestErrorDetail = (error: HttpErrorResponse): string => {
-  if (error.status === 0) {
-    return NO_CONNECTION;
-  }
+  if (error.status === 0) return NO_CONNECTION;
   const problem = problemDetails(error);
   return problem?.detail?.trim() || firstValidationMessage(problem) || SERVER_FAILURE;
 };
@@ -25,6 +23,7 @@ export const requestErrorDetail = (error: HttpErrorResponse): string => {
 export const failureSummaries = {
   load: "Couldn't load data",
   save: 'Save failed',
+  copy: 'Copy failed',
   delete: 'Delete failed',
   reorder: 'Reorder failed',
 } as const;

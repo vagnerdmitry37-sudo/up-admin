@@ -18,20 +18,16 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const router = inject(Router);
   const apiUrl = `${inject(API_BASE_URL)}/`;
 
-  if (!request.url.startsWith(apiUrl)) {
-    return next(request);
-  }
+  if (!request.url.startsWith(apiUrl)) return next(request);
 
-  if (request.url.startsWith(`${apiUrl}auth/`)) {
+  if (request.url.startsWith(`${apiUrl}auth/`))
     return next(withToken(request, sessionService.accessToken()));
-  }
 
   const send = (sentAccessToken: string | null) =>
     next(withToken(request, sentAccessToken)).pipe(
       catchError((error: unknown) => {
-        if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
+        if (!(error instanceof HttpErrorResponse) || error.status !== 401)
           return throwError(() => error);
-        }
 
         const currentAccessToken = sessionService.accessToken();
         const freshAccessToken =
@@ -53,9 +49,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
     );
 
   const sendAfterRefresh = (refreshedAccessToken: string | null) => {
-    if (refreshedAccessToken) {
-      return send(refreshedAccessToken);
-    }
+    if (refreshedAccessToken) return send(refreshedAccessToken);
     void router.navigateByUrl('/login');
     return throwError(
       () =>

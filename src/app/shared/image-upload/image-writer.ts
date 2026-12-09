@@ -10,9 +10,7 @@ export interface ImageWriter {
 const orderAfterUpload = (images: readonly GalleryImage[], created: readonly Image[]) => {
   const staged = images.filter(isStaged);
   return images.flatMap((image) => {
-    if (!isStaged(image)) {
-      return [image.id];
-    }
+    if (!isStaged(image)) return [image.id];
     const createdImage = created[staged.indexOf(image)];
     return createdImage ? [createdImage.id] : [];
   });
@@ -24,9 +22,7 @@ export const saveStagedImages = async (
   writer: ImageWriter,
 ): Promise<Image[] | undefined> => {
   const stagedFiles = images.filter(isStaged).map((image) => image.stagedFile);
-  if (stagedFiles.length === 0) {
-    return undefined;
-  }
+  if (stagedFiles.length === 0) return;
   const savedBefore = images.filter(isSaved);
   const created = await writer.upload(entityId, stagedFiles);
   const uploaded = [...savedBefore, ...created];

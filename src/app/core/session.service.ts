@@ -24,9 +24,7 @@ export class SessionService {
       await this.requestToken('login', { email, password });
       return true;
     } catch (error) {
-      if (this.isRejectedCredential(error)) {
-        return false;
-      }
+      if (this.isRejectedCredential(error)) return false;
       throw error;
     }
   }

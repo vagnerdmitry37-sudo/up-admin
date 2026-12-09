@@ -8,9 +8,7 @@ export class AppErrorHandler implements ErrorHandler {
 
   handleError(error: unknown): void {
     console.error(error);
-    if (error instanceof HttpErrorResponse) {
-      return;
-    }
+    if (error instanceof HttpErrorResponse) return;
     this.messageService.error(
       'Something went wrong',
       'An unexpected error occurred. Please try again.',

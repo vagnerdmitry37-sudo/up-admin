@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { ProductsPageResponse } from '@core/api/models';
+import { ProductDetails, ProductsPageResponse } from '@core/api/models';
 import { failureSummaries } from '@core/request-error';
 import { firstValueFrom } from 'rxjs';
 
@@ -15,6 +15,14 @@ export class ProductsService {
       failureSummary: failureSummaries.load,
       pageData: true,
     });
+
+  copy = (id: string) =>
+    firstValueFrom(
+      this.apiClient.post<ProductDetails[]>(`${this.url}/copies`, null, {
+        params: { ids: [id] },
+        failureSummary: failureSummaries.copy,
+      }),
+    );
 
   delete = (id: string) =>
     firstValueFrom(

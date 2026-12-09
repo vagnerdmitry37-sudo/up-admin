@@ -103,12 +103,8 @@ const requiresTitleInUsedLanguages =
   };
 
 const endTimeError = (startTime: string | null, endTime: string | null) => {
-  if (!endTime) {
-    return null;
-  }
-  if (!startTime) {
-    return { startTimeMissing: true };
-  }
+  if (!endTime) return null;
+  if (!startTime) return { startTimeMissing: true };
   return endTime > startTime ? null : { notAfterStartTime: true };
 };
 

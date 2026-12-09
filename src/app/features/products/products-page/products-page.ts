@@ -39,7 +39,7 @@ export class ProductsPage {
 
   constructor() {
     inject(ActionService).register(() => ({
-      create: { link: this.createLink },
+      create: this.hasSelection() ? { run: this.copySelected } : { link: this.createLink },
       edit: { link: this.editLink, visible: this.hasSelection },
       delete: {
         run: this.deleteSelected,
@@ -61,11 +61,17 @@ export class ProductsPage {
     return id ? this.editorLink({ id }) : null;
   };
 
+  private copySelected = async () => {
+    const id = this.selectedId();
+    if (!id) return;
+    await this.productsService.copy(id);
+    this.selection.set(undefined);
+    this.rows.reload();
+  };
+
   private deleteSelected = async () => {
     const id = this.selectedId();
-    if (!id) {
-      return;
-    }
+    if (!id) return;
     await this.productsService.delete(id);
     this.selection.set(undefined);
     this.rows.reload();

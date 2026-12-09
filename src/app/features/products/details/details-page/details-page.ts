@@ -61,9 +61,7 @@ export class DetailsPage implements OnInit {
     effect(() => {
       const form = this.form();
       const product = this.details()?.product;
-      if (!form || !product) {
-        return;
-      }
+      if (!form || !product) return;
       untracked(() => {
         const languages = this.languages.value()?.items ?? [];
         this.draft.reset(toDetailsFormValue(product, defaultLanguageCode(languages)));
@@ -100,17 +98,13 @@ export class DetailsPage implements OnInit {
 
   private save = async () => {
     const form = this.form();
-    if (!form?.valid) {
-      return;
-    }
+    if (!form?.valid) return;
     const value = form.getRawValue() as CompleteDetailsFormValue;
     const id = this.details()?.product?.id;
     const saved = id
       ? await this.detailsService.update({ ...value, id })
       : await this.detailsService.create(value);
-    if (!saved) {
-      return;
-    }
+    if (!saved) return;
     this.details.set({ product: saved });
     await this.router.navigate([], {
       relativeTo: this.route,

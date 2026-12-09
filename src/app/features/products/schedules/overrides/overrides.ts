@@ -43,9 +43,8 @@ const isEmpty = (row: OverrideRow) => pickedDates(row).length === 0;
 const toValue = (row: OverrideRow): OverrideValue[] => {
   const dates = pickedDates(row);
   const departureTimes = row.controls.departureTimes.value ?? [];
-  if (row.controls.mode.value === 'multiple') {
+  if (row.controls.mode.value === 'multiple')
     return dates.map((date) => ({ from: toIsoDate(date), to: toIsoDate(date), departureTimes }));
-  }
   const [from, to = from] = dates;
   return from ? [{ from: toIsoDate(from), to: toIsoDate(to), departureTimes }] : [];
 };

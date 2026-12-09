@@ -95,9 +95,7 @@ export class DetailsService {
     product: ProductDetails | undefined,
     value: DetailsFormValue,
   ): Promise<ProductDetails | undefined> => {
-    if (!product) {
-      return product;
-    }
+    if (!product) return product;
     const images = await saveStagedImages(value.images, product.id, this.imageWriter).catch(
       () => undefined,
     );

@@ -53,17 +53,13 @@ export const lazyRows = <T>(loadPage: () => RowsPageLoader<T>): LazyRows<T> => {
         Boolean(current?.[range.first + offset]) || pendingRows.has(range.first + offset),
     );
     const start = isAvailable.indexOf(false);
-    if (start === -1) {
-      return undefined;
-    }
+    if (start === -1) return;
     return { first: range.first + start, rows: isAvailable.lastIndexOf(false) - start + 1 };
   };
 
   const load = (range: TableRange) => {
     const missing = missingRange(range);
-    if (!missing) {
-      return;
-    }
+    if (!missing) return;
     const indexes = Array.from({ length: missing.rows }, (_, offset) => missing.first + offset);
     indexes.forEach((index) => pendingRows.add(index));
     loadingPages.update((count) => count + 1);

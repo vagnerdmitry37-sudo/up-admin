@@ -18,9 +18,7 @@ export class PageLoading {
 }
 
 export const pageLoadingInterceptor: HttpInterceptorFn = (request, next) => {
-  if (!request.context.get(PAGE_DATA)) {
-    return next(request);
-  }
+  if (!request.context.get(PAGE_DATA)) return next(request);
   const pageLoading = inject(PageLoading);
   return defer(() => {
     pageLoading.start();

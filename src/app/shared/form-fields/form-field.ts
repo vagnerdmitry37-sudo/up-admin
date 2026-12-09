@@ -37,9 +37,7 @@ export class FormField {
   invalid = computed(() => this.state().touched && this.state().errors !== null);
   message = computed(() => {
     const { errors } = this.state();
-    if (!this.invalid() || !errors) {
-      return '';
-    }
+    if (!this.invalid() || !errors) return '';
     return this.messages()[Object.keys(errors)[0]] ?? '';
   });
 }

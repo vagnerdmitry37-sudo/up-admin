@@ -84,17 +84,13 @@ export class PlanStepPage implements OnInit {
 
   private save = async () => {
     const form = this.form();
-    if (!form?.valid) {
-      return;
-    }
+    if (!form?.valid) return;
     const value = form.getRawValue();
     const stepId = this.loaded()?.step?.id;
     const saved = stepId
       ? await this.planStepsService.update(this.id(), { ...value, id: stepId })
       : await this.planStepsService.create(this.id(), value);
-    if (!saved) {
-      return;
-    }
+    if (!saved) return;
     this.loaded.set({ step: saved });
     await this.router.navigate([], {
       relativeTo: this.route,

@@ -76,9 +76,7 @@ export class ImageUpload {
       this.showUploadError(rejection.text.trim());
     }
     fileUpload?.clear();
-    if (accepted.length === 0) {
-      return;
-    }
+    if (accepted.length === 0) return;
     if (this.gallery.stagedFiles().length + accepted.length > MAX_FILES) {
       this.showUploadError(`Add up to ${MAX_FILES} images before saving.`);
       return;
@@ -90,9 +88,7 @@ export class ImageUpload {
     const previous = this.gallery.move(previousIndex, currentIndex);
     const entityId = this.entityId();
     const savedOrder = savedIdsOf(this.gallery.images());
-    if (!entityId || savedOrder.join() === savedIdsOf(previous).join()) {
-      return;
-    }
+    if (!entityId || savedOrder.join() === savedIdsOf(previous).join()) return;
     try {
       await this.writer().reorder(entityId, savedOrder);
     } catch (error) {

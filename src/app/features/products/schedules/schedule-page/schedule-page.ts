@@ -52,9 +52,7 @@ export class SchedulePage {
 
   private save = async () => {
     const value = this.form.getRawValue() as ScheduleFormValue;
-    if (!this.form.valid || !value.availability) {
-      return;
-    }
+    if (!this.form.valid || !value.availability) return;
     const saved = await this.schedulesService.save(
       this.id(),
       toUpdateScheduleRequest({ ...value, availability: value.availability }),

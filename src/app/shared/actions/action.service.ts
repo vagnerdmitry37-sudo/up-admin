@@ -14,7 +14,7 @@ export interface LinkAction {
 export type Action = RunAction | LinkAction;
 
 export interface Actions {
-  create?: LinkAction | null;
+  create?: LinkAction | RunAction | null;
   edit?: LinkAction | null;
   save?: RunAction | null;
   delete?: RunAction | null;

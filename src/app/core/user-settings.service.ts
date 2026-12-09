@@ -38,9 +38,7 @@ export class UserSettingsService {
 
   async selectTheme(theme: Theme): Promise<void> {
     const settings = this.settings();
-    if (!settings) {
-      return;
-    }
+    if (!settings) return;
     this.selectedTheme.set(theme);
     try {
       await this.update({ ...settings, theme });

@@ -50,9 +50,7 @@ export class TextareaField {
       let pendingResizeFrame = 0;
       const widthObserver = new ResizeObserver(([entry]) => {
         const width = entry.contentRect.width;
-        if (width === 0 || width === lastWidth) {
-          return;
-        }
+        if (width === 0 || width === lastWidth) return;
         lastWidth = width;
         cancelAnimationFrame(pendingResizeFrame);
         pendingResizeFrame = requestAnimationFrame(() => this.textarea().resize());

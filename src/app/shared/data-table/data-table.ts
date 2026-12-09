@@ -101,9 +101,7 @@ export class DataTable<T extends object> {
   }
 
   emitRowMove({ dragIndex, dropIndex }: TableRowReorderEvent) {
-    if (dragIndex === undefined || dropIndex === undefined || dragIndex === dropIndex) {
-      return;
-    }
+    if (dragIndex === undefined || dropIndex === undefined || dragIndex === dropIndex) return;
     const rows = this.rows();
     const row = rows[dropIndex];
     const target = rows[dragIndex < dropIndex ? dropIndex - 1 : dropIndex + 1];

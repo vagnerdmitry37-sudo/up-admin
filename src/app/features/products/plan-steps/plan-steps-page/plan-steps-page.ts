@@ -67,9 +67,7 @@ export class PlanStepsPage {
 
   private deleteSelected = async () => {
     const stepId = this.selectedId();
-    if (!stepId) {
-      return;
-    }
+    if (!stepId) return;
     await this.planStepsService.delete(this.id(), stepId);
     this.selection.set(undefined);
     this.rows.reload();
