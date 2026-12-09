@@ -7,9 +7,10 @@ import {
   Validators,
 } from '@angular/forms';
 import { CreatePlanStepRequest, Language, PlanStep, UpdatePlanStepRequest } from '@core/api/models';
+import { OpenngIcons } from '@openng/optimus-ui/api';
+import { iconName } from '@shared/form-fields/icon-field/icon-options';
 import { toTimeOfDay } from '@shared/form-fields/time-of-day';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
-import { defaultPlanStepIcon } from './plan-step-icons';
 
 type LocalizedText = Record<string, string>;
 
@@ -126,7 +127,7 @@ const languageTextsGroup = (formBuilder: NonNullableFormBuilder): LanguageTextsG
 export const planStepFormGroup = (formBuilder: NonNullableFormBuilder, languages: Language[]) =>
   formBuilder.group(
     {
-      icon: formBuilder.control<string>(defaultPlanStepIcon, Validators.required),
+      icon: formBuilder.control<string>(iconName(OpenngIcons.CIRCLE), Validators.required),
       startTime: formBuilder.control<string | null>(null),
       endTime: formBuilder.control<string | null>(null),
       texts: formBuilder.record<LanguageTextsGroup>(

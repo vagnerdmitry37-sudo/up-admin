@@ -1,12 +1,5 @@
 <app-form-layout [form]="form()">
-  <app-select-field
-    label="Icon"
-    [control]="form().controls.icon"
-    [options]="iconOptions"
-    [withIcons]="true"
-    [searchable]="true"
-    [messages]="{ required: 'Select an icon.' }"
-  />
+  <app-icon-field [control]="form().controls.icon" />
 
   <app-language-texts-section [languages]="languages()">
     <ng-template [appLanguageTexts]="form().controls.texts" let-texts>

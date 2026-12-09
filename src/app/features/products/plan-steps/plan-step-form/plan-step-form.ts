@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Language } from '@core/api/models';
-import { SelectField } from '@shared/form-fields/select-field/select-field';
+import { IconField } from '@shared/form-fields/icon-field/icon-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { TimeField } from '@shared/form-fields/time-field/time-field';
@@ -9,7 +9,6 @@ import { FormSection } from '@shared/form-section/form-section';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { PlanStepFormGroup } from '../plan-step-form-value';
-import { planStepIconOptions } from '../plan-step-icons';
 
 @Component({
   selector: 'app-plan-step-form',
@@ -18,7 +17,7 @@ import { planStepIconOptions } from '../plan-step-icons';
     LanguageTexts,
     LanguageTextsSection,
     FormLayout,
-    SelectField,
+    IconField,
     TextField,
     TextareaField,
     TimeField,
@@ -29,6 +28,4 @@ import { planStepIconOptions } from '../plan-step-icons';
 export class PlanStepForm {
   form = input.required<PlanStepFormGroup>();
   languages = input<Language[]>();
-
-  iconOptions = planStepIconOptions;
 }
