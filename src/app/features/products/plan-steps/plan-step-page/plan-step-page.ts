@@ -25,12 +25,12 @@ interface LoadedStep {
 }
 
 @Component({
-  selector: 'app-plan-steps-edit-page',
+  selector: 'app-plan-step-page',
   imports: [PlanStepForm],
-  templateUrl: './plan-steps-edit-page.html',
+  templateUrl: './plan-step-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PlanStepsEditPage implements OnInit {
+export class PlanStepPage implements OnInit {
   id = input('');
   stepId = input<string>();
 

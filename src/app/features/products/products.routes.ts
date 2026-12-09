@@ -33,9 +33,7 @@ const routes: Routes = [
             title: 'Editor',
             data: { upQueryParams: keepProduct },
             loadComponent: () =>
-              import('./plan-steps/plan-steps-edit-page/plan-steps-edit-page').then(
-                (m) => m.PlanStepsEditPage,
-              ),
+              import('./plan-steps/plan-step-page/plan-step-page').then((m) => m.PlanStepPage),
           },
         ],
       },
