@@ -25,14 +25,17 @@ const routes: Routes = [
         children: [
           {
             path: '',
-            loadComponent: () => import('./plan/plan-page/plan-page').then((m) => m.PlanPage),
+            loadComponent: () =>
+              import('./plan-steps/plan-steps-page/plan-steps-page').then((m) => m.PlanStepsPage),
           },
           {
             path: 'editor',
             title: 'Editor',
             data: { upQueryParams: keepProduct },
             loadComponent: () =>
-              import('./plan/plan-edit-page/plan-edit-page').then((m) => m.PlanEditPage),
+              import('./plan-steps/plan-steps-edit-page/plan-steps-edit-page').then(
+                (m) => m.PlanStepsEditPage,
+              ),
           },
         ],
       },
@@ -41,7 +44,7 @@ const routes: Routes = [
         title: 'Schedule',
         data: { upQueryParams: keepProduct },
         loadComponent: () =>
-          import('./schedule/schedule-page/schedule-page').then((m) => m.SchedulePage),
+          import('./schedules/schedule-page/schedule-page').then((m) => m.SchedulePage),
       },
     ],
   },

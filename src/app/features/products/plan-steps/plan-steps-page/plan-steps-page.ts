@@ -1,24 +1,24 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { EntityList } from '@shared/entity/entity-list/entity-list';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
-import { planColumns } from '../plan-columns';
-import { PlanService } from '../plan.service';
+import { planStepColumns } from '../plan-step-columns';
+import { PlanStepsService } from '../plan-steps.service';
 
 @Component({
-  selector: 'app-plan-page',
+  selector: 'app-plan-steps-page',
   imports: [EntityList],
-  templateUrl: './plan-page.html',
+  templateUrl: './plan-steps-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PlanPage {
+export class PlanStepsPage {
   readonly productId = input<string>('');
 
-  private readonly planService = inject(PlanService);
-  private readonly languages = this.planService.languages();
+  private readonly planStepsService = inject(PlanStepsService);
+  private readonly languages = this.planStepsService.languages();
 
-  protected readonly stepsApi = computed(() => this.planService.forProduct(this.productId()));
+  protected readonly stepsApi = computed(() => this.planStepsService.forProduct(this.productId()));
   protected readonly editorQueryParams = computed(() => ({ productId: this.productId() }));
   protected readonly columns = computed(() =>
-    planColumns(defaultLanguageCode(this.languages.value()?.items ?? [])),
+    planStepColumns(defaultLanguageCode(this.languages.value()?.items ?? [])),
   );
 }

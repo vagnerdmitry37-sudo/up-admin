@@ -3,7 +3,7 @@ import { ActionService } from '@shared/actions/action.service';
 import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
 import { ScheduleForm } from '../schedule-form/schedule-form';
 import { ScheduleFormValue, toUpdateScheduleRequest } from '../schedule-form-value';
-import { ScheduleService } from '../schedule.service';
+import { SchedulesService } from '../schedules.service';
 
 @Component({
   selector: 'app-schedule-page',
@@ -15,10 +15,10 @@ import { ScheduleService } from '../schedule.service';
 export class SchedulePage {
   readonly productId = input<string>('');
 
-  private readonly scheduleService = inject(ScheduleService);
+  private readonly schedulesService = inject(SchedulesService);
   private readonly entityDrafts = inject(EntityDrafts);
 
-  protected readonly schedule = this.scheduleService.schedule(this.productId);
+  protected readonly schedule = this.schedulesService.schedule(this.productId);
 
   constructor() {
     inject(ActionService).register(() => ({
@@ -34,7 +34,7 @@ export class SchedulePage {
     if (!value?.availability) {
       return;
     }
-    const saved = await this.scheduleService.save(
+    const saved = await this.schedulesService.save(
       this.productId(),
       toUpdateScheduleRequest({ ...value, availability: value.availability }),
     );

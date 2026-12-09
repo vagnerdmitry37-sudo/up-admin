@@ -7,7 +7,7 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { Language, ProductPlanStep } from '@core/api/models';
+import { Language, PlanStep } from '@core/api/models';
 import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
@@ -17,8 +17,8 @@ import { FormSection } from '@shared/form-section/form-section';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import { toPlanFormValue } from '../plan-form-value';
-import { defaultPlanIcon, planIconOptions } from '../plan-icons';
+import { toPlanStepFormValue } from '../plan-step-form-value';
+import { defaultPlanStepIcon, planStepIconOptions } from '../plan-step-icons';
 
 interface PlanTimes {
   startTime: FormControl<string | null>;
@@ -65,7 +65,7 @@ const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
 };
 
 @Component({
-  selector: 'app-plan-form',
+  selector: 'app-plan-step-form',
   imports: [
     EntityForm,
     FormSection,
@@ -76,17 +76,17 @@ const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
     TextareaField,
     TimeField,
   ],
-  templateUrl: './plan-form.html',
+  templateUrl: './plan-step-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PlanForm {
-  readonly step = input<ProductPlanStep>();
-  readonly copyOf = input<ProductPlanStep>();
+export class PlanStepForm {
+  readonly step = input<PlanStep>();
+  readonly copyOf = input<PlanStep>();
   readonly languages = input<Language[]>();
 
   private readonly formBuilder = inject(NonNullableFormBuilder);
 
-  protected readonly iconOptions = planIconOptions;
+  protected readonly iconOptions = planStepIconOptions;
 
   protected readonly form = computed(() => {
     const languages = this.languages();
@@ -94,17 +94,17 @@ export class PlanForm {
   });
   protected readonly formValue = computed(() => {
     const step = this.step();
-    return step ? toPlanFormValue(step) : undefined;
+    return step ? toPlanStepFormValue(step) : undefined;
   });
   protected readonly copyValue = computed(() => {
     const copyOf = this.copyOf();
-    return copyOf ? toPlanFormValue(copyOf) : undefined;
+    return copyOf ? toPlanStepFormValue(copyOf) : undefined;
   });
 
   private planForm(languages: Language[]) {
     return this.formBuilder.group(
       {
-        icon: this.formBuilder.control<string>(defaultPlanIcon, Validators.required),
+        icon: this.formBuilder.control<string>(defaultPlanStepIcon, Validators.required),
         startTime: this.formBuilder.control<string | null>(null),
         endTime: this.formBuilder.control<string | null>(null),
         texts: this.formBuilder.record<LanguageTextsGroup>(

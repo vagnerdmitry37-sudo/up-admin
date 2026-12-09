@@ -6,7 +6,7 @@ import { Schedule, UpdateScheduleRequest } from '@core/api/models';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class ScheduleService {
+export class SchedulesService {
   private readonly apiClient = inject(ApiClient);
 
   private readonly url = (productId: string) => `products/${productId}/schedule`;
