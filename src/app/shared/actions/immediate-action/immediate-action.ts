@@ -1,10 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
 import { ActionButton } from '@shared/actions/action-button/action-button';
 import { Action } from '@shared/actions/action.service';
+import { ButtonRing } from '@shared/button-ring/button-ring';
 
 @Component({
   selector: 'app-immediate-action',
-  imports: [ActionButton],
+  imports: [ActionButton, ButtonRing],
   templateUrl: './immediate-action.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -13,13 +14,21 @@ export class ImmediateAction {
   icon = input.required<string>();
   action = input.required<Action>();
 
+  loading = signal(false);
+
   link = computed(() => {
     const action = this.action();
     return 'link' in action ? action.link() : undefined;
   });
 
-  run = () => {
+  async run(): Promise<void> {
     const action = this.action();
-    return 'run' in action ? action.run() : undefined;
-  };
+    if (!('run' in action)) return;
+    this.loading.set(true);
+    try {
+      await action.run();
+    } finally {
+      this.loading.set(false);
+    }
+  }
 }

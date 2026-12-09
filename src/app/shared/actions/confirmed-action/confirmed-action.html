@@ -2,23 +2,19 @@
   appHold
   #hold="appHold"
   [holdDuration]="holdDuration()"
-  [holdDisabled]="blocked()"
+  [holdDisabled]="loading()"
   (held)="run()"
   [label]="label()"
-  [icon]="look()?.icon ?? icon()"
-  [iconMotion]="look()?.motion ?? 'icon-swap'"
-  [disabled]="!look() && loading()"
+  [icon]="icon()"
+  [disabled]="loading()"
   [attr.aria-busy]="loading()"
-  [class.motion-alarm]="look()?.alarm"
 >
   <app-button-ring [loading]="loading()" />
   @if (hold.progress() !== undefined) {
     <app-hold-ring appMotion="fade" [progress]="hold.progress() ?? 0" />
   }
   <span class="p-hidden-accessible" role="status">
-    @if (look(); as shown) {
-      {{ label() }} {{ shown.status }}
-    } @else if (hold.progress() === undefined) {
+    @if (hold.progress() === undefined) {
       Hold to {{ label() }}
     }
   </span>

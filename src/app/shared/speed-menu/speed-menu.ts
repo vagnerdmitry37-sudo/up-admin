@@ -8,7 +8,6 @@ import {
   input,
   linkedSignal,
   output,
-  viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { MenuItem } from '@openng/optimus-ui/api';
@@ -52,12 +51,11 @@ export class SpeedMenu {
 
   itemTemplate = contentChild.required<TemplateRef<{ $implicit: MenuItem }>>('item');
 
-  private ring = viewChild(ButtonRing);
   private outcome = linkedSignal<Outcome | undefined>(() =>
     this.failure() ? 'failed' : undefined,
   );
 
-  look = outcomeLook(this.outcome, () => this.ring()?.spinning() ?? false);
+  look = outcomeLook(this.outcome, this.loading);
 
   slots = computed(() => [
     ...this.items(),

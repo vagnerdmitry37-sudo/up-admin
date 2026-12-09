@@ -2,7 +2,7 @@ import { WritableSignal, computed, effect } from '@angular/core';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { IconMotion } from '@shared/motion/motion';
 
-export type Outcome = 'succeeded' | 'failed';
+export type Outcome = 'failed';
 
 export interface OutcomeLook {
   icon: string;
@@ -11,10 +11,9 @@ export interface OutcomeLook {
   alarm: boolean;
 }
 
-const OUTCOME_SHOWN_MS = 1500;
+const OUTCOME_SHOWN_MS = 500;
 
 const outcomeLooks: Record<Outcome, OutcomeLook> = {
-  succeeded: { icon: OpenngIcons.CHECK, status: 'done', motion: 'icon-pop', alarm: false },
   failed: {
     icon: OpenngIcons.EXCLAMATION_CIRCLE,
     status: 'failed',
@@ -25,10 +24,10 @@ const outcomeLooks: Record<Outcome, OutcomeLook> = {
 
 export const outcomeLook = (
   outcome: WritableSignal<Outcome | undefined>,
-  spinning: () => boolean,
+  loading: () => boolean,
 ) => {
   const look = computed(() => {
-    const shown = spinning() ? undefined : outcome();
+    const shown = loading() ? undefined : outcome();
     return shown ? outcomeLooks[shown] : undefined;
   });
   effect((onCleanup) => {

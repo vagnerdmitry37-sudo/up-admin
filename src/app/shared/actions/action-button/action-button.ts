@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 import { RouterLink, UrlTree } from '@angular/router';
 import { ButtonDirective, ButtonIcon } from '@openng/optimus-ui/button';
 import { Ripple } from '@openng/optimus-ui/ripple';
-import { AppMotion, IconMotion } from '@shared/motion/motion';
+import { AppMotion } from '@shared/motion/motion';
 
 @Component({
   selector: 'app-action-button',
@@ -14,7 +14,6 @@ import { AppMotion, IconMotion } from '@shared/motion/motion';
 export class ActionButton {
   label = input.required<string>();
   icon = input.required<string>();
-  iconMotion = input<IconMotion>('icon-swap');
   disabled = input(false);
   link = input<UrlTree | null>();
 

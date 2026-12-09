@@ -27,7 +27,7 @@ export class ActionMenu {
       name: 'create',
       label: 'Create',
       icon: OpenngIcons.PLUS,
-      alternatives: [{ name: 'copy', label: 'Copy', icon: OpenngIcons.COPY, confirmed: true }],
+      alternatives: [{ name: 'copy', label: 'Copy', icon: OpenngIcons.COPY }],
     },
     { name: 'edit', label: 'Edit', icon: OpenngIcons.PENCIL },
     { name: 'save', label: 'Save', icon: OpenngIcons.SAVE, confirmed: true },

@@ -1,1 +1,10 @@
-<app-action-button [label]="label()" [icon]="icon()" [link]="link()" (pressed)="run()" />
+<app-action-button
+  [label]="label()"
+  [icon]="icon()"
+  [link]="link()"
+  [disabled]="loading()"
+  [attr.aria-busy]="loading()"
+  (pressed)="run()"
+>
+  <app-button-ring [loading]="loading()" />
+</app-action-button>
