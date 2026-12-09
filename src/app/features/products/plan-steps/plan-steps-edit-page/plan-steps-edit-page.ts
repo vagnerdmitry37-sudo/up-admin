@@ -3,17 +3,21 @@ import {
   Component,
   DestroyRef,
   OnInit,
+  computed,
+  effect,
   inject,
   input,
   signal,
+  untracked,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { PlanStep } from '@core/api/models';
 import { ActionService } from '@shared/actions/action.service';
-import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
+import { formDraft } from '@shared/form-draft/form-draft';
 import { PlanStepForm } from '../plan-step-form/plan-step-form';
-import { PlanStepFormValue } from '../plan-step-form-value';
+import { planStepFormGroup, toPlanStepFormValue } from '../plan-step-form-value';
 import { PlanStepsService } from '../plan-steps.service';
 
 interface LoadedStep {
@@ -23,7 +27,6 @@ interface LoadedStep {
 @Component({
   selector: 'app-plan-steps-edit-page',
   imports: [PlanStepForm],
-  providers: [EntityDrafts],
   templateUrl: './plan-steps-edit-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -32,7 +35,7 @@ export class PlanStepsEditPage implements OnInit {
   stepId = input<string>();
 
   private planStepsService = inject(PlanStepsService);
-  private entityDrafts = inject(EntityDrafts);
+  private formBuilder = inject(NonNullableFormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
@@ -40,9 +43,23 @@ export class PlanStepsEditPage implements OnInit {
   languages = this.planStepsService.languages();
   loaded = signal<LoadedStep | undefined>(undefined);
 
+  form = computed(() => {
+    const languages = this.languages.value()?.items;
+    return languages ? planStepFormGroup(this.formBuilder, languages) : undefined;
+  });
+  private draft = formDraft(this.form);
+
   constructor() {
+    effect(() => {
+      const form = this.form();
+      const step = this.loaded()?.step;
+      if (form && step) {
+        untracked(() => this.draft.reset(toPlanStepFormValue(step)));
+      }
+    });
+
     inject(ActionService).register(() => ({
-      save: { run: this.save, visible: this.entityDrafts.canSave },
+      save: { run: this.save, visible: this.draft.canSave },
     }));
   }
 
@@ -66,10 +83,11 @@ export class PlanStepsEditPage implements OnInit {
       });
 
   private save = async () => {
-    const value = this.entityDrafts.value() as PlanStepFormValue | undefined;
-    if (!value) {
+    const form = this.form();
+    if (!form?.valid) {
       return;
     }
+    const value = form.getRawValue();
     const stepId = this.loaded()?.step?.id;
     const saved = stepId
       ? await this.planStepsService.update(this.id(), { ...value, id: stepId })

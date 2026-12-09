@@ -1,7 +1,10 @@
 @if (details(); as loaded) {
-  <app-details-form
-    [product]="loaded.product"
-    [currencies]="currencies.value()?.items"
-    [languages]="languages.value()?.items"
-  />
+  @if (form(); as form) {
+    <app-details-form
+      [form]="form"
+      [product]="loaded.product"
+      [currencies]="currencies.value()?.items"
+      [languages]="languages.value()?.items"
+    />
+  }
 }

@@ -1,95 +1,21 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  FormRecord,
-  NonNullableFormBuilder,
-  ValidatorFn,
-  Validators,
-} from '@angular/forms';
-import { Currency, Language, ProductDetails, ProductStatus, ProductType } from '@core/api/models';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Currency, Language, ProductDetails } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EmptyState } from '@shared/empty-state/empty-state';
-import { EntityForm } from '@shared/entity/entity-form/entity-form';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { EditorField } from '@shared/form-fields/editor-field/editor-field';
+import { FormLayout } from '@shared/form-layout/form-layout';
 import { FormSection } from '@shared/form-section/form-section';
-import { GalleryImage } from '@shared/image-upload/image-gallery';
 import { ImageUpload } from '@shared/image-upload/image-upload';
-import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import { MeetingPointOption, VehicleOption, toDetailsFormValue } from '../details-form-value';
+import { DetailsFormGroup, MeetingPointOption, VehicleOption } from '../details-form-value';
 import { DetailsService } from '../details.service';
 import { pricingTypeLabel } from '../pricing-types';
-
-type LanguageTextsGroup = FormGroup<{
-  name: FormControl<string>;
-  shortDescription: FormControl<string>;
-  seoDescription: FormControl<string>;
-  description: FormControl<string | null>;
-  included: FormControl<string | null>;
-  notIncluded: FormControl<string | null>;
-  from: FormControl<string>;
-  to: FormControl<string>;
-}>;
-
-type ProductTextsForm = FormGroup<{
-  texts: FormRecord<LanguageTextsGroup>;
-}>;
-
-const NAME_MAX_LENGTH = 200;
-const SHORT_DESCRIPTION_MAX_LENGTH = 200;
-const SEO_DESCRIPTION_MAX_LENGTH = 160;
-const ROUTE_LOCATION_MAX_LENGTH = 200;
-const NEW_PRODUCT_STATUS: ProductStatus = 'Draft';
-
-const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
-
-const setRequired = (field: FormControl<string>, required: boolean) => {
-  const missing = required && field.value === '';
-  if (missing !== field.hasError('required')) {
-    field.setErrors(missing ? { required: true } : null);
-  }
-};
-
-const requiresTextsInUsedLanguages =
-  (defaultLanguageCode: string | undefined): ValidatorFn =>
-  (control) => {
-    const form = control as ProductTextsForm;
-    for (const [languageCode, texts] of Object.entries(form.controls.texts.controls)) {
-      const {
-        name,
-        shortDescription,
-        seoDescription,
-        description,
-        included,
-        notIncluded,
-        from,
-        to,
-      } = texts.controls;
-      const shownFields = [
-        name,
-        shortDescription,
-        seoDescription,
-        description,
-        included,
-        notIncluded,
-        from,
-        to,
-      ];
-      const used =
-        languageCode === defaultLanguageCode || shownFields.some((field) => Boolean(field.value));
-      for (const field of [name, seoDescription, from, to]) {
-        setRequired(field, used);
-      }
-    }
-    return null;
-  };
 
 @Component({
   selector: 'app-details-form',
@@ -100,7 +26,7 @@ const requiresTextsInUsedLanguages =
     TextField,
     TextareaField,
     EditorField,
-    EntityForm,
+    FormLayout,
     FormSection,
     ImageUpload,
     EmptyState,
@@ -111,27 +37,14 @@ const requiresTextsInUsedLanguages =
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DetailsForm {
+  form = input.required<DetailsFormGroup>();
   product = input<ProductDetails>();
   currencies = input<Currency[]>();
   languages = input<Language[]>();
 
-  private formBuilder = inject(NonNullableFormBuilder);
-
   private referenceDataService = inject(ReferenceDataService);
   productTypes = this.referenceDataService.productTypes;
   productStatuses = this.referenceDataService.productStatuses;
-  form = computed(() => {
-    const currencies = this.currencies();
-    const languages = this.languages();
-    return currencies && languages ? this.productForm(currencies, languages) : undefined;
-  });
-  formValue = computed(() => {
-    const product = this.product();
-    return product ? toDetailsFormValue(product, this.defaultLanguageCode()) : undefined;
-  });
-
-  private defaultLanguageCode = computed(() => defaultLanguageCode(this.languages() ?? []));
-
   pricesHeading = computed(() => {
     const pricingType = this.product()?.pricingType;
     return pricingType ? `Prices · ${pricingTypeLabel(pricingType)}` : 'Prices';
@@ -155,57 +68,4 @@ export class DetailsForm {
         .map((price) => [price.currencyId, price.amount.toFixed(2)]) ?? [],
     ),
   );
-
-  constructor() {
-    effect(() => {
-      const typeControl = this.form()?.controls.type;
-      if (typeControl && this.product()) {
-        typeControl.disable();
-      }
-    });
-  }
-
-  private productForm(currencies: Currency[], languages: Language[]) {
-    const prices = this.formBuilder.record<FormControl<number | null>>(
-      Object.fromEntries(
-        currencies.map((currency) => [
-          currency.id,
-          this.formBuilder.control<number | null>(null, [
-            ...(currency.isBase ? [Validators.required] : []),
-            Validators.min(0),
-          ]),
-        ]),
-      ),
-      { validators: currencies.some((currency) => currency.isBase) ? [] : [requiresBaseCurrency] },
-    );
-    const texts = this.formBuilder.record<LanguageTextsGroup>(
-      Object.fromEntries(languages.map((language) => [language.code, this.languageTextsGroup()])),
-    );
-    return this.formBuilder.group(
-      {
-        type: this.formBuilder.control<ProductType | null>(null, Validators.required),
-        status: this.formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
-        texts,
-        meetingPoints: this.formBuilder.control<MeetingPointOption[]>([]),
-        vehicles: this.formBuilder.control<VehicleOption[]>([]),
-        prices,
-        images: this.formBuilder.control<readonly GalleryImage[]>([]),
-      },
-      {
-        validators: [requiresTextsInUsedLanguages(defaultLanguageCode(languages))],
-      },
-    );
-  }
-
-  private languageTextsGroup = (): LanguageTextsGroup =>
-    this.formBuilder.group({
-      name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
-      shortDescription: ['', [Validators.maxLength(SHORT_DESCRIPTION_MAX_LENGTH)]],
-      seoDescription: ['', [Validators.maxLength(SEO_DESCRIPTION_MAX_LENGTH)]],
-      description: this.formBuilder.control<string | null>(''),
-      included: this.formBuilder.control<string | null>(''),
-      notIncluded: this.formBuilder.control<string | null>(''),
-      from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
-      to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
-    });
 }

@@ -9,16 +9,16 @@ import {
   untracked,
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup } from '@angular/forms';
 import { ObjectUtils } from '@openng/optimus-ui/utils';
 import { map, startWith, switchMap } from 'rxjs';
+import { FormLayout } from '@shared/form-layout/form-layout';
 import { EntityDrafts } from '../entity-drafts/entity-drafts';
 
 @Component({
   selector: 'app-entity-form',
-  imports: [ReactiveFormsModule],
+  imports: [FormLayout],
   templateUrl: './entity-form.html',
-  styleUrl: './entity-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EntityForm {

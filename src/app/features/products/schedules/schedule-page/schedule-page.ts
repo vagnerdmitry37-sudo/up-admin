@@ -1,14 +1,26 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  inject,
+  input,
+  untracked,
+} from '@angular/core';
+import { NonNullableFormBuilder } from '@angular/forms';
 import { ActionService } from '@shared/actions/action.service';
-import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
+import { formDraft } from '@shared/form-draft/form-draft';
 import { ScheduleForm } from '../schedule-form/schedule-form';
-import { ScheduleFormValue, toUpdateScheduleRequest } from '../schedule-form-value';
+import {
+  ScheduleFormValue,
+  scheduleFormGroup,
+  toScheduleFormValue,
+  toUpdateScheduleRequest,
+} from '../schedule-form-value';
 import { SchedulesService } from '../schedules.service';
 
 @Component({
   selector: 'app-schedule-page',
   imports: [ScheduleForm],
-  providers: [EntityDrafts],
   templateUrl: './schedule-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -16,22 +28,31 @@ export class SchedulePage {
   id = input('');
 
   private schedulesService = inject(SchedulesService);
-  private entityDrafts = inject(EntityDrafts);
 
   schedule = this.schedulesService.schedule(this.id);
 
+  form = scheduleFormGroup(inject(NonNullableFormBuilder));
+  private draft = formDraft(() => this.form);
+
   constructor() {
+    effect(() => {
+      if (this.schedule.hasValue()) {
+        const schedule = this.schedule.value();
+        untracked(() => this.draft.reset(toScheduleFormValue(schedule)));
+      }
+    });
+
     inject(ActionService).register(() => ({
       save: {
-        run: () => this.save(),
-        visible: this.entityDrafts.canSave,
+        run: this.save,
+        visible: this.draft.canSave,
       },
     }));
   }
 
-  private async save(): Promise<void> {
-    const value = this.entityDrafts.value() as ScheduleFormValue | undefined;
-    if (!value?.availability) {
+  private save = async () => {
+    const value = this.form.getRawValue() as ScheduleFormValue;
+    if (!this.form.valid || !value.availability) {
       return;
     }
     const saved = await this.schedulesService.save(
@@ -39,5 +60,5 @@ export class SchedulePage {
       toUpdateScheduleRequest({ ...value, availability: value.availability }),
     );
     this.schedule.set(saved);
-  }
+  };
 }

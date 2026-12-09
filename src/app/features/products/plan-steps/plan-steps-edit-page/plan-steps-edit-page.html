@@ -1,3 +1,5 @@
 @if (loaded(); as loaded) {
-  <app-plan-step-form [step]="loaded.step" [languages]="languages.value()?.items" />
+  @if (form(); as form) {
+    <app-plan-step-form [form]="form" [languages]="languages.value()?.items" />
+  }
 }

@@ -1,41 +1,39 @@
-@if (form(); as form) {
-  <app-entity-form [form]="form" [value]="formValue()">
-    <app-select-field
-      label="Icon"
-      [control]="form.controls.icon"
-      [options]="iconOptions"
-      [withIcons]="true"
-      [searchable]="true"
-      [messages]="{ required: 'Select an icon.' }"
-    />
+<app-form-layout [form]="form()">
+  <app-select-field
+    label="Icon"
+    [control]="form().controls.icon"
+    [options]="iconOptions"
+    [withIcons]="true"
+    [searchable]="true"
+    [messages]="{ required: 'Select an icon.' }"
+  />
 
-    <app-language-texts-section [languages]="languages()">
-      <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
-        <app-text-field
-          label="Title"
-          [control]="texts.controls.title"
-          [messages]="{ required: 'Enter a title.', maxlength: 'Use 200 characters or fewer.' }"
-        />
-
-        <app-textarea-field
-          label="Description"
-          [control]="texts.controls.description"
-          [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
-        />
-      </ng-template>
-    </app-language-texts-section>
-
-    <app-form-section heading="Time">
-      <app-time-field label="Start time" [control]="form.controls.startTime" />
-
-      <app-time-field
-        label="End time"
-        [control]="form.controls.endTime"
-        [messages]="{
-          startTimeMissing: 'Enter a start time first.',
-          notAfterStartTime: 'Choose a time later than the start time.',
-        }"
+  <app-language-texts-section [languages]="languages()">
+    <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
+      <app-text-field
+        label="Title"
+        [control]="texts.controls.title"
+        [messages]="{ required: 'Enter a title.', maxlength: 'Use 200 characters or fewer.' }"
       />
-    </app-form-section>
-  </app-entity-form>
-}
+
+      <app-textarea-field
+        label="Description"
+        [control]="texts.controls.description"
+        [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+      />
+    </ng-template>
+  </app-language-texts-section>
+
+  <app-form-section heading="Time">
+    <app-time-field label="Start time" [control]="form().controls.startTime" />
+
+    <app-time-field
+      label="End time"
+      [control]="form().controls.endTime"
+      [messages]="{
+        startTimeMissing: 'Enter a start time first.',
+        notAfterStartTime: 'Choose a time later than the start time.',
+      }"
+    />
+  </app-form-section>
+</app-form-layout>

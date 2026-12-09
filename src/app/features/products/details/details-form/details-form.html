@@ -1,109 +1,107 @@
-@if (form(); as form) {
-  <app-entity-form [form]="form" [value]="formValue()">
-    <app-select-field
-      label="Type"
-      [control]="form.controls.type"
-      [options]="productTypes()"
-      [messages]="{ required: 'Select a type.' }"
-    />
+<app-form-layout [form]="form()">
+  <app-select-field
+    label="Type"
+    [control]="form().controls.type"
+    [options]="productTypes()"
+    [messages]="{ required: 'Select a type.' }"
+  />
 
-    <app-select-field
-      label="Status"
-      [control]="form.controls.status"
-      [options]="productStatuses()"
-      [messages]="{ required: 'Select a status.' }"
-    />
+  <app-select-field
+    label="Status"
+    [control]="form().controls.status"
+    [options]="productStatuses()"
+    [messages]="{ required: 'Select a status.' }"
+  />
 
-    <app-form-section [heading]="pricesHeading()">
-      @for (currency of currencies(); track currency.id) {
-        <app-number-field
-          [label]="priceLabel(currency)"
-          [control]="form.controls.prices.controls[currency.id]"
-          [min]="0"
-          [fractionDigits]="2"
-          [placeholder]="calculatedPrices()[currency.id]"
-          [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
-        />
-      } @empty {
-        <app-empty-state
-          heading="No currencies yet"
-          message="Add a currency on the Currencies page first."
-        />
-      }
-    </app-form-section>
-
-    <app-search-field
-      label="Meeting points"
-      [control]="form.controls.meetingPoints"
-      [search]="searchMeetingPoints"
-      [optionLabel]="meetingPointLabel"
-      [multiple]="true"
-    />
-
-    <app-search-field
-      label="Vehicles"
-      [control]="form.controls.vehicles"
-      [search]="searchVehicles"
-      [optionLabel]="vehicleLabel"
-      [multiple]="true"
-    />
-
-    <app-language-texts-section [languages]="languages()">
-      <ng-template [appLanguageTexts]="form.controls.texts" let-texts>
-        <app-text-field
-          label="Name"
-          [control]="texts.controls.name"
-          [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
-        />
-
-        <app-textarea-field
-          label="Short description"
-          [control]="texts.controls.shortDescription"
-          [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
-        />
-
-        <app-textarea-field
-          label="SEO description"
-          [control]="texts.controls.seoDescription"
-          [messages]="{
-            required: 'Enter an SEO description.',
-            maxlength: 'Use 160 characters or fewer.',
-          }"
-        />
-
-        <app-text-field
-          label="From"
-          [control]="texts.controls.from"
-          [messages]="{
-            required: 'Enter where it starts.',
-            maxlength: 'Use 200 characters or fewer.',
-          }"
-        />
-
-        <app-text-field
-          label="To"
-          [control]="texts.controls.to"
-          [messages]="{
-            required: 'Enter where it ends.',
-            maxlength: 'Use 200 characters or fewer.',
-          }"
-        />
-
-        <app-editor-field label="Description" [control]="texts.controls.description" />
-
-        <app-editor-field label="Included" [control]="texts.controls.included" />
-
-        <app-editor-field label="Not included" [control]="texts.controls.notIncluded" />
-      </ng-template>
-    </app-language-texts-section>
-
-    <app-form-section heading="Images">
-      <app-image-upload
-        [entityId]="product()?.id"
-        [savedImages]="product()?.images"
-        [writer]="imageWriter"
-        [control]="form.controls.images"
+  <app-form-section [heading]="pricesHeading()">
+    @for (currency of currencies(); track currency.id) {
+      <app-number-field
+        [label]="priceLabel(currency)"
+        [control]="form().controls.prices.controls[currency.id]"
+        [min]="0"
+        [fractionDigits]="2"
+        [placeholder]="calculatedPrices()[currency.id]"
+        [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
       />
-    </app-form-section>
-  </app-entity-form>
-}
+    } @empty {
+      <app-empty-state
+        heading="No currencies yet"
+        message="Add a currency on the Currencies page first."
+      />
+    }
+  </app-form-section>
+
+  <app-search-field
+    label="Meeting points"
+    [control]="form().controls.meetingPoints"
+    [search]="searchMeetingPoints"
+    [optionLabel]="meetingPointLabel"
+    [multiple]="true"
+  />
+
+  <app-search-field
+    label="Vehicles"
+    [control]="form().controls.vehicles"
+    [search]="searchVehicles"
+    [optionLabel]="vehicleLabel"
+    [multiple]="true"
+  />
+
+  <app-language-texts-section [languages]="languages()">
+    <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
+      <app-text-field
+        label="Name"
+        [control]="texts.controls.name"
+        [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+      />
+
+      <app-textarea-field
+        label="Short description"
+        [control]="texts.controls.shortDescription"
+        [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
+      />
+
+      <app-textarea-field
+        label="SEO description"
+        [control]="texts.controls.seoDescription"
+        [messages]="{
+          required: 'Enter an SEO description.',
+          maxlength: 'Use 160 characters or fewer.',
+        }"
+      />
+
+      <app-text-field
+        label="From"
+        [control]="texts.controls.from"
+        [messages]="{
+          required: 'Enter where it starts.',
+          maxlength: 'Use 200 characters or fewer.',
+        }"
+      />
+
+      <app-text-field
+        label="To"
+        [control]="texts.controls.to"
+        [messages]="{
+          required: 'Enter where it ends.',
+          maxlength: 'Use 200 characters or fewer.',
+        }"
+      />
+
+      <app-editor-field label="Description" [control]="texts.controls.description" />
+
+      <app-editor-field label="Included" [control]="texts.controls.included" />
+
+      <app-editor-field label="Not included" [control]="texts.controls.notIncluded" />
+    </ng-template>
+  </app-language-texts-section>
+
+  <app-form-section heading="Images">
+    <app-image-upload
+      [entityId]="product()?.id"
+      [savedImages]="product()?.images"
+      [writer]="imageWriter"
+      [control]="form().controls.images"
+    />
+  </app-form-section>
+</app-form-layout>

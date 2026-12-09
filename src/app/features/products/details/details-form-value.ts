@@ -1,5 +1,15 @@
 import {
+  FormControl,
+  FormGroup,
+  FormRecord,
+  NonNullableFormBuilder,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
+import {
   CreateProductRequest,
+  Currency,
+  Language,
   MeetingPointDetails,
   VehicleDetails,
   ProductDetails,
@@ -10,6 +20,7 @@ import {
   UpdateProductRequest,
 } from '@core/api/models';
 import { GalleryImage } from '@shared/image-upload/image-gallery';
+import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 
 export type PriceAmounts = Record<string, number | null>;
 
@@ -149,3 +160,119 @@ export const toCreateProductRequest = (value: CompleteDetailsFormValue): CreateP
 export const toUpdateProductRequest = (
   value: CompleteDetailsFormValue & { id: string },
 ): UpdateProductRequest => ({ id: value.id, ...toCreateProductRequest(value) });
+
+type LanguageTextsGroup = FormGroup<{
+  name: FormControl<string>;
+  shortDescription: FormControl<string>;
+  seoDescription: FormControl<string>;
+  description: FormControl<string | null>;
+  included: FormControl<string | null>;
+  notIncluded: FormControl<string | null>;
+  from: FormControl<string>;
+  to: FormControl<string>;
+}>;
+
+type ProductTextsForm = FormGroup<{
+  texts: FormRecord<LanguageTextsGroup>;
+}>;
+
+const NAME_MAX_LENGTH = 200;
+const SHORT_DESCRIPTION_MAX_LENGTH = 200;
+const SEO_DESCRIPTION_MAX_LENGTH = 160;
+const ROUTE_LOCATION_MAX_LENGTH = 200;
+const NEW_PRODUCT_STATUS: ProductStatus = 'Draft';
+
+const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
+
+const setRequired = (field: FormControl<string>, required: boolean) => {
+  const missing = required && field.value === '';
+  if (missing !== field.hasError('required')) {
+    field.setErrors(missing ? { required: true } : null);
+  }
+};
+
+const requiresTextsInUsedLanguages =
+  (defaultLanguageCode: string | undefined): ValidatorFn =>
+  (control) => {
+    const form = control as ProductTextsForm;
+    for (const [languageCode, texts] of Object.entries(form.controls.texts.controls)) {
+      const {
+        name,
+        shortDescription,
+        seoDescription,
+        description,
+        included,
+        notIncluded,
+        from,
+        to,
+      } = texts.controls;
+      const shownFields = [
+        name,
+        shortDescription,
+        seoDescription,
+        description,
+        included,
+        notIncluded,
+        from,
+        to,
+      ];
+      const used =
+        languageCode === defaultLanguageCode || shownFields.some((field) => Boolean(field.value));
+      for (const field of [name, seoDescription, from, to]) {
+        setRequired(field, used);
+      }
+    }
+    return null;
+  };
+
+const languageTextsGroup = (formBuilder: NonNullableFormBuilder): LanguageTextsGroup =>
+  formBuilder.group({
+    name: ['', [Validators.maxLength(NAME_MAX_LENGTH)]],
+    shortDescription: ['', [Validators.maxLength(SHORT_DESCRIPTION_MAX_LENGTH)]],
+    seoDescription: ['', [Validators.maxLength(SEO_DESCRIPTION_MAX_LENGTH)]],
+    description: formBuilder.control<string | null>(''),
+    included: formBuilder.control<string | null>(''),
+    notIncluded: formBuilder.control<string | null>(''),
+    from: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
+    to: ['', [Validators.maxLength(ROUTE_LOCATION_MAX_LENGTH)]],
+  });
+
+export const detailsFormGroup = (
+  formBuilder: NonNullableFormBuilder,
+  currencies: Currency[],
+  languages: Language[],
+) => {
+  const prices = formBuilder.record<FormControl<number | null>>(
+    Object.fromEntries(
+      currencies.map((currency) => [
+        currency.id,
+        formBuilder.control<number | null>(null, [
+          ...(currency.isBase ? [Validators.required] : []),
+          Validators.min(0),
+        ]),
+      ]),
+    ),
+    { validators: currencies.some((currency) => currency.isBase) ? [] : [requiresBaseCurrency] },
+  );
+  const texts = formBuilder.record<LanguageTextsGroup>(
+    Object.fromEntries(
+      languages.map((language) => [language.code, languageTextsGroup(formBuilder)]),
+    ),
+  );
+  return formBuilder.group(
+    {
+      type: formBuilder.control<ProductType | null>(null, Validators.required),
+      status: formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
+      texts,
+      meetingPoints: formBuilder.control<MeetingPointOption[]>([]),
+      vehicles: formBuilder.control<VehicleOption[]>([]),
+      prices,
+      images: formBuilder.control<readonly GalleryImage[]>([]),
+    },
+    {
+      validators: [requiresTextsInUsedLanguages(defaultLanguageCode(languages))],
+    },
+  );
+};
+
+export type DetailsFormGroup = ReturnType<typeof detailsFormGroup>;

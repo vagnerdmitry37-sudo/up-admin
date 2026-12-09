@@ -1,76 +1,23 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  FormRecord,
-  NonNullableFormBuilder,
-  ValidatorFn,
-  Validators,
-} from '@angular/forms';
-import { Language, PlanStep } from '@core/api/models';
-import { EntityForm } from '@shared/entity/entity-form/entity-form';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { Language } from '@core/api/models';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { TimeField } from '@shared/form-fields/time-field/time-field';
+import { FormLayout } from '@shared/form-layout/form-layout';
 import { FormSection } from '@shared/form-section/form-section';
-import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
-import { toPlanStepFormValue } from '../plan-step-form-value';
-import { defaultPlanStepIcon, planStepIconOptions } from '../plan-step-icons';
-
-interface PlanTimes {
-  startTime: FormControl<string | null>;
-  endTime: FormControl<string | null>;
-}
-
-type LanguageTextsGroup = FormGroup<{
-  title: FormControl<string>;
-  description: FormControl<string>;
-}>;
-
-const TITLE_MAX_LENGTH = 200;
-const DESCRIPTION_MAX_LENGTH = 2000;
-
-const requiresTitleInUsedLanguages =
-  (defaultLanguageCode: string | undefined): ValidatorFn =>
-  (control) => {
-    const texts = control as FormRecord<LanguageTextsGroup>;
-    for (const [languageCode, languageTexts] of Object.entries(texts.controls)) {
-      const { title, description } = languageTexts.controls;
-      const used = languageCode === defaultLanguageCode || Boolean(description.value);
-      const missing = used && title.value === '';
-      if (missing !== title.hasError('required')) {
-        title.setErrors(missing ? { required: true } : null);
-      }
-    }
-    return null;
-  };
-
-const endTimeError = (startTime: string | null, endTime: string | null) => {
-  if (!endTime) {
-    return null;
-  }
-  if (!startTime) {
-    return { startTimeMissing: true };
-  }
-  return endTime > startTime ? null : { notAfterStartTime: true };
-};
-
-const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
-  const { startTime, endTime } = (control as FormGroup<PlanTimes>).controls;
-  endTime.setErrors(endTimeError(startTime.value, endTime.value));
-  return null;
-};
+import { PlanStepFormGroup } from '../plan-step-form-value';
+import { planStepIconOptions } from '../plan-step-icons';
 
 @Component({
   selector: 'app-plan-step-form',
   imports: [
-    EntityForm,
     FormSection,
     LanguageTexts,
     LanguageTextsSection,
+    FormLayout,
     SelectField,
     TextField,
     TextareaField,
@@ -80,42 +27,8 @@ const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PlanStepForm {
-  step = input<PlanStep>();
+  form = input.required<PlanStepFormGroup>();
   languages = input<Language[]>();
 
-  private formBuilder = inject(NonNullableFormBuilder);
-
   iconOptions = planStepIconOptions;
-
-  form = computed(() => {
-    const languages = this.languages();
-    return languages ? this.planForm(languages) : undefined;
-  });
-  formValue = computed(() => {
-    const step = this.step();
-    return step ? toPlanStepFormValue(step) : undefined;
-  });
-
-  private planForm(languages: Language[]) {
-    return this.formBuilder.group(
-      {
-        icon: this.formBuilder.control<string>(defaultPlanStepIcon, Validators.required),
-        startTime: this.formBuilder.control<string | null>(null),
-        endTime: this.formBuilder.control<string | null>(null),
-        texts: this.formBuilder.record<LanguageTextsGroup>(
-          Object.fromEntries(
-            languages.map((language) => [language.code, this.languageTextsGroup()]),
-          ),
-          { validators: [requiresTitleInUsedLanguages(defaultLanguageCode(languages))] },
-        ),
-      },
-      { validators: [requiresEndTimeAfterStartTime] },
-    );
-  }
-
-  private languageTextsGroup = (): LanguageTextsGroup =>
-    this.formBuilder.group({
-      title: ['', [Validators.maxLength(TITLE_MAX_LENGTH)]],
-      description: ['', [Validators.maxLength(DESCRIPTION_MAX_LENGTH)]],
-    });
 }

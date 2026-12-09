@@ -1,13 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { NonNullableFormBuilder } from '@angular/forms';
-import { Schedule } from '@core/api/models';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ReferenceDataService } from '@core/reference-data.service';
-import { EntityForm } from '@shared/entity/entity-form/entity-form';
+import { switchMap, startWith } from 'rxjs';
+import { FormLayout } from '@shared/form-layout/form-layout';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { Duration } from '../duration/duration';
 import { EveryDaySchedule } from '../every-day-schedule/every-day-schedule';
-import { scheduleFormGroup, toScheduleFormValue } from '../schedule-form-value';
+import { ScheduleFormGroup } from '../schedule-form-value';
 import { SpecificDatesSchedule } from '../specific-dates-schedule/specific-dates-schedule';
 import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
 
@@ -15,8 +14,8 @@ import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
   selector: 'app-schedule-form',
   imports: [
     Duration,
-    EntityForm,
     EveryDaySchedule,
+    FormLayout,
     SelectField,
     SpecificDatesSchedule,
     WeekdaysSchedule,
@@ -25,15 +24,15 @@ import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ScheduleForm {
-  schedule = input<Schedule | null>(null);
+  form = input.required<ScheduleFormGroup>();
 
   availabilities = inject(ReferenceDataService).scheduleAvailabilities;
 
-  form = scheduleFormGroup(inject(NonNullableFormBuilder));
-
-  formValue = computed(() => toScheduleFormValue(this.schedule()));
-
-  availability = toSignal(this.form.controls.availability.valueChanges, {
-    initialValue: this.form.controls.availability.value,
-  });
+  availability = toSignal(
+    toObservable(this.form).pipe(
+      switchMap(({ controls: { availability } }) =>
+        availability.valueChanges.pipe(startWith(availability.value)),
+      ),
+    ),
+  );
 }

@@ -1,22 +1,22 @@
-<app-entity-form [form]="form" [value]="formValue()">
+<app-form-layout [form]="form()">
   <app-select-field
     label="Availability"
-    [control]="form.controls.availability"
+    [control]="form().controls.availability"
     [options]="availabilities()"
     [messages]="{ required: 'Select when it runs.' }"
   />
 
-  <app-duration [control]="form.controls.durationMinutes" />
+  <app-duration [control]="form().controls.durationMinutes" />
 
   @switch (availability()) {
     @case ('EveryDay') {
-      <app-every-day-schedule [form]="form" />
+      <app-every-day-schedule [form]="form()" />
     }
     @case ('Weekdays') {
-      <app-weekdays-schedule [form]="form" />
+      <app-weekdays-schedule [form]="form()" />
     }
     @case ('Dates') {
-      <app-specific-dates-schedule [form]="form" />
+      <app-specific-dates-schedule [form]="form()" />
     }
   }
-</app-entity-form>
+</app-form-layout>
