@@ -3,9 +3,11 @@ import {
   ChangeDetectionStrategy,
   Component,
   TemplateRef,
+  afterRenderEffect,
   computed,
   contentChild,
   input,
+  linkedSignal,
   model,
   output,
   signal,
@@ -19,6 +21,7 @@ import { TableLazyLoadEvent, TableRowReorderEvent } from '@openng/optimus-ui/typ
 
 const ROW_HEIGHT = 49;
 const SKELETON_ROW_COUNT = 5;
+const SCROLLER_RESIZE_DELAY_MS = 1;
 
 const skeletonRows: undefined[] = Array.from({ length: SKELETON_ROW_COUNT }, () => undefined);
 
@@ -71,6 +74,15 @@ export class DataTable<T extends object> {
   lazyLoad = output<TableRange>();
   rowMoved = output<TableRowMove<T>>();
 
+  constructor() {
+    afterRenderEffect((onCleanup) => {
+      const height = this.rowsHeight();
+      if (height === this.contentHeight()) return;
+      const timer = setTimeout(() => this.contentHeight.set(height), SCROLLER_RESIZE_DELAY_MS);
+      onCleanup(() => clearTimeout(timer));
+    });
+  }
+
   shownRows = computed(() =>
     this.loading() && this.rows().length === 0 ? skeletonRows : this.rows(),
   );
@@ -87,9 +99,14 @@ export class DataTable<T extends object> {
   };
   footerTemplate = contentChild<TemplateRef<unknown>>('footer');
   fixedTableLayout = { 'table-layout': 'fixed', width: '100%' };
-  contentHeight = computed(() => {
+  private rowsHeight = computed(() => {
     const headerAndFooterRows = this.footerTemplate() ? 2 : 1;
     return (this.shownRows().length + headerAndFooterRows) * ROW_HEIGHT;
+  });
+  contentHeight = linkedSignal<number, number>({
+    source: this.rowsHeight,
+    computation: (height, previous) =>
+      previous && height < previous.value ? previous.value : height,
   });
   markImageBroken = (imageUrl: string) =>
     this.brokenImageUrls.update((urls) => new Set(urls).add(imageUrl));
