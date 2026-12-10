@@ -18,11 +18,10 @@ export class NumberField {
   fractionDigits = input(0);
   maxFractionDigits = input<number>();
   placeholder = input<string>();
-  prefix = input<string>();
   suffix = input<string>();
 
   describedBy = computed(() =>
-    [this.prefix() && this.field.prefixId, this.suffix() && this.field.suffixId, this.field.errorId]
+    [this.field.prefixId, this.suffix() && this.field.suffixId, this.field.errorId]
       .filter(Boolean)
       .join(' '),
   );

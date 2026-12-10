@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { LanguagesPageResponse, PlanStep } from '@core/api/models';
+import { PlanStep } from '@core/api/models';
 import { failureSummaries } from '@core/request-error';
 import { RowsPage } from '@shared/data-table/lazy-rows';
 import { firstValueFrom, map } from 'rxjs';
@@ -9,8 +9,6 @@ import {
   toCreatePlanStepRequest,
   toUpdatePlanStepRequest,
 } from './plan-step-form-value';
-
-const MAX_LANGUAGES = 100;
 
 const stepsUrl = (productId: string) => `products/${productId}/plan-steps`;
 
@@ -64,7 +62,4 @@ export class PlanStepsService {
         { failureSummary: failureSummaries.reorder },
       ),
     );
-
-  languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`);
 }

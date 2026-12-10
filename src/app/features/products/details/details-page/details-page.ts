@@ -1,16 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
-  OnInit,
   computed,
   effect,
   inject,
   input,
-  signal,
   untracked,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductDetails } from '@core/api/models';
@@ -24,6 +20,7 @@ import {
   toDetailsFormValue,
 } from '../details-form-value';
 import { DetailsService } from '../details.service';
+import { ProductPageData } from '../product-page.resolver';
 
 interface LoadedDetails {
   product?: ProductDetails;
@@ -35,22 +32,26 @@ interface LoadedDetails {
   templateUrl: './details-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DetailsPage implements OnInit {
+export class DetailsPage {
   id = input<string>();
+  page = input<ProductPageData>();
 
   private detailsService = inject(DetailsService);
   private formBuilder = inject(NonNullableFormBuilder);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
-  private destroyRef = inject(DestroyRef);
 
   currencies = this.detailsService.currencies();
-  languages = this.detailsService.languages();
-  details = signal<LoadedDetails | undefined>(undefined);
+  languages = computed(() => this.page()?.languages);
+  details = computed((): LoadedDetails | undefined => {
+    const page = this.page();
+    if (!page || (this.id() && !page.product)) return;
+    return { product: page.product };
+  });
 
   form = computed(() => {
     const currencies = this.currencies.value()?.items;
-    const languages = this.languages.value()?.items;
+    const languages = this.languages();
     return currencies && languages
       ? detailsFormGroup(this.formBuilder, currencies, languages)
       : undefined;
@@ -63,7 +64,7 @@ export class DetailsPage implements OnInit {
       const product = this.details()?.product;
       if (!form || !product) return;
       untracked(() => {
-        const languages = this.languages.value()?.items ?? [];
+        const languages = this.languages() ?? [];
         this.draft.reset(toDetailsFormValue(product, defaultLanguageCode(languages)));
         form.controls.type.disable();
       });
@@ -77,25 +78,6 @@ export class DetailsPage implements OnInit {
     }));
   }
 
-  ngOnInit() {
-    const id = this.id();
-    if (id) {
-      this.load(id);
-    } else {
-      this.details.set({});
-    }
-  }
-
-  private load = (id: string) =>
-    this.detailsService
-      .product(id)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((product) => {
-        if (product) {
-          this.details.set({ product });
-        }
-      });
-
   private save = async () => {
     const form = this.form();
     if (!form?.valid) return;
@@ -105,12 +87,12 @@ export class DetailsPage implements OnInit {
       ? await this.detailsService.update({ ...value, id })
       : await this.detailsService.create(value);
     if (!saved) return;
-    this.details.set({ product: saved });
     await this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { id: saved.id },
       queryParamsHandling: 'merge',
       replaceUrl: true,
+      onSameUrlNavigation: 'reload',
     });
   };
 }

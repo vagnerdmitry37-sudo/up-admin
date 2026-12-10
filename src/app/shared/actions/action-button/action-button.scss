@@ -12,3 +12,17 @@
 .link {
   text-decoration: none;
 }
+
+.link.active {
+  --p-button-secondary-background: var(--p-button-primary-background);
+  --p-button-secondary-hover-background: var(--p-button-primary-hover-background);
+  --p-button-secondary-active-background: var(--p-button-primary-active-background);
+  --p-button-secondary-border-color: var(--p-button-primary-border-color);
+  --p-button-secondary-hover-border-color: var(--p-button-primary-hover-border-color);
+  --p-button-secondary-active-border-color: var(--p-button-primary-active-border-color);
+  --p-button-secondary-color: var(--p-button-primary-color);
+  --p-button-secondary-hover-color: var(--p-button-primary-hover-color);
+  --p-button-secondary-active-color: var(--p-button-primary-active-color);
+  --p-button-secondary-focus-ring-color: var(--p-button-primary-focus-ring-color);
+  --p-button-secondary-focus-ring-shadow: var(--p-button-primary-focus-ring-shadow);
+}

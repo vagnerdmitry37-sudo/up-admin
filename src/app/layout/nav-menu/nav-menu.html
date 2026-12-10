@@ -10,7 +10,12 @@
 >
   <ng-template #item let-slot>
     @if (immediateAction(slot); as action) {
-      <app-immediate-action [label]="slot.label" [icon]="slot.icon" [action]="action" />
+      <app-immediate-action
+        [showActive]="true"
+        [label]="slot.label"
+        [icon]="slot.icon"
+        [action]="action"
+      />
     }
   </ng-template>
 </app-speed-menu>

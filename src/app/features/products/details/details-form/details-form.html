@@ -17,7 +17,6 @@
     @for (currency of currencies(); track currency.id) {
       <app-number-field
         [label]="priceLabel(currency)"
-        [prefix]="currency.symbol"
         [control]="form().controls.prices.controls[currency.id]"
         [min]="0"
         [fractionDigits]="2"
@@ -56,21 +55,6 @@
         [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
       />
 
-      <app-textarea-field
-        label="Short description"
-        [control]="texts.controls.shortDescription"
-        [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
-      />
-
-      <app-textarea-field
-        label="SEO description"
-        [control]="texts.controls.seoDescription"
-        [messages]="{
-          required: 'Enter an SEO description.',
-          maxlength: 'Use 160 characters or fewer.',
-        }"
-      />
-
       <app-text-field
         label="From"
         [control]="texts.controls.from"
@@ -86,6 +70,21 @@
         [messages]="{
           required: 'Enter where it ends.',
           maxlength: 'Use 200 characters or fewer.',
+        }"
+      />
+
+      <app-textarea-field
+        label="Short description"
+        [control]="texts.controls.shortDescription"
+        [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
+      />
+
+      <app-textarea-field
+        label="SEO description"
+        [control]="texts.controls.seoDescription"
+        [messages]="{
+          required: 'Enter an SEO description.',
+          maxlength: 'Use 160 characters or fewer.',
         }"
       />
 

@@ -13,6 +13,7 @@ export class ImmediateAction {
   label = input.required<string>();
   icon = input.required<string>();
   action = input.required<Action>();
+  showActive = input(false);
 
   loading = signal(false);
 

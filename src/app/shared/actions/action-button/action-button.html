@@ -23,6 +23,9 @@
     [rounded]="true"
     size="small"
     [routerLink]="link()"
+    [routerLinkActive]="showActive() ? 'active' : ''"
+    [routerLinkActiveOptions]="activeOptions"
+    [ariaCurrentWhenActive]="showActive() ? 'page' : false"
     [attr.aria-label]="label()"
   >
     @for (shown of [{ icon: icon() }]; track shown.icon) {

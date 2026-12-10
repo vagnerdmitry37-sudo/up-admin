@@ -85,8 +85,9 @@ export class DetailsService {
       })
       .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
 
-  languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`, {
+  languageList = () =>
+    this.apiClient.get<LanguagesPageResponse>('languages', {
+      params: { rows: MAX_LANGUAGES },
       failureSummary: failureSummaries.load,
       pageData: true,
     });

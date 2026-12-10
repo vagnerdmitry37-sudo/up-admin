@@ -13,7 +13,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PlanStep } from '@core/api/models';
+import { Language, PlanStep } from '@core/api/models';
 import { ActionService } from '@shared/actions/action.service';
 import { formDraft } from '@shared/form-draft/form-draft';
 import { PlanStepForm } from '../plan-step-form/plan-step-form';
@@ -33,6 +33,7 @@ interface LoadedStep {
 export class PlanStepPage implements OnInit {
   id = input('');
   stepId = input<string>();
+  page = input<{ languages: Language[] }>();
 
   private planStepsService = inject(PlanStepsService);
   private formBuilder = inject(NonNullableFormBuilder);
@@ -40,11 +41,11 @@ export class PlanStepPage implements OnInit {
   private route = inject(ActivatedRoute);
   private destroyRef = inject(DestroyRef);
 
-  languages = this.planStepsService.languages();
+  languages = computed(() => this.page()?.languages);
   loaded = signal<LoadedStep | undefined>(undefined);
 
   form = computed(() => {
-    const languages = this.languages.value()?.items;
+    const languages = this.languages();
     return languages ? planStepFormGroup(this.formBuilder, languages) : undefined;
   });
   private draft = formDraft(this.form);
