@@ -1,5 +1,9 @@
 <main class="content">
-  <app-page-header />
+  @if (pageHeaderContent(); as headerContent) {
+    <div class="header">
+      <ng-container [ngTemplateOutlet]="headerContent" />
+    </div>
+  }
   <p-scrollpanel class="scroll">
     <div class="page">
       <router-outlet />

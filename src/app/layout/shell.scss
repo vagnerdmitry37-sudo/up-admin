@@ -48,6 +48,10 @@
   margin: 0 auto;
 }
 
+.header {
+  padding: var(--app-page-gutter-y) var(--app-page-gutter-x) 0;
+}
+
 .scroll {
   flex: 1;
   min-height: 0;

@@ -67,6 +67,11 @@
                 <span [class]="column.icon(row)" aria-hidden="true"></span>
                 {{ column.value(row) }}
               </span>
+            } @else if (column.badge) {
+              <span class="with-icon">
+                <p-badge [severity]="column.badge(row)" aria-hidden="true" />
+                {{ column.value(row) }}
+              </span>
             } @else {
               {{ column.value(row) }}
             }

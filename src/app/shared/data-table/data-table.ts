@@ -13,10 +13,12 @@ import {
   signal,
 } from '@angular/core';
 import { Avatar } from '@openng/optimus-ui/avatar';
+import { Badge } from '@openng/optimus-ui/badge';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { TableModule } from '@openng/optimus-ui/table';
 import { AvatarPassThrough } from '@openng/optimus-ui/types/avatar';
+import { BadgeSeverity } from '@openng/optimus-ui/types/badge';
 import { TableLazyLoadEvent, TableRowReorderEvent } from '@openng/optimus-ui/types/table';
 
 const ROW_HEIGHT = 49;
@@ -29,6 +31,7 @@ interface TextColumn<T> {
   header: string;
   value: (row: T) => string | number;
   icon?: (row: T) => string;
+  badge?: (row: T) => BadgeSeverity;
   align?: 'start' | 'end';
   image?: undefined;
 }
@@ -52,7 +55,7 @@ export interface TableRange {
 
 @Component({
   selector: 'app-data-table',
-  imports: [Avatar, NgTemplateOutlet, SkeletonModule, TableModule],
+  imports: [Avatar, Badge, NgTemplateOutlet, SkeletonModule, TableModule],
   templateUrl: './data-table.html',
   styleUrl: './data-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

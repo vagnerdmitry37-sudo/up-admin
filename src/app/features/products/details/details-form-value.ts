@@ -15,7 +15,6 @@ import {
   ProductDetails,
   ProductPrice,
   ProductPriceRequest,
-  ProductStatus,
   ProductType,
   UpdateProductRequest,
 } from '@core/api/models';
@@ -51,7 +50,6 @@ export interface VehicleOption {
 
 export interface DetailsFormValue {
   type: ProductType | null;
-  status: ProductStatus;
   texts: ProductTexts;
   meetingPoints: MeetingPointOption[];
   vehicles: VehicleOption[];
@@ -131,7 +129,6 @@ export const toDetailsFormValue = (
   defaultLanguageCode: string,
 ): DetailsFormValue => ({
   type: product.type,
-  status: product.status,
   texts: toProductTexts(product),
   meetingPoints: product.meetingPoints.map((meetingPoint) =>
     toMeetingPointOption(meetingPoint, defaultLanguageCode),
@@ -143,7 +140,6 @@ export const toDetailsFormValue = (
 
 export const toCreateProductRequest = (value: CompleteDetailsFormValue): CreateProductRequest => ({
   type: value.type,
-  status: value.status,
   name: toLocalizedText(value.texts, (texts) => texts.name),
   shortDescription: toLocalizedText(value.texts, (texts) => texts.shortDescription),
   seoDescription: toLocalizedText(value.texts, (texts) => texts.seoDescription),
@@ -180,7 +176,6 @@ const NAME_MAX_LENGTH = 200;
 const SHORT_DESCRIPTION_MAX_LENGTH = 200;
 const SEO_DESCRIPTION_MAX_LENGTH = 160;
 const ROUTE_LOCATION_MAX_LENGTH = 200;
-const NEW_PRODUCT_STATUS: ProductStatus = 'Draft';
 
 const requiresBaseCurrency: ValidatorFn = () => ({ noBaseCurrency: true });
 
@@ -262,7 +257,6 @@ export const detailsFormGroup = (
   return formBuilder.group(
     {
       type: formBuilder.control<ProductType | null>(null, Validators.required),
-      status: formBuilder.control<ProductStatus>(NEW_PRODUCT_STATUS, Validators.required),
       texts,
       meetingPoints: formBuilder.control<MeetingPointOption[]>([]),
       vehicles: formBuilder.control<VehicleOption[]>([]),

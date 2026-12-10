@@ -1,0 +1,20 @@
+@if (keyFields.hasValue()) {
+  <div class="panel">
+    <app-page-title [heading]="keyFields.value().name" />
+    <p-selectbutton
+      [formControl]="form.controls.status"
+      [options]="productStatuses()"
+      optionLabel="label"
+      optionValue="value"
+      [allowEmpty]="false"
+      aria-label="Status"
+    >
+      <ng-template #item let-option>
+        <span class="option">
+          <p-badge [severity]="option.severity" aria-hidden="true" />
+          {{ option.label }}
+        </span>
+      </ng-template>
+    </p-selectbutton>
+  </div>
+}

@@ -44,7 +44,6 @@ export class DetailsForm {
 
   private referenceDataService = inject(ReferenceDataService);
   productTypes = this.referenceDataService.productTypes;
-  productStatuses = this.referenceDataService.productStatuses;
   pricesHeading = computed(() => {
     const pricingType = this.product()?.pricingType;
     return pricingType ? `Prices · ${pricingTypeLabel(pricingType)}` : 'Prices';

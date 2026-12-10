@@ -6,6 +6,7 @@ import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-ta
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { ProductsService } from '../products.service';
+import { productStatusSeverity } from '../key-fields/product-statuses';
 
 @Component({
   selector: 'app-products-page',
@@ -26,7 +27,11 @@ export class ProductsPage {
     { header: 'Image', image: (product) => product.thumbnailUrl },
     { header: 'Name', value: (product) => product.name },
     { header: 'Type', value: (product) => product.type },
-    { header: 'Status', value: (product) => product.status },
+    {
+      header: 'Status',
+      value: (product) => product.status,
+      badge: (product) => productStatusSeverity[product.status],
+    },
     { header: 'Prices', value: (product) => this.formatPrices(product.prices), align: 'end' },
   ];
 

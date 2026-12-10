@@ -1,5 +1,5 @@
 <app-field-frame [labelFor]="false">
-  @if (withIcons()) {
+  @if (withIcons() || withBadges()) {
     <p-select
       [inputId]="field.inputId"
       [ariaLabelledBy]="field.labelId"
@@ -17,13 +17,23 @@
     >
       <ng-template #selectedItem let-option>
         <span class="option">
-          <span [class]="option.icon" aria-hidden="true"></span>
+          @if (option.severity) {
+            <p-badge [severity]="option.severity" aria-hidden="true" />
+          }
+          @if (option.icon) {
+            <span [class]="option.icon" aria-hidden="true"></span>
+          }
           {{ option.label }}
         </span>
       </ng-template>
       <ng-template #item let-option>
         <span class="option">
-          <span [class]="option.icon" aria-hidden="true"></span>
+          @if (option.severity) {
+            <p-badge [severity]="option.severity" aria-hidden="true" />
+          }
+          @if (option.icon) {
+            <span [class]="option.icon" aria-hidden="true"></span>
+          }
           {{ option.label }}
         </span>
       </ng-template>

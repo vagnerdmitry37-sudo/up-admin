@@ -5,6 +5,18 @@
 
 .title {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .title {
+    font-size: 1.5rem;
+  }
 }

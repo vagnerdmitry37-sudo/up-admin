@@ -21,37 +21,45 @@ const routes: Routes = [
         loadComponent: () => import('./products-page/products-page').then((m) => m.ProductsPage),
       },
       {
-        path: 'details',
-        title: 'Details',
-        ...productPage,
-        loadComponent: () =>
-          import('./details/details-page/details-page').then((m) => m.DetailsPage),
-      },
-      {
-        path: 'plan-steps',
-        title: 'Plan',
-        ...productPage,
+        path: '',
+        loadComponent: () => import('./product-layout/product-layout').then((m) => m.ProductLayout),
         children: [
           {
-            path: '',
+            path: 'details',
+            title: 'Details',
+            ...productPage,
             loadComponent: () =>
-              import('./plan-steps/plan-steps-page/plan-steps-page').then((m) => m.PlanStepsPage),
+              import('./details/details-page/details-page').then((m) => m.DetailsPage),
           },
           {
-            path: 'editor',
-            title: 'Editor',
-            data: { upQueryParams: keepProduct },
+            path: 'plan-steps',
+            title: 'Plan',
+            ...productPage,
+            children: [
+              {
+                path: '',
+                loadComponent: () =>
+                  import('./plan-steps/plan-steps-page/plan-steps-page').then(
+                    (m) => m.PlanStepsPage,
+                  ),
+              },
+              {
+                path: 'editor',
+                title: 'Editor',
+                data: { upQueryParams: keepProduct },
+                loadComponent: () =>
+                  import('./plan-steps/plan-step-page/plan-step-page').then((m) => m.PlanStepPage),
+              },
+            ],
+          },
+          {
+            path: 'schedule',
+            title: 'Schedule',
+            ...productPage,
             loadComponent: () =>
-              import('./plan-steps/plan-step-page/plan-step-page').then((m) => m.PlanStepPage),
+              import('./schedules/schedule-page/schedule-page').then((m) => m.SchedulePage),
           },
         ],
-      },
-      {
-        path: 'schedule',
-        title: 'Schedule',
-        ...productPage,
-        loadComponent: () =>
-          import('./schedules/schedule-page/schedule-page').then((m) => m.SchedulePage),
       },
     ],
   },

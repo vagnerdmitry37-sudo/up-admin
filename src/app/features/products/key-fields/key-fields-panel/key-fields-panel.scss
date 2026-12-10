@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+app-page-title {
+  margin-bottom: 0;
+}
+
+p-selectbutton {
+  justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
