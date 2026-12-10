@@ -1,13 +1,12 @@
 import { Route, Routes } from '@angular/router';
 import { UpQueryParams } from '@core/back-action';
-import { PAGE_DATA_KEY } from '@core/page-data';
 import { productPageResolver } from './details/product-page.resolver';
 import { provideProductsEditorActions } from './products-editor-actions';
 
 const keepProduct: UpQueryParams = ({ id }) => ({ id });
 
 const productPage: Route = {
-  resolve: { [PAGE_DATA_KEY]: productPageResolver },
+  resolve: { page: productPageResolver },
   runGuardsAndResolvers: 'always',
 };
 

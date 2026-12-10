@@ -8,20 +8,10 @@ import { Toast } from '@openng/optimus-ui/toast';
 import { Toolbar } from '@openng/optimus-ui/toolbar';
 import { NavMenu } from './nav-menu/nav-menu';
 import { ActionMenu } from './action-menu/action-menu';
-import { PageHeader } from './page-header/page-header';
 
 @Component({
   selector: 'app-shell',
-  imports: [
-    NgTemplateOutlet,
-    RouterOutlet,
-    ScrollPanel,
-    Toolbar,
-    NavMenu,
-    Toast,
-    ActionMenu,
-    PageHeader,
-  ],
+  imports: [NgTemplateOutlet, RouterOutlet, ScrollPanel, Toolbar, NavMenu, Toast, ActionMenu],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
