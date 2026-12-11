@@ -24,6 +24,8 @@
       @for (column of columns(); track column.header) {
         @if (column.image) {
           <th class="image" [attr.aria-label]="column.header | transloco"></th>
+        } @else if (column.radio) {
+          <th class="radio">{{ column.header | transloco }}</th>
         } @else {
           <th [class.end]="column.align === 'end'">{{ column.header | transloco }}</th>
         }
@@ -60,13 +62,29 @@
               <p-avatar [icon]="missingImageIcon" />
             }
           </td>
+        } @else if (column.radio) {
+          <td class="radio">
+            @if (row) {
+              <p-radiobutton
+                [formControl]="column.radio.control"
+                [value]="column.radio.value(row)"
+                [ariaLabel]="column.header | transloco"
+                (click)="$event.stopPropagation()"
+                (keydown)="$event.stopPropagation()"
+              />
+            } @else {
+              <p-skeleton shape="circle" size="1.25rem" />
+            }
+          </td>
         } @else {
           <td [class.end]="column.align === 'end'">
             @if (column.icon) {
-              <span class="with-icon">
-                <span [class]="column.icon(row)" aria-hidden="true"></span>
-                {{ column.value(row) }}
-              </span>
+              <span
+                [class]="column.icon(row)"
+                role="img"
+                [attr.aria-label]="column.value(row)"
+                [title]="column.value(row)"
+              ></span>
             } @else if (column.badge) {
               <span class="with-icon">
                 <p-badge [severity]="column.badge(row)" aria-hidden="true" />
@@ -93,6 +111,8 @@
       @for (column of columns(); track column.header) {
         @if (column.image) {
           <td class="image"><p-skeleton width="3rem" height="2.25rem" /></td>
+        } @else if (column.radio) {
+          <td class="radio"><p-skeleton shape="circle" size="1.25rem" /></td>
         } @else {
           <td><p-skeleton /></td>
         }

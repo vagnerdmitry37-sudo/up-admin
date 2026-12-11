@@ -11,8 +11,8 @@
 p-panel {
   --p-panel-border-color: var(--p-form-field-border-color);
   --p-panel-border-radius: var(--p-form-field-border-radius);
-  --p-panel-header-padding: var(--p-iftalabel-top) var(--p-iftalabel-position-x) 0;
-  --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) 0;
+  --p-panel-header-padding: var(--p-form-field-padding-y) var(--p-form-field-padding-x) 0;
+  --p-panel-content-padding: 0.75rem var(--p-form-field-padding-x) 0;
 }
 
 .content {
@@ -25,7 +25,7 @@ p-panel {
 .heading {
   margin: 0;
   line-height: 1;
-  font-size: var(--p-iftalabel-font-size);
-  font-weight: var(--p-iftalabel-font-weight);
-  color: var(--p-iftalabel-color);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--p-form-field-float-label-color);
 }

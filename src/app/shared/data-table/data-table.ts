@@ -12,11 +12,13 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TextKey } from '@core/interface-language/interface-texts';
 import { Avatar } from '@openng/optimus-ui/avatar';
 import { Badge } from '@openng/optimus-ui/badge';
 import { OpenngIcons } from '@openng/optimus-ui/api';
+import { RadioButton } from '@openng/optimus-ui/radiobutton';
 import { SkeletonModule } from '@openng/optimus-ui/skeleton';
 import { TableModule } from '@openng/optimus-ui/table';
 import { AvatarPassThrough } from '@openng/optimus-ui/types/avatar';
@@ -36,14 +38,22 @@ interface TextColumn<T> {
   badge?: (row: T) => BadgeSeverity;
   align?: 'start' | 'end';
   image?: undefined;
+  radio?: undefined;
 }
 
 interface ImageColumn<T> {
   header: TextKey;
   image: (row: T) => string | null;
+  radio?: undefined;
 }
 
-export type TableColumn<T> = TextColumn<T> | ImageColumn<T>;
+interface RadioColumn<T> {
+  header: TextKey;
+  radio: { control: FormControl<string>; value: (row: T) => string };
+  image?: undefined;
+}
+
+export type TableColumn<T> = TextColumn<T> | ImageColumn<T> | RadioColumn<T>;
 
 export interface TableRowMove<T> {
   row: T;
@@ -57,7 +67,16 @@ export interface TableRange {
 
 @Component({
   selector: 'app-data-table',
-  imports: [TranslocoPipe, Avatar, Badge, NgTemplateOutlet, SkeletonModule, TableModule],
+  imports: [
+    TranslocoPipe,
+    ReactiveFormsModule,
+    Avatar,
+    Badge,
+    NgTemplateOutlet,
+    RadioButton,
+    SkeletonModule,
+    TableModule,
+  ],
   templateUrl: './data-table.html',
   styleUrl: './data-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

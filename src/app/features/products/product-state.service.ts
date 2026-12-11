@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ProductDetails, ProductStatus } from '@core/api/models';
 import { ContentLanguagesState } from '@core/content-languages-state.service';
+import { InterfaceLanguageService } from '@core/interface-language/interface-language.service';
 import { Observable, tap } from 'rxjs';
 import { ProductsService } from './products.service';
 
@@ -8,11 +9,13 @@ import { ProductsService } from './products.service';
 export class ProductState {
   private productsService = inject(ProductsService);
   private contentLanguagesState = inject(ContentLanguagesState);
+  private interfaceLanguageService = inject(InterfaceLanguageService);
   private product = signal<ProductDetails | undefined>(undefined);
 
   name = computed(() => {
-    const languageCode = this.contentLanguagesState.defaultLanguage()?.code ?? '';
-    return this.product()?.name[languageCode] ?? '';
+    const names = this.product()?.name ?? {};
+    const defaultCode = this.contentLanguagesState.defaultLanguage()?.code ?? '';
+    return names[this.interfaceLanguageService.code()] || names[defaultCode] || '';
   });
   status = computed(() => this.product()?.status);
 

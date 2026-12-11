@@ -1,30 +1,18 @@
-@if (baseCurrency()) {
-  <app-form-layout [form]="form">
-    <app-select-field
-      [label]="'fields.baseCurrency' | transloco"
-      [control]="form.controls.currencyId"
-      [options]="currencyOptions()"
-    />
-  </app-form-layout>
+@if (rows.empty()) {
+  <app-empty-state
+    [heading]="'common.nothingHere' | transloco"
+    [message]="'common.createFirst' | transloco"
+  />
+} @else {
+  <app-data-table
+    [rows]="rows.rows() ?? []"
+    [columns]="columns"
+    [lazy]="true"
+    [loading]="loading()"
+    [reorderable]="true"
+    [multiple]="true"
+    (rowMoved)="move($event)"
+    (lazyLoad)="rows.load($event)"
+    [(selection)]="selection"
+  />
 }
-
-<app-form-section [heading]="'pages.currencies' | transloco">
-  @if (rows.empty()) {
-    <app-empty-state
-      [heading]="'common.nothingHere' | transloco"
-      [message]="'common.createFirst' | transloco"
-    />
-  } @else {
-    <app-data-table
-      [rows]="rows.rows() ?? []"
-      [columns]="columns"
-      [lazy]="true"
-      [loading]="loading()"
-      [reorderable]="true"
-      [multiple]="true"
-      (rowMoved)="move($event)"
-      (lazyLoad)="rows.load($event)"
-      [(selection)]="selection"
-    />
-  }
-</app-form-section>

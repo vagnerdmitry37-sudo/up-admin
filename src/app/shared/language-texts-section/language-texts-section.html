@@ -1,9 +1,10 @@
 <app-form-section [heading]="'fields.texts' | transloco">
-  @if (languageOptions().length > 0) {
-    <app-select-field
-      [label]="'fields.contentLanguage' | transloco"
-      [control]="selectedLanguage()"
-      [options]="languageOptions()"
+  @if (languageCodes().length > 0) {
+    <p-selectbutton
+      [formControl]="selectedLanguage()"
+      [options]="languageCodes()"
+      [allowEmpty]="false"
+      [attr.aria-label]="'fields.contentLanguage' | transloco"
     />
   }
 
