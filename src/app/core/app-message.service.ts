@@ -7,4 +7,7 @@ export class AppMessageService {
 
   error = (summary: string, detail: string) =>
     this.messageService.add({ severity: 'error', summary, detail });
+
+  success = (summary: string, detail: string) =>
+    this.messageService.add({ severity: 'success', summary, detail });
 }

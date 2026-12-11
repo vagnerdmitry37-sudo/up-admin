@@ -383,6 +383,234 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/users': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: {
+          first?: number;
+          rows?: number;
+          globalFilter?: string;
+        };
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['UsersPageResponse'];
+            'application/json': components['schemas']['UsersPageResponse'];
+            'text/json': components['schemas']['UsersPageResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['CreateUserRequest'];
+          'text/json': components['schemas']['CreateUserRequest'];
+          'application/*+json': components['schemas']['CreateUserRequest'];
+        };
+      };
+      responses: {
+        /** @description Created */
+        201: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['UserResponse'];
+            'application/json': components['schemas']['UserResponse'];
+            'text/json': components['schemas']['UserResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/users/{id}/invitations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path: {
+          id: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['InvitationResponse'];
+            'application/json': components['schemas']['InvitationResponse'];
+            'text/json': components['schemas']['InvitationResponse'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Forbidden */
+        403: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Conflict */
+        409: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/user-settings': {
     parameters: {
       query?: never;
@@ -4503,7 +4731,7 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  '/api/auth/register': {
+  '/api/auth/accept-invitation': {
     parameters: {
       query?: never;
       header?: never;
@@ -4521,14 +4749,14 @@ export interface paths {
       };
       requestBody: {
         content: {
-          'application/json': components['schemas']['RegisterRequest'];
-          'text/json': components['schemas']['RegisterRequest'];
-          'application/*+json': components['schemas']['RegisterRequest'];
+          'application/json': components['schemas']['AcceptInvitationRequest'];
+          'text/json': components['schemas']['AcceptInvitationRequest'];
+          'application/*+json': components['schemas']['AcceptInvitationRequest'];
         };
       };
       responses: {
-        /** @description Accepted */
-        202: {
+        /** @description No Content */
+        204: {
           headers: {
             [name: string]: unknown;
           };
@@ -4795,6 +5023,12 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
+    AcceptInvitationRequest: {
+      /** Format: uuid */
+      userId: string;
+      token: string;
+      password: string;
+    };
     AccessTokenResponse: {
       accessToken: string;
       /** Format: date-time */
@@ -4898,6 +5132,11 @@ export interface components {
       meetingPointIds: string[];
       vehicleIds: string[];
     };
+    CreateUserRequest: {
+      firstName: string;
+      lastName: string;
+      email: string;
+    };
     CreateVehicleRequest: {
       name: {
         [key: string]: string;
@@ -4982,6 +5221,9 @@ export interface components {
       url: string;
       thumbnailUrl: string;
     };
+    InvitationResponse: {
+      token: string;
+    };
     JsonElement: unknown;
     LoginRequest: {
       email: string;
@@ -5015,6 +5257,8 @@ export interface components {
       /** Format: uuid */
       id: string;
       email: string;
+      firstName: null | string;
+      lastName: null | string;
     };
     MoveRequest: {
       /** Format: uuid */
@@ -5200,10 +5444,6 @@ export interface components {
       themes: components['schemas']['ThemeOption'][];
       daysOfWeek: components['schemas']['DayOfWeekOption'][];
       scheduleAvailabilities: components['schemas']['ScheduleAvailabilityOption'][];
-    };
-    RegisterRequest: {
-      email: string;
-      password: string;
     };
     /** @enum {unknown} */
     ScheduleAvailability: 'EveryDay' | 'Weekdays' | 'Dates';
@@ -5394,8 +5634,23 @@ export interface components {
       /** Format: int32 */
       smallSuitcases: number;
     };
+    UserResponse: {
+      /** Format: uuid */
+      id: string;
+      firstName: null | string;
+      lastName: null | string;
+      email: null | string;
+      isPending: boolean;
+      /** Format: date-time */
+      createdAt: string;
+    };
     UserSettingsResponse: {
       theme: components['schemas']['Theme'];
+    };
+    UsersPageResponse: {
+      items: components['schemas']['UserResponse'][];
+      /** Format: int32 */
+      totalRecords: number;
     };
     ValidationProblemDetails: {
       type?: null | string;

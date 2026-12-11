@@ -1,0 +1,39 @@
+<p-card class="card">
+  <h1 class="title">Choose a password</h1>
+
+  @if (userId() && token()) {
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="password">Password (at least 12 characters)</label>
+        <p-password
+          inputId="password"
+          formControlName="password"
+          autocomplete="new-password"
+          [feedback]="false"
+          toggleMask
+          fluid
+          [invalid]="showsError()"
+        />
+        @if (showsError()) {
+          <p-message severity="error" size="small" variant="simple">
+            Use 12 to 128 characters.
+          </p-message>
+        }
+      </div>
+
+      @if (failure()) {
+        <p-message severity="error">{{ failure() }}</p-message>
+      }
+
+      <app-button
+        type="submit"
+        label="Save password"
+        icon="pi pi-check"
+        fluid
+        [loading]="submitting()"
+      />
+    </form>
+  } @else {
+    <p-message severity="error">This invitation link is incomplete.</p-message>
+  }
+</p-card>

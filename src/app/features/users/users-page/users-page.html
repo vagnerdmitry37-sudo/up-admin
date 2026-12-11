@@ -1,0 +1,15 @@
+@if (rows.empty()) {
+  <app-empty-state
+    heading="Nothing here yet"
+    message="Use the Create action in the menu below to add the first one."
+  />
+} @else {
+  <app-data-table
+    [rows]="rows.rows() ?? []"
+    [columns]="columns"
+    [lazy]="true"
+    [loading]="loading()"
+    (lazyLoad)="rows.load($event)"
+    [(selection)]="selection"
+  />
+}

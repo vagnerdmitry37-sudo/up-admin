@@ -26,4 +26,5 @@ export const failureSummaries = {
   copy: 'Copy failed',
   delete: 'Delete failed',
   reorder: 'Reorder failed',
+  invite: "Couldn't create the invitation link",
 } as const;

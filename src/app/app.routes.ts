@@ -11,6 +11,14 @@ export const routes: Routes = [
     loadComponent: () => import('@features/auth/login-page/login-page').then((m) => m.LoginPage),
   },
   {
+    path: 'accept-invitation',
+    title: 'Choose a password',
+    loadComponent: () =>
+      import('@features/auth/accept-invitation-page/accept-invitation-page').then(
+        (m) => m.AcceptInvitationPage,
+      ),
+  },
+  {
     path: '',
     canMatch: [authGuard],
     loadComponent: () => import('@layout/shell').then((m) => m.Shell),
@@ -61,6 +69,12 @@ export const routes: Routes = [
         title: 'Content languages',
         data: { icon: OpenngIcons.LANGUAGE, menu: true },
         loadChildren: () => import('@features/content-languages/content-languages.routes'),
+      },
+      {
+        path: 'users',
+        title: 'Users',
+        data: { icon: OpenngIcons.ID_CARD, menu: true },
+        loadChildren: () => import('@features/users/users.routes'),
       },
       {
         path: 'settings',

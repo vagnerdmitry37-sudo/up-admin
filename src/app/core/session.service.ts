@@ -2,7 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ApiClient } from '@core/api-client';
 import { firstValueFrom } from 'rxjs';
-import { AccessToken } from './api/models';
+import { AcceptInvitationRequest, AccessToken } from './api/models';
+import { requestErrorDetail } from './request-error';
 
 const TOKEN_EXPIRY_MARGIN_MS = 1000;
 const REJECTED_CREDENTIAL_STATUSES = [400, 401];
@@ -25,6 +26,16 @@ export class SessionService {
       return true;
     } catch (error) {
       if (this.isRejectedCredential(error)) return false;
+      throw error;
+    }
+  }
+
+  async acceptInvitation(request: AcceptInvitationRequest): Promise<string | null> {
+    try {
+      await firstValueFrom(this.api.post<void>(`${this.authUrl}/accept-invitation`, request));
+      return null;
+    } catch (error) {
+      if (error instanceof HttpErrorResponse) return requestErrorDetail(error);
       throw error;
     }
   }
