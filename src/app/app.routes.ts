@@ -57,10 +57,10 @@ export const routes: Routes = [
         loadChildren: () => import('@features/currencies/currencies.routes'),
       },
       {
-        path: 'languages',
-        title: 'Languages',
+        path: 'content-languages',
+        title: 'Content languages',
         data: { icon: OpenngIcons.LANGUAGE, menu: true },
-        loadChildren: () => import('@features/languages/languages.routes'),
+        loadChildren: () => import('@features/content-languages/content-languages.routes'),
       },
       {
         path: 'settings',

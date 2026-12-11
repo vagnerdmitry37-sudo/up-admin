@@ -6,7 +6,12 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
-import { CreatePlanStepRequest, Language, PlanStep, UpdatePlanStepRequest } from '@core/api/models';
+import {
+  CreatePlanStepRequest,
+  ContentLanguage,
+  PlanStep,
+  UpdatePlanStepRequest,
+} from '@core/api/models';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { iconName } from '@shared/form-fields/icon-field/icon-options';
 import { toTimeOfDay } from '@shared/form-fields/time-of-day';
@@ -120,7 +125,10 @@ const languageTextsGroup = (formBuilder: NonNullableFormBuilder): LanguageTextsG
     description: ['', [Validators.maxLength(DESCRIPTION_MAX_LENGTH)]],
   });
 
-export const planStepFormGroup = (formBuilder: NonNullableFormBuilder, languages: Language[]) =>
+export const planStepFormGroup = (
+  formBuilder: NonNullableFormBuilder,
+  languages: ContentLanguage[],
+) =>
   formBuilder.group(
     {
       icon: formBuilder.control<string>(iconName(OpenngIcons.CIRCLE), Validators.required),

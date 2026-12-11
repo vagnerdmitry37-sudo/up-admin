@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
-import { Language } from '@core/api/models';
+import { ContentLanguage } from '@core/api/models';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { startWith, switchMap } from 'rxjs';
@@ -23,7 +23,7 @@ import { LanguageTexts } from './language-texts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageTextsSection {
-  languages = input<Language[]>();
+  languages = input<ContentLanguage[]>();
 
   private formBuilder = inject(NonNullableFormBuilder);
   private languageTexts = contentChild.required(LanguageTexts);

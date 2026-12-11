@@ -2,18 +2,22 @@ import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { failureSummaries } from '@core/request-error';
-import { Language, LanguagesPageResponse, UpdateDefaultLanguageRequest } from '@core/api/models';
+import {
+  ContentLanguage,
+  ContentLanguagesPageResponse,
+  UpdateDefaultContentLanguageRequest,
+} from '@core/api/models';
 import { firstValueFrom } from 'rxjs';
 
 const MAX_LANGUAGES = 100;
 
 @Injectable({ providedIn: 'root' })
-export class LanguagesService {
+export class ContentLanguagesService {
   private apiClient = inject(ApiClient);
-  private url = 'languages';
+  private url = 'content-languages';
 
   list = (first: number, rows: number) =>
-    this.apiClient.get<LanguagesPageResponse>(this.url, {
+    this.apiClient.get<ContentLanguagesPageResponse>(this.url, {
       params: { first, rows },
       failureSummary: failureSummaries.load,
       pageData: true,
@@ -38,9 +42,9 @@ export class LanguagesService {
       ),
     );
 
-  updateDefaultLanguage = (request: UpdateDefaultLanguageRequest) =>
+  updateDefaultLanguage = (request: UpdateDefaultContentLanguageRequest) =>
     firstValueFrom(
-      this.apiClient.put<Language>(`${this.url}/default-language`, request, {
+      this.apiClient.put<ContentLanguage>(`${this.url}/default-language`, request, {
         failureSummary: failureSummaries.save,
       }),
     );

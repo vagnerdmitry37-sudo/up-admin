@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import {
   CreateMeetingPointRequest,
-  Language,
+  ContentLanguage,
   MeetingPointDetails,
   UpdateMeetingPointRequest,
 } from '@core/api/models';
@@ -61,7 +61,10 @@ const languageTextsGroup = (formBuilder: NonNullableFormBuilder): LanguageTextsG
     description: ['', [Validators.maxLength(DESCRIPTION_MAX_LENGTH)]],
   });
 
-export const meetingPointFormGroup = (formBuilder: NonNullableFormBuilder, languages: Language[]) =>
+export const meetingPointFormGroup = (
+  formBuilder: NonNullableFormBuilder,
+  languages: ContentLanguage[],
+) =>
   formBuilder.group({
     texts: formBuilder.record<LanguageTextsGroup>(
       Object.fromEntries(

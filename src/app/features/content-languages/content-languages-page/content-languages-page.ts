@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { Language } from '@core/api/models';
+import { ContentLanguage } from '@core/api/models';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -18,31 +18,31 @@ import { formDraft } from '@shared/form-draft/form-draft';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { FormLayout } from '@shared/form-layout/form-layout';
 import { FormSection } from '@shared/form-section/form-section';
-import { LanguagesService } from '../languages.service';
+import { ContentLanguagesService } from '../content-languages.service';
 
 @Component({
-  selector: 'app-languages-page',
+  selector: 'app-content-languages-page',
   imports: [DataTable, EmptyState, FormLayout, FormSection, SelectField],
-  templateUrl: './languages-page.html',
+  templateUrl: './content-languages-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LanguagesPage {
-  private languagesService = inject(LanguagesService);
+export class ContentLanguagesPage {
+  private contentLanguagesService = inject(ContentLanguagesService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
-  columns: TableColumn<Language>[] = [
+  columns: TableColumn<ContentLanguage>[] = [
     { header: 'Code', value: (language) => language.code },
     { header: 'Name', value: (language) => language.name },
     { header: 'Native name', value: (language) => language.nativeName },
     { header: 'Created', value: (language) => language.createdAt },
   ];
 
-  selection = signal<Language[]>([]);
-  rows = lazyRows<Language>(() => this.languagesService.list);
+  selection = signal<ContentLanguage[]>([]);
+  rows = lazyRows<ContentLanguage>(() => this.contentLanguagesService.list);
   loading = this.rows.isLoading;
 
-  languages = this.languagesService.languages();
+  languages = this.contentLanguagesService.languages();
   private items = computed(() => (this.languages.hasValue() ? this.languages.value().items : []));
   languageOptions = computed(() =>
     this.items().map((language) => ({
@@ -77,8 +77,8 @@ export class LanguagesPage {
     }));
   }
 
-  move = ({ row, target }: TableRowMove<Language>) =>
-    this.languagesService.move(row.id, target.id).catch(() => this.rows.reload());
+  move = ({ row, target }: TableRowMove<ContentLanguage>) =>
+    this.contentLanguagesService.move(row.id, target.id).catch(() => this.rows.reload());
 
   private editorLink = (queryParams: Params) =>
     this.router.createUrlTree(['editor'], { relativeTo: this.route, queryParams });
@@ -98,13 +98,13 @@ export class LanguagesPage {
   private deleteSelected = async () => {
     const ids = this.selectedIds();
     if (ids.length === 0) return;
-    await this.languagesService.delete(ids);
+    await this.contentLanguagesService.delete(ids);
     this.selection.set([]);
     this.reload();
   };
 
   private saveDefaultLanguage = async () => {
-    await this.languagesService.updateDefaultLanguage(this.form.getRawValue());
+    await this.contentLanguagesService.updateDefaultLanguage(this.form.getRawValue());
     this.reload();
   };
 }

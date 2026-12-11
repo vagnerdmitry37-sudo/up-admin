@@ -5,7 +5,7 @@ import { failureSummaries } from '@core/request-error';
 import {
   Image,
   ImageEntityType,
-  LanguagesPageResponse,
+  ContentLanguagesPageResponse,
   MeetingPointDetails,
   UpdateImageOrderRequest,
 } from '@core/api/models';
@@ -64,10 +64,13 @@ export class MeetingPointService {
   };
 
   languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`, {
-      failureSummary: failureSummaries.load,
-      pageData: true,
-    });
+    this.apiClient.resource<ContentLanguagesPageResponse>(
+      () => `content-languages?rows=${MAX_LANGUAGES}`,
+      {
+        failureSummary: failureSummaries.load,
+        pageData: true,
+      },
+    );
 
   private withImages = async (
     meetingPoint: MeetingPointDetails | undefined,

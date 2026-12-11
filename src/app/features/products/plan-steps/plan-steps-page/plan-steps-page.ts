@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { Language, PlanStep } from '@core/api/models';
+import { ContentLanguage, PlanStep } from '@core/api/models';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -18,7 +18,7 @@ import { PlanStepsService } from '../plan-steps.service';
 })
 export class PlanStepsPage {
   id = input('');
-  page = input<{ languages: Language[] }>();
+  page = input<{ languages: ContentLanguage[] }>();
 
   private planStepsService = inject(PlanStepsService);
   private router = inject(Router);

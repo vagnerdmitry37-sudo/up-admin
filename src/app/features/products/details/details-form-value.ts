@@ -9,7 +9,7 @@ import {
 import {
   CreateProductRequest,
   Currency,
-  Language,
+  ContentLanguage,
   MeetingPointDetails,
   VehicleDetails,
   ProductDetails,
@@ -235,7 +235,7 @@ const languageTextsGroup = (formBuilder: NonNullableFormBuilder): LanguageTextsG
 export const detailsFormGroup = (
   formBuilder: NonNullableFormBuilder,
   currencies: Currency[],
-  languages: Language[],
+  languages: ContentLanguage[],
 ) => {
   const prices = formBuilder.record<FormControl<number | null>>(
     Object.fromEntries(

@@ -2,25 +2,25 @@ import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { failureSummaries } from '@core/request-error';
-import { Language } from '@core/api/models';
+import { ContentLanguage } from '@core/api/models';
 import { firstValueFrom, map } from 'rxjs';
 import {
-  LanguageFormValue,
-  toCreateLanguageRequest,
-  toUpdateLanguageRequest,
-} from './language-form-value';
+  ContentLanguageFormValue,
+  toCreateContentLanguageRequest,
+  toUpdateContentLanguageRequest,
+} from './content-language-form-value';
 
 @Injectable({ providedIn: 'root' })
-export class LanguageService {
+export class ContentLanguageService {
   private apiClient = inject(ApiClient);
-  private url = 'languages';
+  private url = 'content-languages';
 
   language = (id: () => string | undefined) =>
     rxResource({
       params: () => id() || undefined,
       stream: ({ params }) =>
         this.apiClient
-          .get<Language[]>(`${this.url}/by-ids`, {
+          .get<ContentLanguage[]>(`${this.url}/by-ids`, {
             params: { ids: [params] },
             failureSummary: failureSummaries.load,
             pageData: true,
@@ -28,18 +28,18 @@ export class LanguageService {
           .pipe(map(([language]) => language)),
     });
 
-  create = async (value: LanguageFormValue) => {
+  create = async (value: ContentLanguageFormValue) => {
     const [language] = await firstValueFrom(
-      this.apiClient.post<Language[]>(this.url, [toCreateLanguageRequest(value)], {
+      this.apiClient.post<ContentLanguage[]>(this.url, [toCreateContentLanguageRequest(value)], {
         failureSummary: failureSummaries.save,
       }),
     );
     return language;
   };
 
-  update = async (value: LanguageFormValue & { id: string }) => {
+  update = async (value: ContentLanguageFormValue & { id: string }) => {
     const [language] = await firstValueFrom(
-      this.apiClient.put<Language[]>(this.url, [toUpdateLanguageRequest(value)], {
+      this.apiClient.put<ContentLanguage[]>(this.url, [toUpdateContentLanguageRequest(value)], {
         failureSummary: failureSummaries.save,
       }),
     );

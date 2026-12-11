@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Language } from '@core/api/models';
+import { ContentLanguage } from '@core/api/models';
 import { IconField } from '@shared/form-fields/icon-field/icon-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
@@ -27,5 +27,5 @@ import { PlanStepFormGroup } from '../plan-step-form-value';
 })
 export class PlanStepForm {
   form = input.required<PlanStepFormGroup>();
-  languages = input<Language[]>();
+  languages = input<ContentLanguage[]>();
 }

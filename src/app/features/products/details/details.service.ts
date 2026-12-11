@@ -4,7 +4,7 @@ import { failureSummaries } from '@core/request-error';
 import {
   CurrenciesPageResponse,
   Image,
-  LanguagesPageResponse,
+  ContentLanguagesPageResponse,
   MeetingPointsPageResponse,
   ProductDetails,
   UpdateImageOrderRequest,
@@ -86,7 +86,7 @@ export class DetailsService {
       .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
 
   languageList = () =>
-    this.apiClient.get<LanguagesPageResponse>('languages', {
+    this.apiClient.get<ContentLanguagesPageResponse>('content-languages', {
       params: { rows: MAX_LANGUAGES },
       failureSummary: failureSummaries.load,
       pageData: true,

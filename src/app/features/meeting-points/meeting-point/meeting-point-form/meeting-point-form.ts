@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Language, MeetingPointDetails } from '@core/api/models';
+import { ContentLanguage, MeetingPointDetails } from '@core/api/models';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { FormLayout } from '@shared/form-layout/form-layout';
@@ -31,7 +31,7 @@ import { MeetingPointService } from '../meeting-point.service';
 export class MeetingPointForm {
   form = input.required<MeetingPointFormGroup>();
   meetingPoint = input<MeetingPointDetails>();
-  languages = input<Language[]>();
+  languages = input<ContentLanguage[]>();
 
   private sanitizer = inject(DomSanitizer);
 

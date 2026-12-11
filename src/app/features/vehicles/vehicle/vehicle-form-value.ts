@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import {
   CreateVehicleRequest,
-  Language,
+  ContentLanguage,
   UpdateVehicleRequest,
   VehicleDetails,
 } from '@core/api/models';
@@ -70,7 +70,10 @@ const luggageControl = (formBuilder: NonNullableFormBuilder) =>
     Validators.max(MAX_CAPACITY),
   ]);
 
-export const vehicleFormGroup = (formBuilder: NonNullableFormBuilder, languages: Language[]) =>
+export const vehicleFormGroup = (
+  formBuilder: NonNullableFormBuilder,
+  languages: ContentLanguage[],
+) =>
   formBuilder.group({
     texts: formBuilder.record<LanguageTextsGroup>(
       Object.fromEntries(

@@ -1,12 +1,12 @@
 import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
-import { Language, ProductDetails } from '@core/api/models';
+import { ContentLanguage, ProductDetails } from '@core/api/models';
 import { catchError, forkJoin, map, of } from 'rxjs';
 import { DetailsService } from './details.service';
 
 export interface ProductPageData {
   product?: ProductDetails;
-  languages: Language[];
+  languages: ContentLanguage[];
 }
 
 export const productPageResolver: ResolveFn<ProductPageData> = (route) => {
