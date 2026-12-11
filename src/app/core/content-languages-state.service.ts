@@ -1,26 +1,19 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
-import { ApiClient } from '@core/api-client';
-import { failureSummaries } from '@core/request-error';
+import { ContentLanguagesService } from '@core/content-languages.service';
 import { filter } from 'rxjs';
-import { ContentLanguagesPageResponse } from './api/models';
 
 const MAX_LANGUAGES = 100;
 const CHANNEL_NAME = 'up-content-languages';
 
 @Injectable({ providedIn: 'root' })
 export class ContentLanguagesState {
-  private apiClient = inject(ApiClient);
+  private contentLanguagesService = inject(ContentLanguagesService);
   private browserTabs = new BroadcastChannel(CHANNEL_NAME);
 
   private loaded = rxResource({
-    stream: () =>
-      this.apiClient.get<ContentLanguagesPageResponse>('content-languages', {
-        params: { rows: MAX_LANGUAGES },
-        failureSummary: failureSummaries.load,
-        pageData: true,
-      }),
+    stream: () => this.contentLanguagesService.list(0, MAX_LANGUAGES),
   });
 
   languages = computed(() => (this.loaded.hasValue() ? this.loaded.value().items : undefined));

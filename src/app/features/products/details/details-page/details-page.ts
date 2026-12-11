@@ -21,7 +21,7 @@ import {
   toDetailsFormValue,
 } from '../details-form-value';
 import { DetailsService } from '../details.service';
-import { ProductPageData } from '../product-page.resolver';
+import { ProductPageData } from '../product-page-data';
 
 interface LoadedDetails {
   product?: ProductDetails;

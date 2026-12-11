@@ -11,6 +11,7 @@ import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ContentLanguage } from '@core/api/models';
 import { ContentLanguagesState } from '@core/content-languages-state.service';
+import { ContentLanguagesService } from '@core/content-languages.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -19,7 +20,6 @@ import { formDraft } from '@shared/form-draft/form-draft';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { FormLayout } from '@shared/form-layout/form-layout';
 import { FormSection } from '@shared/form-section/form-section';
-import { ContentLanguagesService } from '../content-languages.service';
 
 @Component({
   selector: 'app-content-languages-page',

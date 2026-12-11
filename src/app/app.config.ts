@@ -6,7 +6,12 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
+import {
+  TitleStrategy,
+  provideRouter,
+  withAutoCleanupInjectors,
+  withComponentInputBinding,
+} from '@angular/router';
 import { AppTitleStrategy } from '@core/app-title-strategy';
 import { AppErrorHandler } from '@core/app-error-handler';
 import { authInterceptor } from '@core/auth.interceptor';
@@ -24,7 +29,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     { provide: ErrorHandler, useClass: AppErrorHandler },
-    provideRouter(routes, withComponentInputBinding()),
+    provideRouter(routes, withComponentInputBinding(), withAutoCleanupInjectors()),
     { provide: TitleStrategy, useClass: AppTitleStrategy },
     provideHttpClient(
       withInterceptors([requestErrorInterceptor, pageLoadingInterceptor, authInterceptor]),

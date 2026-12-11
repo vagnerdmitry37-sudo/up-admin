@@ -6,7 +6,7 @@ import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-ta
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { ProductsService } from '../products.service';
-import { productStatusSeverity } from '../key-fields/product-statuses';
+import { productStatusSeverity } from '../product-statuses';
 
 @Component({
   selector: 'app-products-page',

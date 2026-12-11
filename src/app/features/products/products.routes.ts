@@ -1,14 +1,16 @@
-import { Route, Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 import { UpQueryParams } from '@core/back-action';
-import { productPageResolver } from './details/product-page.resolver';
+import { productPageResolver } from './product-page.resolver';
+import { ProductState } from './product-state.service';
 import { provideProductsEditorActions } from './products-editor-actions';
 
-const keepProduct: UpQueryParams = ({ id }) => ({ id });
+const DETAILS_PATH = 'details';
 
-const productPage: Route = {
-  resolve: { page: productPageResolver },
-  runGuardsAndResolvers: 'always',
-};
+const needsFreshProduct = (from: ActivatedRouteSnapshot, to: ActivatedRouteSnapshot) =>
+  to.firstChild?.routeConfig?.path === DETAILS_PATH ||
+  from.queryParams['id'] !== to.queryParams['id'];
+
+const keepProduct: UpQueryParams = ({ id }) => ({ id });
 
 const routes: Routes = [
   {
@@ -21,19 +23,20 @@ const routes: Routes = [
       },
       {
         path: '',
+        providers: [ProductState],
+        resolve: { page: productPageResolver },
+        runGuardsAndResolvers: needsFreshProduct,
         loadComponent: () => import('./product-layout/product-layout').then((m) => m.ProductLayout),
         children: [
           {
-            path: 'details',
+            path: DETAILS_PATH,
             title: 'Details',
-            ...productPage,
             loadComponent: () =>
               import('./details/details-page/details-page').then((m) => m.DetailsPage),
           },
           {
             path: 'plan-steps',
             title: 'Plan',
-            ...productPage,
             children: [
               {
                 path: '',
@@ -54,7 +57,6 @@ const routes: Routes = [
           {
             path: 'schedule',
             title: 'Schedule',
-            ...productPage,
             loadComponent: () =>
               import('./schedules/schedule-page/schedule-page').then((m) => m.SchedulePage),
           },

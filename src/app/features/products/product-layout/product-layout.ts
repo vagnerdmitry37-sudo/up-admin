@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { PageHeaderContent } from '@shared/page-header-content/page-header-content';
-import { KeyFieldsPanel } from '../key-fields/key-fields-panel/key-fields-panel';
+import { ProductHeader } from '../product-header/product-header';
 
 @Component({
   selector: 'app-product-layout',
-  imports: [RouterOutlet, KeyFieldsPanel, PageHeaderContent],
+  imports: [RouterOutlet, ProductHeader, PageHeaderContent],
   templateUrl: './product-layout.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

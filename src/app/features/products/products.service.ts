@@ -1,8 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { ProductDetails, ProductsPageResponse } from '@core/api/models';
+import {
+  ProductDetails,
+  ProductsPageResponse,
+  ProductStatus,
+  UpdateProductStatusRequest,
+} from '@core/api/models';
 import { failureSummaries } from '@core/request-error';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class ProductsService {
@@ -15,6 +20,24 @@ export class ProductsService {
       failureSummary: failureSummaries.load,
       pageData: true,
     });
+
+  product = (id: string) =>
+    this.apiClient
+      .get<ProductDetails[]>(`${this.url}/by-ids`, {
+        params: { ids: [id] },
+        failureSummary: failureSummaries.load,
+        pageData: true,
+      })
+      .pipe(map(([product]) => product));
+
+  updateStatus = (id: string, status: ProductStatus) =>
+    firstValueFrom(
+      this.apiClient.put<void>(
+        `${this.url}/${id}/status`,
+        { status } satisfies UpdateProductStatusRequest,
+        { failureSummary: failureSummaries.save },
+      ),
+    );
 
   copy = (id: string) =>
     firstValueFrom(

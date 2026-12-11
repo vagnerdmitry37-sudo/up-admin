@@ -1,8 +1,8 @@
-@if (keyFields.hasValue()) {
+@if (status()) {
   <div class="panel">
-    <app-page-title [heading]="keyFields.value().name" />
+    <app-page-title [heading]="name()" />
     <p-selectbutton
-      [formControl]="form.controls.status"
+      [formControl]="statusControl"
       [options]="productStatuses()"
       optionLabel="label"
       optionValue="value"
@@ -12,7 +12,7 @@
       <ng-template #item let-option>
         <span class="option">
           <p-badge [severity]="option.severity" aria-hidden="true" />
-          {{ option.label }}
+          <span class="option-label">{{ option.label }}</span>
         </span>
       </ng-template>
     </p-selectbutton>

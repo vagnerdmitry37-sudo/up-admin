@@ -164,8 +164,22 @@ export const NoirPreset = definePreset(Aura, {
     autocomplete: {
       css: `
         ${fieldChips('.p-autocomplete-input-multiple', '.p-autocomplete-chip')}
+        .p-iftalabel .p-autocomplete-clearable .p-autocomplete-input-multiple:has(.p-autocomplete-chip) {
+          padding-inline-end: calc(var(--p-form-field-padding-x) * 2 + var(--p-icon-size));
+        }
+        .p-iftalabel .p-autocomplete-input-multiple:has(.p-autocomplete-chip) {
+          --app-search-input-width: 3rem;
+        }
+        .p-iftalabel .p-autocomplete-chip-item {
+          max-width: calc(100% - var(--app-search-input-width) - var(--p-form-field-padding-y) / 2);
+        }
+        .p-iftalabel .p-autocomplete-chip-item ~ .p-autocomplete-input-chip {
+          flex-basis: var(--app-search-input-width);
+          min-width: 0;
+        }
         span.p-autocomplete-chip-icon {
           display: flex;
+          flex-shrink: 0;
           cursor: pointer;
           color: var(--p-chip-remove-icon-color);
           border-radius: 50%;
@@ -191,6 +205,18 @@ export const NoirPreset = definePreset(Aura, {
           line-height: normal;
         }
         ${fieldDropdownButton('select')}
+      `,
+    },
+    togglebutton: {
+      css: `
+        .p-togglebutton-content {
+          min-width: 0;
+        }
+        .p-togglebutton-label {
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+        }
       `,
     },
     message: {

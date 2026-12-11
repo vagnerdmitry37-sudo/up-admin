@@ -30,15 +30,6 @@ export class DetailsService {
   private imagesUrl = 'images';
   private productsUrl = 'products';
 
-  product = (id: string) =>
-    this.apiClient
-      .get<ProductDetails[]>(`${this.productsUrl}/by-ids`, {
-        params: { ids: [id] },
-        failureSummary: failureSummaries.load,
-        pageData: true,
-      })
-      .pipe(map(([product]) => product));
-
   create = async (value: CompleteDetailsFormValue) => {
     const [product] = await firstValueFrom(
       this.apiClient.post<ProductDetails[]>(this.productsUrl, [toCreateProductRequest(value)], {
