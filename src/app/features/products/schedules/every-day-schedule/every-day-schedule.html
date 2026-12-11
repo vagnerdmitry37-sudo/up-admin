@@ -1,8 +1,8 @@
 <app-active-period [form]="form().controls.activePeriod" />
-<app-form-section heading="Departure times">
+<app-form-section [heading]="'schedule.departureTimes' | transloco">
   <app-multi-time-field
-    label="Every day"
-    placeholder="No fixed start"
+    [label]="'schedule.everyDay' | transloco"
+    [placeholder]="'schedule.noFixedStart' | transloco"
     [control]="form().controls.dailyDepartureTimes"
   />
 </app-form-section>

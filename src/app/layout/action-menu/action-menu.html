@@ -1,25 +1,31 @@
-<app-speed-menu
-  [items]="slots"
-  direction="up-left"
-  label="Edit actions"
-  [icon]="actionsVisible() ? closeIcon : openIcon"
-  [expanded]="actionsVisible()"
-  [actionsVisible]="actionsVisible()"
-  (pressed)="toggle()"
->
-  <ng-template #item let-slot>
-    @let shown = shownSlot(slot);
-    <div class="slot">
-      @if (confirmedAction(shown); as action) {
-        <app-confirmed-action
-          [label]="shown.label"
-          [icon]="shown.icon"
-          [action]="action"
-          (busyChange)="setBusy(shown, $event)"
-        />
-      } @else if (immediateAction(shown); as action) {
-        <app-immediate-action [label]="shown.label" [icon]="shown.icon" [action]="action" />
-      }
-    </div>
-  </ng-template>
-</app-speed-menu>
+@if (hasActions()) {
+  <app-speed-menu
+    [items]="slots"
+    direction="up-left"
+    [label]="'actions.editActions' | transloco"
+    [icon]="actionsVisible() ? closeIcon : openIcon"
+    [expanded]="actionsVisible()"
+    [actionsVisible]="actionsVisible()"
+    (pressed)="toggle()"
+  >
+    <ng-template #item let-slot>
+      @let shown = shownSlot(slot);
+      <div class="slot">
+        @if (confirmedAction(shown); as action) {
+          <app-confirmed-action
+            [label]="shown.label | transloco"
+            [icon]="shown.icon"
+            [action]="action"
+            (busyChange)="setBusy(shown, $event)"
+          />
+        } @else if (immediateAction(shown); as action) {
+          <app-immediate-action
+            [label]="shown.label | transloco"
+            [icon]="shown.icon"
+            [action]="action"
+          />
+        }
+      </div>
+    </ng-template>
+  </app-speed-menu>
+}

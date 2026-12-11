@@ -1,8 +1,10 @@
 import { PricingType } from '@core/api/models';
+import { TextKey } from '@core/interface-language/interface-texts';
 
-const PRICING_TYPE_LABELS: Record<PricingType, string> = {
-  PerPerson: 'Per person',
-  PerGroup: 'Per group',
+const PRICES_HEADINGS: Record<PricingType, TextKey> = {
+  PerPerson: 'products.pricesPerPerson',
+  PerGroup: 'products.pricesPerGroup',
 };
 
-export const pricingTypeLabel = (pricingType: PricingType) => PRICING_TYPE_LABELS[pricingType];
+export const pricesHeading = (pricingType: PricingType | undefined): TextKey =>
+  pricingType ? PRICES_HEADINGS[pricingType] : 'fields.prices';

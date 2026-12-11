@@ -1,9 +1,9 @@
 <app-form-layout [form]="form()">
   <app-select-field
-    label="Type"
+    [label]="'fields.type' | transloco"
     [control]="form().controls.type"
     [options]="productTypes()"
-    [messages]="{ required: 'Select a type.' }"
+    [messages]="{ required: ('validation.type' | transloco) }"
   />
 
   <app-form-section [heading]="pricesHeading()">
@@ -14,18 +14,21 @@
         [min]="0"
         [fractionDigits]="2"
         [placeholder]="calculatedPrices()[currency.id]"
-        [messages]="{ required: 'Enter the base price.', min: 'Enter 0 or more.' }"
+        [messages]="{
+          required: ('validation.basePrice' | transloco),
+          min: ('validation.min' | transloco: { min: 0 }),
+        }"
       />
     } @empty {
       <app-empty-state
-        heading="No currencies yet"
-        message="Add a currency on the Currencies page first."
+        [heading]="'products.noCurrencies' | transloco"
+        [message]="'products.addCurrencyFirst' | transloco"
       />
     }
   </app-form-section>
 
   <app-search-field
-    label="Meeting points"
+    [label]="'pages.meetingPoints' | transloco"
     [control]="form().controls.meetingPoints"
     [search]="searchMeetingPoints"
     [optionLabel]="meetingPointLabel"
@@ -33,7 +36,7 @@
   />
 
   <app-search-field
-    label="Vehicles"
+    [label]="'pages.vehicles' | transloco"
     [control]="form().controls.vehicles"
     [search]="searchVehicles"
     [optionLabel]="vehicleLabel"
@@ -43,53 +46,65 @@
   <app-language-texts-section>
     <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
       <app-text-field
-        label="Name"
+        [label]="'fields.name' | transloco"
         [control]="texts.controls.name"
-        [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+        [messages]="{
+          required: ('validation.name' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 200 }),
+        }"
       />
 
       <app-text-field
-        label="From"
+        [label]="'fields.startPlace' | transloco"
         [control]="texts.controls.from"
         [messages]="{
-          required: 'Enter where it starts.',
-          maxlength: 'Use 200 characters or fewer.',
+          required: ('validation.startPlace' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 200 }),
         }"
       />
 
       <app-text-field
-        label="To"
+        [label]="'fields.endPlace' | transloco"
         [control]="texts.controls.to"
         [messages]="{
-          required: 'Enter where it ends.',
-          maxlength: 'Use 200 characters or fewer.',
+          required: ('validation.endPlace' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 200 }),
         }"
       />
 
       <app-textarea-field
-        label="Short description"
+        [label]="'fields.shortDescription' | transloco"
         [control]="texts.controls.shortDescription"
-        [messages]="{ maxlength: 'Use 200 characters or fewer.' }"
+        [messages]="{ maxlength: ('validation.maxLength' | transloco: { max: 200 }) }"
       />
 
       <app-textarea-field
-        label="SEO description"
+        [label]="'fields.seoDescription' | transloco"
         [control]="texts.controls.seoDescription"
         [messages]="{
-          required: 'Enter an SEO description.',
-          maxlength: 'Use 160 characters or fewer.',
+          required: ('validation.seoDescription' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 160 }),
         }"
       />
 
-      <app-editor-field label="Description" [control]="texts.controls.description" />
+      <app-editor-field
+        [label]="'fields.description' | transloco"
+        [control]="texts.controls.description"
+      />
 
-      <app-editor-field label="Included" [control]="texts.controls.included" />
+      <app-editor-field
+        [label]="'fields.included' | transloco"
+        [control]="texts.controls.included"
+      />
 
-      <app-editor-field label="Not included" [control]="texts.controls.notIncluded" />
+      <app-editor-field
+        [label]="'fields.notIncluded' | transloco"
+        [control]="texts.controls.notIncluded"
+      />
     </ng-template>
   </app-language-texts-section>
 
-  <app-form-section heading="Images">
+  <app-form-section [heading]="'fields.images' | transloco">
     <app-image-upload
       [entityId]="product()?.id"
       [savedImages]="product()?.images"

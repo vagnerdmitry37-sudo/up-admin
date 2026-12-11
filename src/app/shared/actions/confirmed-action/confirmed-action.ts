@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, input, output, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionButton } from '@shared/actions/action-button/action-button';
 import { RunAction } from '@shared/actions/action.service';
 import { ButtonRing } from '@shared/button-ring/button-ring';
@@ -10,7 +11,7 @@ const HOLD_MS = 800;
 
 @Component({
   selector: 'app-confirmed-action',
-  imports: [AppMotion, ActionButton, ButtonRing, Hold, HoldRing],
+  imports: [TranslocoPipe, AppMotion, ActionButton, ButtonRing, Hold, HoldRing],
   templateUrl: './confirmed-action.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

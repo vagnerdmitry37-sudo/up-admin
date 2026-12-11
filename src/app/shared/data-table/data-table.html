@@ -19,13 +19,13 @@
   <ng-template #header>
     <tr [style.height.px]="rowHeight">
       @if (reorderable()) {
-        <th class="handle" aria-label="Order"></th>
+        <th class="handle" [attr.aria-label]="'common.order' | transloco"></th>
       }
       @for (column of columns(); track column.header) {
         @if (column.image) {
-          <th class="image" [attr.aria-label]="column.header"></th>
+          <th class="image" [attr.aria-label]="column.header | transloco"></th>
         } @else {
-          <th [class.end]="column.align === 'end'">{{ column.header }}</th>
+          <th [class.end]="column.align === 'end'">{{ column.header | transloco }}</th>
         }
       }
     </tr>

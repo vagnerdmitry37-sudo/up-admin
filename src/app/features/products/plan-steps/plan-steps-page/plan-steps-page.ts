@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { PlanStep } from '@core/api/models';
 import { ContentLanguagesState } from '@core/content-languages-state.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -11,7 +12,7 @@ import { PlanStepsService } from '../plan-steps.service';
 
 @Component({
   selector: 'app-plan-steps-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './plan-steps-page.html',
   styleUrl: './plan-steps-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

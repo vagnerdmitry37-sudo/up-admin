@@ -1,30 +1,39 @@
 <app-form-layout [form]="form()">
   <app-text-field
-    label="Code"
+    [label]="'fields.code' | transloco"
     [control]="form().controls.code"
     [messages]="{
-      required: 'Enter a code.',
-      pattern: 'Use three capital letters, such as EUR.',
+      required: ('validation.code' | transloco),
+      pattern: ('validation.currencyCode' | transloco),
     }"
   />
 
   <app-text-field
-    label="Name"
+    [label]="'fields.name' | transloco"
     [control]="form().controls.name"
-    [messages]="{ required: 'Enter a name.', maxlength: 'Use 100 characters or fewer.' }"
+    [messages]="{
+      required: ('validation.name' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 100 }),
+    }"
   />
 
   <app-text-field
-    label="Symbol"
+    [label]="'fields.symbol' | transloco"
     [control]="form().controls.symbol"
-    [messages]="{ required: 'Enter a symbol.', maxlength: 'Use 5 characters or fewer.' }"
+    [messages]="{
+      required: ('validation.symbol' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 5 }),
+    }"
   />
 
   <app-number-field
-    label="Exchange rate (1 base currency =)"
+    [label]="'fields.exchangeRate' | transloco"
     [control]="form().controls.rate"
     [fractionDigits]="0"
     [maxFractionDigits]="6"
-    [messages]="{ required: 'Enter a rate.', min: 'Enter a rate above 0.' }"
+    [messages]="{
+      required: ('validation.rate' | transloco),
+      min: ('validation.minRate' | transloco),
+    }"
   />
 </app-form-layout>

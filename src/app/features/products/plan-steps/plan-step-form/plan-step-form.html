@@ -1,11 +1,14 @@
 <app-form-layout [form]="form()">
   <app-row>
     <app-number-field
-      label="Duration"
-      suffix="min"
+      [label]="'fields.duration' | transloco"
+      [suffix]="'common.minutes' | transloco"
       [control]="form().controls.durationMinutes"
       [min]="minDurationMinutes"
-      [messages]="{ min: 'Enter 0 or more.', max: 'Use 10080 (7 days) or fewer.' }"
+      [messages]="{
+        min: ('validation.min' | transloco: { min: 0 }),
+        max: ('validation.maxDuration' | transloco),
+      }"
     />
 
     <app-icon-field [control]="form().controls.icon" />
@@ -14,15 +17,18 @@
   <app-language-texts-section>
     <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
       <app-text-field
-        label="Title"
+        [label]="'fields.title' | transloco"
         [control]="texts.controls.title"
-        [messages]="{ required: 'Enter a title.', maxlength: 'Use 200 characters or fewer.' }"
+        [messages]="{
+          required: ('validation.title' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 200 }),
+        }"
       />
 
       <app-textarea-field
-        label="Description"
+        [label]="'fields.description' | transloco"
         [control]="texts.controls.description"
-        [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+        [messages]="{ maxlength: ('validation.maxLength' | transloco: { max: 2000 }) }"
       />
     </ng-template>
   </app-language-texts-section>

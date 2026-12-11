@@ -1,5 +1,6 @@
 import { HttpStatusCode } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { ApplicationInitStatus } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ApiClient } from '@core/api-client';
 import { SessionService } from '@core/session.service';
@@ -13,7 +14,7 @@ describe('SessionService with the app HTTP setup', () => {
   let httpTestingController: HttpTestingController;
   let messageService: MessageService;
 
-  beforeEach(() => {
+  beforeEach(async () => {
     TestBed.configureTestingModule({
       providers: [...appConfig.providers, provideHttpClientTesting()],
     });
@@ -24,6 +25,7 @@ describe('SessionService with the app HTTP setup', () => {
       .forEach((request) =>
         request.flush(null, { status: HttpStatusCode.Unauthorized, statusText: 'Unauthorized' }),
       );
+    await TestBed.inject(ApplicationInitStatus).donePromise;
     vi.spyOn(messageService, 'add');
   });
 

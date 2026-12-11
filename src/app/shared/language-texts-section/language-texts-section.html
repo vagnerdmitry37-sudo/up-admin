@@ -1,7 +1,7 @@
-<app-form-section heading="Texts">
+<app-form-section [heading]="'fields.texts' | transloco">
   @if (languageOptions().length > 0) {
     <app-select-field
-      label="ContentLanguage"
+      [label]="'fields.contentLanguage' | transloco"
       [control]="selectedLanguage()"
       [options]="languageOptions()"
     />

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Customer } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -9,7 +10,7 @@ import { CustomersService } from '../customers.service';
 
 @Component({
   selector: 'app-customers-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './customers-page.html',
   styleUrl: './customers-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,10 +21,10 @@ export class CustomersPage {
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<Customer>[] = [
-    { header: 'Name', value: (customer) => customer.name },
-    { header: 'Email', value: (customer) => customer.email },
-    { header: 'Phone', value: (customer) => customer.phone },
-    { header: 'Created', value: (customer) => customer.createdAt },
+    { header: 'fields.personName', value: (customer) => customer.name },
+    { header: 'fields.email', value: (customer) => customer.email },
+    { header: 'fields.phone', value: (customer) => customer.phone },
+    { header: 'fields.created', value: (customer) => customer.createdAt },
   ];
 
   selection = signal<Customer[]>([]);

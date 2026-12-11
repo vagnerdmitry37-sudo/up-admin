@@ -8,10 +8,11 @@ import {
 } from '@angular/core';
 import { FormsModule, NonNullableFormBuilder } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Theme } from '@core/api/models';
+import { InterfaceLanguage, Theme } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { SessionService } from '@core/session.service';
 import { UserSettingsService } from '@core/user-settings.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { SelectButton } from '@openng/optimus-ui/selectbutton';
 import { ActionService } from '@shared/actions/action.service';
@@ -26,7 +27,7 @@ import { themeIcons } from '../theme-icons';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [AppButton, FormLayout, FormSection, FormsModule, SelectButton, UserForm],
+  imports: [TranslocoPipe, AppButton, FormLayout, FormSection, FormsModule, SelectButton, UserForm],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -41,10 +42,14 @@ export class ProfilePage {
   form = userFormGroup(inject(NonNullableFormBuilder));
   private draft = formDraft(() => this.form);
 
-  themes = inject(ReferenceDataService).themes;
+  private referenceDataService = inject(ReferenceDataService);
+  themes = this.referenceDataService.themes;
   theme = this.userSettingsService.theme;
+  interfaceLanguages = this.referenceDataService.interfaceLanguages;
+  interfaceLanguage = this.userSettingsService.interfaceLanguage;
 
   themeIcon = OpenngIcons.PALETTE;
+  languageIcon = OpenngIcons.LANGUAGE;
   logoutIcon = OpenngIcons.SIGN_OUT;
   loggingOut = signal(false);
 
@@ -65,6 +70,9 @@ export class ProfilePage {
   iconOf = (theme: Theme) => themeIcons[theme];
 
   selectTheme = (theme: Theme) => this.userSettingsService.selectTheme(theme);
+
+  selectInterfaceLanguage = (language: InterfaceLanguage) =>
+    this.userSettingsService.selectInterfaceLanguage(language);
 
   async logout(): Promise<void> {
     if (this.loggingOut()) return;

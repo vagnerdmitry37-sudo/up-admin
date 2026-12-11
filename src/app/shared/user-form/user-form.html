@@ -2,24 +2,30 @@
   <app-user-photo [control]="form().controls.photo" [savedUrl]="photoUrl()" />
 
   <app-text-field
-    label="First name"
+    [label]="'fields.firstName' | transloco"
     [control]="form().controls.firstName"
-    [messages]="{ required: 'Enter a first name.', maxlength: 'Use 100 characters or fewer.' }"
+    [messages]="{
+      required: ('validation.firstName' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 100 }),
+    }"
   />
 
   <app-text-field
-    label="Last name"
+    [label]="'fields.lastName' | transloco"
     [control]="form().controls.lastName"
-    [messages]="{ required: 'Enter a last name.', maxlength: 'Use 100 characters or fewer.' }"
+    [messages]="{
+      required: ('validation.lastName' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 100 }),
+    }"
   />
 </app-row>
 
 <app-text-field
-  label="Email"
+  [label]="'fields.email' | transloco"
   [control]="form().controls.email"
   [messages]="{
-    required: 'Enter an email.',
-    email: 'Enter a valid email.',
-    maxlength: 'Use 256 characters or fewer.',
+    required: ('validation.email' | transloco),
+    email: ('validation.validEmail' | transloco),
+    maxlength: ('validation.maxLength' | transloco: { max: 256 }),
   }"
 />

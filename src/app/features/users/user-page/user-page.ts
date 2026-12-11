@@ -14,7 +14,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UserStatus } from '@core/api/models';
 import { AppMessageService } from '@core/app-message.service';
+import { translateText } from '@core/interface-language/translate';
 import { ReferenceDataService } from '@core/reference-data.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { Badge } from '@openng/optimus-ui/badge';
 import { SelectButton } from '@openng/optimus-ui/selectbutton';
@@ -29,7 +31,15 @@ import { toUserFormValue, userFormGroup } from '@shared/user-form/user-form-valu
 
 @Component({
   selector: 'app-user-page',
-  imports: [AppButton, Badge, FormLayout, ReactiveFormsModule, SelectButton, UserForm],
+  imports: [
+    TranslocoPipe,
+    AppButton,
+    Badge,
+    FormLayout,
+    ReactiveFormsModule,
+    SelectButton,
+    UserForm,
+  ],
   templateUrl: './user-page.html',
   styleUrl: './user-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -132,7 +142,10 @@ export class UserPage {
     this.sending.set(true);
     try {
       await this.usersService.sendPasswordEmail(user.id);
-      this.appMessageService.success('Email sent', `The link was emailed to ${user.email}.`);
+      this.appMessageService.success(
+        'messages.emailSent',
+        translateText('messages.linkEmailed', { email: user.email ?? '' }),
+      );
     } finally {
       this.sending.set(false);
     }

@@ -10,6 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { ProductStatus } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Badge } from '@openng/optimus-ui/badge';
 import { SelectButton } from '@openng/optimus-ui/selectbutton';
 import { PageTitle } from '@shared/page-title/page-title';
@@ -18,7 +19,7 @@ import { productStatusSeverity } from '../product-statuses';
 
 @Component({
   selector: 'app-product-header',
-  imports: [ReactiveFormsModule, Badge, SelectButton, PageTitle],
+  imports: [TranslocoPipe, ReactiveFormsModule, Badge, SelectButton, PageTitle],
   templateUrl: './product-header.html',
   styleUrl: './product-header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

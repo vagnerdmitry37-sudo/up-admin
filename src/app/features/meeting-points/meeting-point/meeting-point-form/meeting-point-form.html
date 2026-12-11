@@ -2,34 +2,37 @@
   <app-language-texts-section>
     <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
       <app-text-field
-        label="Name"
+        [label]="'fields.name' | transloco"
         [control]="texts.controls.name"
-        [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+        [messages]="{
+          required: ('validation.name' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 200 }),
+        }"
       />
 
       <app-textarea-field
-        label="Description"
+        [label]="'fields.description' | transloco"
         [control]="texts.controls.description"
-        [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+        [messages]="{ maxlength: ('validation.maxLength' | transloco: { max: 2000 }) }"
       />
     </ng-template>
   </app-language-texts-section>
 
-  <app-form-section heading="Map">
+  <app-form-section [heading]="'fields.map' | transloco">
     <app-text-field
-      label="Map link"
+      [label]="'fields.mapLink' | transloco"
       [control]="form().controls.mapUrl"
       [messages]="{
-        required: 'Paste the Google Maps link.',
-        pattern: 'Paste a link that starts with https://.',
-        maxlength: 'Use 2000 characters or fewer.',
+        required: ('validation.mapLink' | transloco),
+        pattern: ('validation.mapLinkFormat' | transloco),
+        maxlength: ('validation.maxLength' | transloco: { max: 2000 }),
       }"
     />
 
     @if (mapPreviewUrl(); as mapPreviewUrl) {
       <iframe
         class="map-preview"
-        title="Map preview"
+        [title]="'fields.mapPreview' | transloco"
         [src]="mapPreviewUrl"
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
@@ -37,7 +40,7 @@
     }
   </app-form-section>
 
-  <app-form-section heading="Images">
+  <app-form-section [heading]="'fields.images' | transloco">
     <app-image-upload
       [entityId]="meetingPoint()?.id"
       [savedImages]="meetingPoint()?.images"

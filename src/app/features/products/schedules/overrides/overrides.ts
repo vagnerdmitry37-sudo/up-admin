@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, NonNullableFormBuilder } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import {
   DateSelectionMode,
   DateTimeField,
@@ -54,13 +55,13 @@ const isSameOverrides = (first: OverrideValue[], second: OverrideValue[]) =>
 
 @Component({
   selector: 'app-overrides',
-  imports: [DateTimeField, FormSection, MultiTimeField, Row],
+  imports: [TranslocoPipe, DateTimeField, FormSection, MultiTimeField, Row],
   templateUrl: './overrides.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Overrides {
-  heading = input('Override');
+  heading = input<string>();
 
   control = input.required<FormControl<OverrideValue[]>>();
 

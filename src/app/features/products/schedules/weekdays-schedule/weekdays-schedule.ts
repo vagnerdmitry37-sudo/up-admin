@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { ReferenceDataService } from '@core/reference-data.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { MultiTimeField } from '@shared/form-fields/multi-time-field/multi-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { Row } from '@shared/row/row';
@@ -11,7 +12,7 @@ const DAYS_PER_ROW = 2;
 
 @Component({
   selector: 'app-weekdays-schedule',
-  imports: [MultiTimeField, ActivePeriod, Overrides, FormSection, Row],
+  imports: [TranslocoPipe, MultiTimeField, ActivePeriod, Overrides, FormSection, Row],
   templateUrl: './weekdays-schedule.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,

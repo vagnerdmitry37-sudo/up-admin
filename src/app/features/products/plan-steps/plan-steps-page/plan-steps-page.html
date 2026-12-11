@@ -1,7 +1,7 @@
 @if (rows.empty()) {
   <app-empty-state
-    heading="Nothing here yet"
-    message="Use the Create action in the menu below to add the first one."
+    [heading]="'common.nothingHere' | transloco"
+    [message]="'common.createFirst' | transloco"
   />
 } @else {
   <app-data-table

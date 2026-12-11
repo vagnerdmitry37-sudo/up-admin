@@ -25,13 +25,13 @@ const routes: Routes = [
     children: [
       {
         path: DETAILS_PATH,
-        title: 'Details',
+        title: 'pages.details',
         loadComponent: () =>
           import('./details/details-page/details-page').then((m) => m.DetailsPage),
       },
       {
         path: 'plan-steps',
-        title: 'Plan',
+        title: 'pages.plan',
         children: [
           {
             path: '',
@@ -40,7 +40,7 @@ const routes: Routes = [
           },
           {
             path: 'editor',
-            title: 'Editor',
+            title: 'pages.editor',
             data: { upQueryParams: keepProduct },
             loadComponent: () =>
               import('./plan-steps/plan-step-page/plan-step-page').then((m) => m.PlanStepPage),
@@ -49,7 +49,7 @@ const routes: Routes = [
       },
       {
         path: 'schedule',
-        title: 'Schedule',
+        title: 'pages.schedule',
         loadComponent: () =>
           import('./schedules/schedule-page/schedule-page').then((m) => m.SchedulePage),
       },

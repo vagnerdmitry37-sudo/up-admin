@@ -11,7 +11,7 @@
     [dropdown]="true"
     [showClear]="true"
     [showEmptyMessage]="true"
-    emptyMessage="Nothing found"
+    [emptyMessage]="'common.nothingFound' | transloco"
     appendTo="body"
     fluid
     [invalid]="field.invalid()"

@@ -3,9 +3,9 @@
   accept="image/jpeg,image/png,image/webp"
   [multiple]="true"
   [maxFileSize]="maxFileBytes"
-  invalidFileSizeMessageSummary="{0} is larger than 10 MB."
+  [invalidFileSizeMessageSummary]="'images.tooLarge' | transloco"
   invalidFileSizeMessageDetail=""
-  invalidFileTypeMessageSummary="{0} is not a JPEG, PNG or WebP image."
+  [invalidFileTypeMessageSummary]="'images.wrongType' | transloco"
   invalidFileTypeMessageDetail=""
   [customUpload]="true"
   (onSelect)="stage($event.currentFiles)"
@@ -21,7 +21,7 @@
       (cdkDropListDropped)="reorder($event)"
     >
       @for (image of gallery.images(); track image.id; let index = $index) {
-        @let imageName = image.fileName || 'Image ' + (index + 1);
+        @let imageName = image.fileName || ('images.numbered' | transloco: { number: index + 1 });
         <li class="draggable" appMotion="slide" cdkDrag>
           <button
             type="button"
@@ -41,7 +41,7 @@
       <li cdkDrag [cdkDragDisabled]="true">
         <button type="button" class="file selectable upload-card" (click)="openFilePicker()">
           <i class="pi pi-cloud-upload upload-icon" aria-hidden="true"></i>
-          <span class="upload-text">Add images</span>
+          <span class="upload-text">{{ 'actions.addImages' | transloco }}</span>
         </button>
       </li>
     </ul>

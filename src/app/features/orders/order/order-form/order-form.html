@@ -1,10 +1,10 @@
 <app-form-layout [form]="form()">
   <app-search-field
-    label="Customer"
+    [label]="'fields.customer' | transloco"
     [control]="form().controls.customer"
     [search]="searchCustomers"
     [optionLabel]="customerLabel"
-    [messages]="{ required: 'Select a customer.' }"
+    [messages]="{ required: ('validation.customer' | transloco) }"
   />
 
   <ng-content />

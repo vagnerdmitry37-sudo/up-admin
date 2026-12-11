@@ -1,8 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ProblemDetails } from '@core/api/models';
-
-const NO_CONNECTION = 'No connection to the server.';
-const SERVER_FAILURE = 'The server could not complete the request. Please try again.';
+import { TextKey } from '@core/interface-language/interface-texts';
+import { translateText } from '@core/interface-language/translate';
 
 interface ValidationProblem extends ProblemDetails {
   errors?: Record<string, string[]>;
@@ -15,16 +14,18 @@ const firstValidationMessage = (problem: ValidationProblem | null) =>
   Object.values(problem?.errors ?? {}).flat()[0];
 
 export const requestErrorDetail = (error: HttpErrorResponse): string => {
-  if (error.status === 0) return NO_CONNECTION;
+  if (error.status === 0) return translateText('errors.noConnection');
   const problem = problemDetails(error);
-  return problem?.detail?.trim() || firstValidationMessage(problem) || SERVER_FAILURE;
+  return (
+    problem?.detail?.trim() || firstValidationMessage(problem) || translateText('errors.server')
+  );
 };
 
 export const failureSummaries = {
-  load: "Couldn't load data",
-  save: 'Save failed',
-  copy: 'Copy failed',
-  delete: 'Delete failed',
-  reorder: 'Reorder failed',
-  sendEmail: "Couldn't send the email",
-} as const;
+  load: 'errors.load',
+  save: 'errors.save',
+  copy: 'errors.copy',
+  delete: 'errors.delete',
+  reorder: 'errors.reorder',
+  sendEmail: 'errors.sendEmail',
+} as const satisfies Record<string, TextKey>;

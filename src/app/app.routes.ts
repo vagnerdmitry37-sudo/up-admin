@@ -6,13 +6,13 @@ import { guestGuard } from '@features/auth/guest.guard';
 export const routes: Routes = [
   {
     path: 'login',
-    title: 'Log in',
+    title: 'pages.logIn',
     canMatch: [guestGuard],
     loadComponent: () => import('@features/auth/login-page/login-page').then((m) => m.LoginPage),
   },
   {
     path: 'set-password',
-    title: 'Choose a password',
+    title: 'pages.choosePassword',
     loadComponent: () =>
       import('@features/auth/set-password-page/set-password-page').then((m) => m.SetPasswordPage),
   },
@@ -28,62 +28,62 @@ export const routes: Routes = [
       },
       {
         path: 'orders',
-        title: 'Orders',
+        title: 'pages.orders',
         data: { icon: OpenngIcons.RECEIPT, menu: true },
         loadChildren: () => import('@features/orders/orders.routes'),
       },
       {
         path: 'customers',
-        title: 'Customers',
+        title: 'pages.customers',
         data: { icon: OpenngIcons.USERS, menu: true },
         loadChildren: () => import('@features/customers/customers.routes'),
       },
       {
         path: 'products',
-        title: 'Products',
+        title: 'pages.products',
         data: { icon: OpenngIcons.BOX, menu: true },
         loadChildren: () => import('@features/products/products.routes'),
       },
       {
         path: 'meeting-points',
-        title: 'Meeting points',
+        title: 'pages.meetingPoints',
         data: { icon: OpenngIcons.MAP_MARKER, menu: true },
         loadChildren: () => import('@features/meeting-points/meeting-points.routes'),
       },
       {
         path: 'vehicles',
-        title: 'Vehicles',
+        title: 'pages.vehicles',
         data: { icon: OpenngIcons.CAR, menu: true },
         loadChildren: () => import('@features/vehicles/vehicles.routes'),
       },
       {
         path: 'currencies',
-        title: 'Currencies',
+        title: 'pages.currencies',
         data: { icon: OpenngIcons.MONEY_BILL, menu: true },
         loadChildren: () => import('@features/currencies/currencies.routes'),
       },
       {
         path: 'content-languages',
-        title: 'Content languages',
+        title: 'pages.contentLanguages',
         data: { icon: OpenngIcons.LANGUAGE, menu: true },
         loadChildren: () => import('@features/content-languages/content-languages.routes'),
       },
       {
         path: 'users',
-        title: 'Users',
+        title: 'pages.users',
         data: { icon: OpenngIcons.ID_CARD, menu: true },
         loadChildren: () => import('@features/users/users.routes'),
       },
       {
         path: 'profile',
-        title: 'Profile',
+        title: 'pages.profile',
         data: { icon: OpenngIcons.USER, menu: true },
         loadComponent: () =>
           import('@features/profile/profile-page/profile-page').then((m) => m.ProfilePage),
       },
       {
         path: '**',
-        title: 'Page not found',
+        title: 'pages.notFound',
         data: { icon: OpenngIcons.QUESTION_CIRCLE },
         loadComponent: () =>
           import('@features/not-found/not-found-page').then((m) => m.NotFoundPage),

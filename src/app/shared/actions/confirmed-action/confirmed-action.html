@@ -15,7 +15,7 @@
   }
   <span class="p-hidden-accessible" role="status">
     @if (hold.progress() === undefined) {
-      Hold to {{ label() }}
+      {{ 'actions.holdTo' | transloco: { action: label() } }}
     }
   </span>
 </app-action-button>

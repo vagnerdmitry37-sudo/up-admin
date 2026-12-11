@@ -1,9 +1,9 @@
 <app-form-layout [form]="form()">
   <app-select-field
-    label="Availability"
+    [label]="'fields.availability' | transloco"
     [control]="form().controls.availability"
     [options]="availabilities()"
-    [messages]="{ required: 'Select when it runs.' }"
+    [messages]="{ required: ('validation.availability' | transloco) }"
   />
 
   @switch (availability()) {

@@ -7,7 +7,7 @@
       optionLabel="label"
       optionValue="value"
       [allowEmpty]="false"
-      aria-label="Status"
+      [attr.aria-label]="'fields.status' | transloco"
     >
       <ng-template #item let-option>
         <span class="option">

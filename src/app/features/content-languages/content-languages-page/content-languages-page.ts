@@ -12,6 +12,7 @@ import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ContentLanguage } from '@core/api/models';
 import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ContentLanguagesService } from '@core/content-languages.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -23,7 +24,7 @@ import { FormSection } from '@shared/form-section/form-section';
 
 @Component({
   selector: 'app-content-languages-page',
-  imports: [DataTable, EmptyState, FormLayout, FormSection, SelectField],
+  imports: [TranslocoPipe, DataTable, EmptyState, FormLayout, FormSection, SelectField],
   templateUrl: './content-languages-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,10 +35,10 @@ export class ContentLanguagesPage {
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<ContentLanguage>[] = [
-    { header: 'Code', value: (language) => language.code },
-    { header: 'Name', value: (language) => language.name },
-    { header: 'Native name', value: (language) => language.nativeName },
-    { header: 'Created', value: (language) => language.createdAt },
+    { header: 'fields.code', value: (language) => language.code },
+    { header: 'fields.name', value: (language) => language.name },
+    { header: 'fields.nativeName', value: (language) => language.nativeName },
+    { header: 'fields.created', value: (language) => language.createdAt },
   ];
 
   selection = signal<ContentLanguage[]>([]);

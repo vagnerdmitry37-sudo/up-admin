@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { IconField } from '@shared/form-fields/icon-field/icon-field';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
@@ -12,6 +13,7 @@ import { Row } from '@shared/row/row';
 @Component({
   selector: 'app-plan-step-form',
   imports: [
+    TranslocoPipe,
     LanguageTexts,
     LanguageTextsSection,
     FormLayout,
@@ -19,8 +21,8 @@ import { Row } from '@shared/row/row';
     TextField,
     TextareaField,
     NumberField,
-    Row
-],
+    Row,
+  ],
   templateUrl: './plan-step-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,26 +1,29 @@
 <app-form-layout [form]="form()">
   <app-text-field
-    label="Name"
+    [label]="'fields.personName' | transloco"
     [control]="form().controls.name"
-    [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
-  />
-
-  <app-text-field
-    label="Email"
-    [control]="form().controls.email"
     [messages]="{
-      required: 'Enter an email.',
-      email: 'Enter a valid email.',
-      maxlength: 'Use 256 characters or fewer.',
+      required: ('validation.personName' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 200 }),
     }"
   />
 
   <app-text-field
-    label="Phone"
+    [label]="'fields.email' | transloco"
+    [control]="form().controls.email"
+    [messages]="{
+      required: ('validation.email' | transloco),
+      email: ('validation.validEmail' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 256 }),
+    }"
+  />
+
+  <app-text-field
+    [label]="'fields.phone' | transloco"
     [control]="form().controls.phone"
     [messages]="{
-      required: 'Enter a phone number.',
-      maxlength: 'Use 50 characters or fewer.',
+      required: ('validation.phone' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 50 }),
     }"
   />
 </app-form-layout>

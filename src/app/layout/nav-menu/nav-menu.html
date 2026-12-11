@@ -1,7 +1,7 @@
 <app-speed-menu
   [items]="slots"
   direction="up-right"
-  label="Menu"
+  [label]="'actions.menu' | transloco"
   [icon]="icon()"
   [expanded]="open()"
   [loading]="pageLoading.isLoading()"
@@ -12,7 +12,7 @@
     @if (immediateAction(slot); as action) {
       <app-immediate-action
         [showActive]="true"
-        [label]="slot.label"
+        [label]="slot.label | transloco"
         [icon]="slot.icon"
         [action]="action"
       />
@@ -23,7 +23,7 @@
 <p-menu
   #menu
   appendTo="body"
-  [model]="items"
+  [model]="items()"
   [popup]="true"
   (onShow)="open.set(true)"
   [motionOptions]="menuMotion"

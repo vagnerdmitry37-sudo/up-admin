@@ -8,7 +8,12 @@
   >
     <ng-template #header>
       <span class="ql-formats">
-        <button type="button" class="ql-header" value="3" aria-label="Heading"></button>
+        <button
+          type="button"
+          class="ql-header"
+          value="3"
+          [attr.aria-label]="'common.heading' | transloco"
+        ></button>
       </span>
     </ng-template>
   </p-editor>

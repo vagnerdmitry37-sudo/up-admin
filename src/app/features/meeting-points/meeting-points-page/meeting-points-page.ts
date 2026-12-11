@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { MeetingPoint } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -9,7 +10,7 @@ import { MeetingPointsService } from '../meeting-points.service';
 
 @Component({
   selector: 'app-meeting-points-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './meeting-points-page.html',
   styleUrl: './meeting-points-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,9 +21,9 @@ export class MeetingPointsPage {
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<MeetingPoint>[] = [
-    { header: 'Image', image: (meetingPoint) => meetingPoint.thumbnailUrl },
-    { header: 'Name', value: (meetingPoint) => meetingPoint.name },
-    { header: 'Map link', value: (meetingPoint) => meetingPoint.mapUrl },
+    { header: 'fields.image', image: (meetingPoint) => meetingPoint.thumbnailUrl },
+    { header: 'fields.name', value: (meetingPoint) => meetingPoint.name },
+    { header: 'fields.mapLink', value: (meetingPoint) => meetingPoint.mapUrl },
   ];
 
   selection = signal<MeetingPoint[]>([]);

@@ -1,9 +1,10 @@
+import { TextKey } from '@core/interface-language/interface-texts';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { Action, ActionName, Actions, RunAction } from './action.service';
 
 export interface ActionSlot extends MenuItem {
   name: ActionName;
-  label: string;
+  label: TextKey;
   icon: string;
   confirmed?: boolean;
   alternatives?: ActionSlot[];

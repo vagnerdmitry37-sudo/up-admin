@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Vehicle } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -9,7 +10,7 @@ import { VehiclesService } from '../vehicles.service';
 
 @Component({
   selector: 'app-vehicles-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './vehicles-page.html',
   styleUrl: './vehicles-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -20,11 +21,11 @@ export class VehiclesPage {
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<Vehicle>[] = [
-    { header: 'Image', image: (vehicle) => vehicle.thumbnailUrl },
-    { header: 'Name', value: (vehicle) => vehicle.name },
-    { header: 'Passengers', value: (vehicle) => String(vehicle.passengerCapacity) },
-    { header: 'Large suitcases', value: (vehicle) => String(vehicle.largeSuitcases) },
-    { header: 'Small suitcases', value: (vehicle) => String(vehicle.smallSuitcases) },
+    { header: 'fields.image', image: (vehicle) => vehicle.thumbnailUrl },
+    { header: 'fields.name', value: (vehicle) => vehicle.name },
+    { header: 'fields.passengers', value: (vehicle) => String(vehicle.passengerCapacity) },
+    { header: 'fields.largeSuitcases', value: (vehicle) => String(vehicle.largeSuitcases) },
+    { header: 'fields.smallSuitcases', value: (vehicle) => String(vehicle.smallSuitcases) },
   ];
 
   selection = signal<Vehicle[]>([]);

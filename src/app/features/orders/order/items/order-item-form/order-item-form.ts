@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
@@ -10,7 +11,15 @@ import { OrderItemsService } from '../order-items.service';
 
 @Component({
   selector: 'app-order-item-form',
-  imports: [FormLayout, SearchField, NumberField, DateTimeField, TextField, TextareaField],
+  imports: [
+    TranslocoPipe,
+    FormLayout,
+    SearchField,
+    NumberField,
+    DateTimeField,
+    TextField,
+    TextareaField,
+  ],
   templateUrl: './order-item-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

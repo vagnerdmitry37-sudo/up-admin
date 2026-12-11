@@ -10,6 +10,8 @@ import {
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
 import { AppMessageService } from '@core/app-message.service';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { translateText } from '@core/interface-language/translate';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { Avatar } from '@openng/optimus-ui/avatar';
 import { startWith, switchMap } from 'rxjs';
@@ -18,7 +20,7 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024;
 
 @Component({
   selector: 'app-user-photo',
-  imports: [Avatar],
+  imports: [TranslocoPipe, Avatar],
   templateUrl: './user-photo.html',
   styleUrl: './user-photo.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,7 +59,10 @@ export class UserPhoto {
     fileInput.value = '';
     if (!file) return;
     if (file.size > MAX_FILE_BYTES) {
-      this.appMessageService.error('Photo not added', `${file.name} is larger than 10 MB.`);
+      this.appMessageService.error(
+        'images.photoNotAdded',
+        translateText('images.photoTooLarge', { name: file.name }),
+      );
       return;
     }
     this.control().setValue(file);

@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { User } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { ReferenceDataService } from '@core/reference-data.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -10,26 +12,27 @@ import { UsersService } from '../users.service';
 
 @Component({
   selector: 'app-users-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './users-page.html',
   styleUrl: './users-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersPage {
   private usersService = inject(UsersService);
+  private referenceDataService = inject(ReferenceDataService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<User>[] = [
-    { header: 'First name', value: (user) => user.firstName ?? '' },
-    { header: 'Last name', value: (user) => user.lastName ?? '' },
-    { header: 'Email', value: (user) => user.email ?? '' },
+    { header: 'fields.firstName', value: (user) => user.firstName ?? '' },
+    { header: 'fields.lastName', value: (user) => user.lastName ?? '' },
+    { header: 'fields.email', value: (user) => user.email ?? '' },
     {
-      header: 'Status',
-      value: (user) => user.status,
+      header: 'fields.status',
+      value: (user) => this.referenceDataService.userStatusLabel(user.status),
       badge: (user) => userStatusSeverity[user.status],
     },
-    { header: 'Created', value: (user) => user.createdAt },
+    { header: 'fields.created', value: (user) => user.createdAt },
   ];
 
   selection = signal<User[]>([]);

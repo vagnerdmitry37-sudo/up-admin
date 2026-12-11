@@ -1,6 +1,7 @@
 import { HttpClient, HttpContext, HttpParams, httpResource } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { API_BASE_URL } from '@core/api-base-url';
+import { TextKey } from '@core/interface-language/interface-texts';
 import { PAGE_DATA } from '@core/page-loading';
 import { FAILURE_SUMMARY } from '@core/request-error.interceptor';
 
@@ -8,7 +9,7 @@ type ParamValue = string | number | boolean;
 
 export interface ApiRequestOptions {
   params?: HttpParams | Record<string, ParamValue | readonly ParamValue[]>;
-  failureSummary?: string;
+  failureSummary?: TextKey;
   pageData?: boolean;
 }
 

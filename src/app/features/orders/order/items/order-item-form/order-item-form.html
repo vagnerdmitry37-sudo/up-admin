@@ -1,41 +1,41 @@
 <app-form-layout [form]="form()">
   <app-search-field
-    label="Product"
+    [label]="'fields.product' | transloco"
     [control]="form().controls.product"
     [search]="searchProducts"
     [optionLabel]="productLabel"
-    [messages]="{ required: 'Select a product.' }"
+    [messages]="{ required: ('validation.product' | transloco) }"
   />
 
   <app-date-time-field
-    label="Starts at"
+    [label]="'fields.startsAt' | transloco"
     [control]="form().controls.startsAt"
-    [messages]="{ required: 'Choose a date and time.' }"
+    [messages]="{ required: ('validation.dateTime' | transloco) }"
   />
 
   <app-number-field
-    label="Passengers"
+    [label]="'fields.passengers' | transloco"
     [control]="form().controls.passengers"
     [min]="minPassengers"
     [messages]="{
-      required: 'Enter the number of passengers.',
-      min: 'Enter 1 or more.',
-      max: 'Enter 100 or fewer.',
+      required: ('validation.passengers' | transloco),
+      min: ('validation.min' | transloco: { min: 1 }),
+      max: ('validation.max' | transloco: { max: 100 }),
     }"
   />
 
   <app-text-field
-    label="Pickup address"
+    [label]="'fields.pickupAddress' | transloco"
     [control]="form().controls.pickupAddress"
     [messages]="{
-      required: 'Enter a pickup address.',
-      maxlength: 'Use 300 characters or fewer.',
+      required: ('validation.pickupAddress' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 300 }),
     }"
   />
 
   <app-textarea-field
-    label="Notes"
+    [label]="'fields.notes' | transloco"
     [control]="form().controls.notes"
-    [messages]="{ maxlength: 'Use 1000 characters or fewer.' }"
+    [messages]="{ maxlength: ('validation.maxLength' | transloco: { max: 1000 }) }"
   />
 </app-form-layout>

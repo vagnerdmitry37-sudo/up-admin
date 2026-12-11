@@ -18,6 +18,7 @@ import { authInterceptor } from '@core/auth.interceptor';
 import { pageLoadingInterceptor } from '@core/page-loading';
 import { requestErrorInterceptor } from '@core/request-error.interceptor';
 import { provideBackAction } from '@core/back-action';
+import { provideInterfaceLanguage } from '@core/interface-language/provide-interface-language';
 import { NoirPreset } from '@core/noir-preset';
 import { SessionService } from '@core/session.service';
 import { DARK_THEME_CLASS, provideTheme } from '@core/theme';
@@ -38,6 +39,7 @@ export const appConfig: ApplicationConfig = {
       theme: { preset: NoirPreset, options: { darkModeSelector: `.${DARK_THEME_CLASS}` } },
     }),
     provideTheme(),
+    provideInterfaceLanguage(),
     MessageService,
     provideBackAction(),
     provideAppInitializer(() => inject(SessionService).restore()),

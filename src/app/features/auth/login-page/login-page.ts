@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { SessionService } from '@core/session.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Card } from '@openng/optimus-ui/card';
 import { InputText } from '@openng/optimus-ui/inputtext';
 import { Message } from '@openng/optimus-ui/message';
@@ -10,7 +11,7 @@ import { AppButton } from '@shared/button/button';
 
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule, AppButton, Card, InputText, Message, Password],
+  imports: [TranslocoPipe, ReactiveFormsModule, AppButton, Card, InputText, Message, Password],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

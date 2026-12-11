@@ -1,13 +1,17 @@
-<app-form-section heading="Active period">
+<app-form-section [heading]="'fields.activePeriod' | transloco">
   <app-row>
-    <app-date-time-field label="From" [withTime]="false" [control]="form().controls.activeFrom" />
     <app-date-time-field
-      label="To"
+      [label]="'fields.startDate' | transloco"
+      [withTime]="false"
+      [control]="form().controls.activeFrom"
+    />
+    <app-date-time-field
+      [label]="'fields.endDate' | transloco"
       placeholder="∞"
       [symbolPlaceholder]="true"
       [withTime]="false"
       [control]="form().controls.activeTo"
-      [messages]="{ activePeriodOrder: 'End on or after the start.' }"
+      [messages]="{ activePeriodOrder: ('validation.activePeriodOrder' | transloco) }"
     />
   </app-row>
 </app-form-section>

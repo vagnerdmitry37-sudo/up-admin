@@ -10,6 +10,7 @@ import {
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Currency } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -22,7 +23,7 @@ import { CurrenciesService } from '../currencies.service';
 
 @Component({
   selector: 'app-currencies-page',
-  imports: [DataTable, EmptyState, FormLayout, FormSection, SelectField],
+  imports: [TranslocoPipe, DataTable, EmptyState, FormLayout, FormSection, SelectField],
   templateUrl: './currencies-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -32,11 +33,11 @@ export class CurrenciesPage {
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<Currency>[] = [
-    { header: 'Code', value: (currency) => currency.code },
-    { header: 'Name', value: (currency) => currency.name },
-    { header: 'Symbol', value: (currency) => currency.symbol },
-    { header: 'Rate', value: (currency) => String(currency.rate) },
-    { header: 'Created', value: (currency) => currency.createdAt },
+    { header: 'fields.code', value: (currency) => currency.code },
+    { header: 'fields.name', value: (currency) => currency.name },
+    { header: 'fields.symbol', value: (currency) => currency.symbol },
+    { header: 'fields.rate', value: (currency) => String(currency.rate) },
+    { header: 'fields.created', value: (currency) => currency.createdAt },
   ];
 
   selection = signal<Currency[]>([]);

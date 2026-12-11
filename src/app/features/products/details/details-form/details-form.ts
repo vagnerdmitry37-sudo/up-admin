@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Currency, ProductDetails } from '@core/api/models';
+import { injectTranslate } from '@core/interface-language/translate';
 import { ReferenceDataService } from '@core/reference-data.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { SearchField } from '@shared/form-fields/search-field/search-field';
@@ -15,11 +17,12 @@ import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { DetailsFormGroup, MeetingPointOption, VehicleOption } from '../details-form-value';
 import { DetailsService } from '../details.service';
-import { pricingTypeLabel } from '../pricing-types';
+import { pricesHeading } from '../pricing-types';
 
 @Component({
   selector: 'app-details-form',
   imports: [
+    TranslocoPipe,
     NumberField,
     SearchField,
     SelectField,
@@ -43,10 +46,8 @@ export class DetailsForm {
 
   private referenceDataService = inject(ReferenceDataService);
   productTypes = this.referenceDataService.productTypes;
-  pricesHeading = computed(() => {
-    const pricingType = this.product()?.pricingType;
-    return pricingType ? `Prices · ${pricingTypeLabel(pricingType)}` : 'Prices';
-  });
+  private translate = injectTranslate();
+  pricesHeading = computed(() => this.translate(pricesHeading(this.product()?.pricingType)));
 
   meetingPointLabel = (meetingPoint: MeetingPointOption) => meetingPoint.name;
 
@@ -56,7 +57,8 @@ export class DetailsForm {
   vehicleLabel = (vehicle: VehicleOption) => vehicle.name;
   searchVehicles = this.detailsService.searchVehicles;
 
-  priceLabel = (currency: Currency) => `${currency.code}${currency.isBase ? ' (base)' : ''}`;
+  priceLabel = (currency: Currency) =>
+    currency.isBase ? `${currency.code} ${this.translate('products.baseSuffix')}` : currency.code;
 
   calculatedPrices = computed(() =>
     Object.fromEntries(

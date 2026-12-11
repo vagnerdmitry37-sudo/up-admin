@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MeetingPointDetails } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
 import { FormLayout } from '@shared/form-layout/form-layout';
@@ -16,6 +17,7 @@ import { MeetingPointService } from '../meeting-point.service';
 @Component({
   selector: 'app-meeting-point-form',
   imports: [
+    TranslocoPipe,
     FormLayout,
     FormSection,
     ImageUpload,

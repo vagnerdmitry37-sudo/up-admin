@@ -1,8 +1,8 @@
 @for (row of rows.controls; track row) {
-  <app-form-section [heading]="heading()">
+  <app-form-section [heading]="heading() ?? ('schedule.override' | transloco)">
     <app-row>
       <app-date-time-field
-        label="Dates"
+        [label]="'fields.dates' | transloco"
         [withTime]="false"
         [selectionModes]="selectionModes"
         [selectionMode]="row.controls.mode.value"
@@ -10,8 +10,8 @@
         [control]="row.controls.dates"
       />
       <app-multi-time-field
-        label="Departure times on these dates"
-        [placeholder]="hasDates(row) ? 'Doesn\'t run on these dates' : undefined"
+        [label]="'schedule.departureTimesOnDates' | transloco"
+        [placeholder]="hasDates(row) ? ('schedule.doesNotRunOnDates' | transloco) : undefined"
         [control]="row.controls.departureTimes"
       />
     </app-row>

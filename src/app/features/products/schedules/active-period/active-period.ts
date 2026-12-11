@@ -6,6 +6,7 @@ import {
   NonNullableFormBuilder,
   ValidatorFn,
 } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTimeField } from '@shared/form-fields/date-time-field/date-time-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { Row } from '@shared/row/row';
@@ -49,7 +50,7 @@ export const activePeriodGroup = (formBuilder: NonNullableFormBuilder): ActivePe
 
 @Component({
   selector: 'app-active-period',
-  imports: [DateTimeField, FormSection, Row],
+  imports: [TranslocoPipe, DateTimeField, FormSection, Row],
   templateUrl: './active-period.html',
   styles: ':host { display: contents; }',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -2,55 +2,58 @@
   <app-language-texts-section>
     <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
       <app-text-field
-        label="Name"
+        [label]="'fields.name' | transloco"
         [control]="texts.controls.name"
-        [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+        [messages]="{
+          required: ('validation.name' | transloco),
+          maxlength: ('validation.maxLength' | transloco: { max: 200 }),
+        }"
       />
 
       <app-textarea-field
-        label="Description"
+        [label]="'fields.description' | transloco"
         [control]="texts.controls.description"
-        [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+        [messages]="{ maxlength: ('validation.maxLength' | transloco: { max: 2000 }) }"
       />
     </ng-template>
   </app-language-texts-section>
 
-  <app-form-section heading="Capacity">
+  <app-form-section [heading]="'fields.capacity' | transloco">
     <app-number-field
-      label="Passengers"
+      [label]="'fields.passengers' | transloco"
       [control]="form().controls.passengerCapacity"
       [min]="minPassengers"
       [messages]="{
-        required: 'Enter how many passengers fit, without the driver.',
-        min: 'Enter 1 or more.',
-        max: 'Use 100 or fewer.',
+        required: ('validation.passengerCapacity' | transloco),
+        min: ('validation.min' | transloco: { min: 1 }),
+        max: ('validation.max' | transloco: { max: 100 }),
       }"
     />
 
     <app-number-field
-      label="Large suitcases"
+      [label]="'fields.largeSuitcases' | transloco"
       [control]="form().controls.largeSuitcases"
       [min]="0"
       [messages]="{
-        required: 'Enter 0 or more.',
-        min: 'Enter 0 or more.',
-        max: 'Use 100 or fewer.',
+        required: ('validation.min' | transloco: { min: 0 }),
+        min: ('validation.min' | transloco: { min: 0 }),
+        max: ('validation.max' | transloco: { max: 100 }),
       }"
     />
 
     <app-number-field
-      label="Small suitcases"
+      [label]="'fields.smallSuitcases' | transloco"
       [control]="form().controls.smallSuitcases"
       [min]="0"
       [messages]="{
-        required: 'Enter 0 or more.',
-        min: 'Enter 0 or more.',
-        max: 'Use 100 or fewer.',
+        required: ('validation.min' | transloco: { min: 0 }),
+        min: ('validation.min' | transloco: { min: 0 }),
+        max: ('validation.max' | transloco: { max: 100 }),
       }"
     />
   </app-form-section>
 
-  <app-form-section heading="Images">
+  <app-form-section [heading]="'fields.images' | transloco">
     <app-image-upload
       [entityId]="vehicle()?.id"
       [savedImages]="vehicle()?.images"

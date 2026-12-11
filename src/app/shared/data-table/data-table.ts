@@ -12,6 +12,8 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { TextKey } from '@core/interface-language/interface-texts';
 import { Avatar } from '@openng/optimus-ui/avatar';
 import { Badge } from '@openng/optimus-ui/badge';
 import { OpenngIcons } from '@openng/optimus-ui/api';
@@ -28,7 +30,7 @@ const SCROLLER_RESIZE_DELAY_MS = 1;
 const skeletonRows: undefined[] = Array.from({ length: SKELETON_ROW_COUNT }, () => undefined);
 
 interface TextColumn<T> {
-  header: string;
+  header: TextKey;
   value: (row: T) => string | number;
   icon?: (row: T) => string;
   badge?: (row: T) => BadgeSeverity;
@@ -37,7 +39,7 @@ interface TextColumn<T> {
 }
 
 interface ImageColumn<T> {
-  header: string;
+  header: TextKey;
   image: (row: T) => string | null;
 }
 
@@ -55,7 +57,7 @@ export interface TableRange {
 
 @Component({
   selector: 'app-data-table',
-  imports: [Avatar, Badge, NgTemplateOutlet, SkeletonModule, TableModule],
+  imports: [TranslocoPipe, Avatar, Badge, NgTemplateOutlet, SkeletonModule, TableModule],
   templateUrl: './data-table.html',
   styleUrl: './data-table.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

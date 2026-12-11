@@ -8,7 +8,7 @@
         optionLabel="label"
         optionValue="value"
         [allowEmpty]="false"
-        aria-label="Status"
+        [attr.aria-label]="'fields.status' | transloco"
       >
         <ng-template #item let-option>
           <span class="status-option">
@@ -24,7 +24,9 @@
     @if (user.hasValue()) {
       <app-button
         fluid
-        [label]="isPending() ? 'Send invitation' : 'Send password change'"
+        [label]="
+          (isPending() ? 'actions.sendInvitation' : 'actions.sendPasswordChange') | transloco
+        "
         [icon]="isPending() ? invitationIcon : passwordIcon"
         [disabled]="!canSend()"
         [loading]="sending()"

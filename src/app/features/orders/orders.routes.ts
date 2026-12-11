@@ -10,7 +10,7 @@ const routes: Routes = [
   },
   {
     path: 'editor',
-    title: 'Editor',
+    title: 'pages.editor',
     children: [
       {
         path: '',
@@ -18,7 +18,7 @@ const routes: Routes = [
       },
       {
         path: 'items',
-        title: 'Order items',
+        title: 'pages.orderItems',
         data: { upQueryParams: backToOrder },
         loadComponent: () =>
           import('./order/items/order-item-page/order-item-page').then((m) => m.OrderItemPage),

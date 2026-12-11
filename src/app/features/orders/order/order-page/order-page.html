@@ -1,11 +1,11 @@
 @if (loaded()) {
   <app-order-form [form]="form">
     @if (orderId()) {
-      <app-form-section heading="Items">
+      <app-form-section [heading]="'fields.items' | transloco">
         @if (itemRows.empty()) {
           <app-empty-state
-            heading="Nothing here yet"
-            message="Use the Create action in the menu below to add the first one."
+            [heading]="'common.nothingHere' | transloco"
+            [message]="'common.createFirst' | transloco"
           />
         } @else {
           <app-data-table

@@ -1,10 +1,10 @@
 <app-form-layout [form]="form">
   @if (profile.hasValue()) {
-    <app-form-section heading="User">
+    <app-form-section [heading]="'fields.user' | transloco">
       <app-user-form [form]="form" [photoUrl]="profile.value().photoUrl" />
 
       <app-button
-        label="Log out"
+        [label]="'actions.logOut' | transloco"
         fluid
         [icon]="logoutIcon"
         [loading]="loggingOut()"
@@ -13,29 +13,50 @@
     </app-form-section>
   }
 
-  @if (theme(); as theme) {
-    <div class="theme">
-      <span id="theme-label" class="theme-label">
-        <span [class]="themeIcon" aria-hidden="true"></span>
-        Theme
-      </span>
-      <p-selectbutton
-        [options]="themes()"
-        optionLabel="label"
-        optionValue="value"
-        [allowEmpty]="false"
-        [ngModel]="theme"
-        [ngModelOptions]="{ standalone: true }"
-        (ngModelChange)="selectTheme($event)"
-        ariaLabelledBy="theme-label"
-      >
-        <ng-template #item let-option>
-          <span class="theme-option">
-            <span [class]="iconOf(option.value)" aria-hidden="true"></span>
-            {{ option.label }}
+  @if (theme() && interfaceLanguage()) {
+    <app-form-section [heading]="'fields.preferences' | transloco">
+      <div class="settings">
+        <div class="setting">
+          <span id="theme-label" class="setting-label">
+            <span [class]="themeIcon" aria-hidden="true"></span>
+            {{ 'fields.theme' | transloco }}
           </span>
-        </ng-template>
-      </p-selectbutton>
-    </div>
+          <p-selectbutton
+            [options]="themes()"
+            optionLabel="label"
+            optionValue="value"
+            [allowEmpty]="false"
+            [ngModel]="theme()"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="selectTheme($event)"
+            ariaLabelledBy="theme-label"
+          >
+            <ng-template #item let-option>
+              <span class="theme-option">
+                <span [class]="iconOf(option.value)" aria-hidden="true"></span>
+                {{ option.label }}
+              </span>
+            </ng-template>
+          </p-selectbutton>
+        </div>
+
+        <div class="setting">
+          <span id="language-label" class="setting-label">
+            <span [class]="languageIcon" aria-hidden="true"></span>
+            {{ 'fields.language' | transloco }}
+          </span>
+          <p-selectbutton
+            [options]="interfaceLanguages()"
+            optionLabel="label"
+            optionValue="value"
+            [allowEmpty]="false"
+            [ngModel]="interfaceLanguage()"
+            [ngModelOptions]="{ standalone: true }"
+            (ngModelChange)="selectInterfaceLanguage($event)"
+            ariaLabelledBy="language-label"
+          />
+        </div>
+      </div>
+    </app-form-section>
   }
 </app-form-layout>

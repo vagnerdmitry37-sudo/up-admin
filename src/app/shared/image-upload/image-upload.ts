@@ -11,7 +11,9 @@ import {
 } from '@angular/core';
 import { AppMessageService } from '@core/app-message.service';
 import { FormControl } from '@angular/forms';
+import { translateText } from '@core/interface-language/translate';
 import { Image } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { FileUpload } from '@openng/optimus-ui/fileupload';
 import { ActionService } from '@shared/actions/action.service';
 import { AppMotion } from '@shared/motion/motion';
@@ -28,7 +30,7 @@ const MAX_FILE_BYTES = 10 * MEGABYTE;
 
 @Component({
   selector: 'app-image-upload',
-  imports: [FileUpload, AppMotion, CdkDropList, CdkDrag, CdkDragHandle],
+  imports: [TranslocoPipe, FileUpload, AppMotion, CdkDropList, CdkDrag, CdkDragHandle],
   templateUrl: './image-upload.html',
   styleUrl: './image-upload.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -78,7 +80,7 @@ export class ImageUpload {
     fileUpload?.clear();
     if (accepted.length === 0) return;
     if (this.gallery.stagedFiles().length + accepted.length > MAX_FILES) {
-      this.showUploadError(`Add up to ${MAX_FILES} images before saving.`);
+      this.showUploadError(translateText('images.tooMany', { max: MAX_FILES }));
       return;
     }
     this.gallery.stage(accepted);
@@ -107,5 +109,5 @@ export class ImageUpload {
   };
 
   private showUploadError = (detail: string) =>
-    this.appMessageService.error('Image not added', detail);
+    this.appMessageService.error('images.notAdded', detail);
 }

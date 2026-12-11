@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Editor, EditorInitEvent } from '@openng/optimus-ui/editor';
 import { EditorPassThrough } from '@openng/optimus-ui/types/editor';
 import { FormField, formFieldHost } from '../form-field';
@@ -9,7 +10,7 @@ const HEADING_FORMAT = 'header';
 
 @Component({
   selector: 'app-editor-field',
-  imports: [ReactiveFormsModule, Editor, Message],
+  imports: [TranslocoPipe, ReactiveFormsModule, Editor, Message],
   hostDirectives: [formFieldHost],
   templateUrl: './editor-field.html',
   styleUrl: './editor-field.scss',

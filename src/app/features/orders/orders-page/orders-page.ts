@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Order } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { ReferenceDataService } from '@core/reference-data.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -9,21 +11,25 @@ import { OrdersService } from '../orders.service';
 
 @Component({
   selector: 'app-orders-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './orders-page.html',
   styleUrl: './orders-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrdersPage {
   private ordersService = inject(OrdersService);
+  private referenceDataService = inject(ReferenceDataService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
   columns: TableColumn<Order>[] = [
-    { header: 'Number', value: (order) => order.number },
-    { header: 'Created', value: (order) => order.createdAt },
-    { header: 'Status', value: (order) => order.status },
-    { header: 'Total', value: (order) => order.totalPrice, align: 'end' },
+    { header: 'fields.number', value: (order) => order.number },
+    { header: 'fields.created', value: (order) => order.createdAt },
+    {
+      header: 'fields.status',
+      value: (order) => this.referenceDataService.orderStatusLabel(order.status),
+    },
+    { header: 'fields.total', value: (order) => order.totalPrice, align: 'end' },
   ];
 
   selection = signal<Order[]>([]);

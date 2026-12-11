@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Product, ProductPrice } from '@core/api/models';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { ReferenceDataService } from '@core/reference-data.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -10,13 +12,14 @@ import { productStatusSeverity } from '../product-statuses';
 
 @Component({
   selector: 'app-products-page',
-  imports: [DataTable, EmptyState],
+  imports: [TranslocoPipe, DataTable, EmptyState],
   templateUrl: './products-page.html',
   styleUrl: './products-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductsPage {
   private productsService = inject(ProductsService);
+  private referenceDataService = inject(ReferenceDataService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -24,15 +27,22 @@ export class ProductsPage {
     prices.map((price) => `${price.currencySymbol}${price.amount.toFixed(2)}`).join(' · ');
 
   columns: TableColumn<Product>[] = [
-    { header: 'Image', image: (product) => product.thumbnailUrl },
-    { header: 'Name', value: (product) => product.name },
-    { header: 'Type', value: (product) => product.type },
+    { header: 'fields.image', image: (product) => product.thumbnailUrl },
+    { header: 'fields.name', value: (product) => product.name },
     {
-      header: 'Status',
-      value: (product) => product.status,
+      header: 'fields.type',
+      value: (product) => this.referenceDataService.productTypeLabel(product.type),
+    },
+    {
+      header: 'fields.status',
+      value: (product) => this.referenceDataService.productStatusLabel(product.status),
       badge: (product) => productStatusSeverity[product.status],
     },
-    { header: 'Prices', value: (product) => this.formatPrices(product.prices), align: 'end' },
+    {
+      header: 'fields.prices',
+      value: (product) => this.formatPrices(product.prices),
+      align: 'end',
+    },
   ];
 
   selection = signal<Product[]>([]);

@@ -1,9 +1,9 @@
 <p-card class="card">
-  <h1 class="title">Log in</h1>
+  <h1 class="title">{{ 'pages.logIn' | transloco }}</h1>
 
   <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field">
-      <label for="email">Email</label>
+      <label for="email">{{ 'fields.email' | transloco }}</label>
       <input
         pInputText
         id="email"
@@ -14,12 +14,14 @@
         [invalid]="showsError('email')"
       />
       @if (showsError('email')) {
-        <p-message severity="error" size="small" variant="simple">Enter a valid email.</p-message>
+        <p-message severity="error" size="small" variant="simple">{{
+          'validation.validEmail' | transloco
+        }}</p-message>
       }
     </div>
 
     <div class="field">
-      <label for="password">Password</label>
+      <label for="password">{{ 'fields.password' | transloco }}</label>
       <p-password
         inputId="password"
         formControlName="password"
@@ -30,14 +32,22 @@
         [invalid]="showsError('password')"
       />
       @if (showsError('password')) {
-        <p-message severity="error" size="small" variant="simple">Enter your password.</p-message>
+        <p-message severity="error" size="small" variant="simple">{{
+          'validation.password' | transloco
+        }}</p-message>
       }
     </div>
 
     @if (credentialsRejected()) {
-      <p-message severity="error">Email or password is incorrect.</p-message>
+      <p-message severity="error">{{ 'messages.wrongCredentials' | transloco }}</p-message>
     }
 
-    <app-button type="submit" label="Log in" icon="pi pi-sign-in" fluid [loading]="submitting()" />
+    <app-button
+      type="submit"
+      [label]="'actions.logIn' | transloco"
+      icon="pi pi-sign-in"
+      fluid
+      [loading]="submitting()"
+    />
   </form>
 </p-card>

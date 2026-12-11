@@ -1,22 +1,28 @@
 <app-form-layout [form]="form()">
   <app-text-field
-    label="Code"
+    [label]="'fields.code' | transloco"
     [control]="form().controls.code"
     [messages]="{
-      required: 'Enter a code.',
-      pattern: 'Use two small letters, such as en.',
+      required: ('validation.code' | transloco),
+      pattern: ('validation.languageCode' | transloco),
     }"
   />
 
   <app-text-field
-    label="Name"
+    [label]="'fields.name' | transloco"
     [control]="form().controls.name"
-    [messages]="{ required: 'Enter a name.', maxlength: 'Use 100 characters or fewer.' }"
+    [messages]="{
+      required: ('validation.name' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 100 }),
+    }"
   />
 
   <app-text-field
-    label="Native name"
+    [label]="'fields.nativeName' | transloco"
     [control]="form().controls.nativeName"
-    [messages]="{ required: 'Enter the native name.', maxlength: 'Use 100 characters or fewer.' }"
+    [messages]="{
+      required: ('validation.nativeName' | transloco),
+      maxlength: ('validation.maxLength' | transloco: { max: 100 }),
+    }"
   />
 </app-form-layout>

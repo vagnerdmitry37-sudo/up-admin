@@ -4,7 +4,7 @@ import { ApiClient } from '@core/api-client';
 import { failureSummaries } from '@core/request-error';
 import { SessionService } from '@core/session.service';
 import { firstValueFrom } from 'rxjs';
-import { Theme, UpdateUserSettingsRequest, UserSettings } from './api/models';
+import { InterfaceLanguage, Theme, UpdateUserSettingsRequest, UserSettings } from './api/models';
 
 @Injectable({ providedIn: 'root' })
 export class UserSettingsService {
@@ -22,10 +22,15 @@ export class UserSettingsService {
   });
 
   private selectedTheme = signal<Theme | undefined>(undefined);
+  private selectedInterfaceLanguage = signal<InterfaceLanguage | undefined>(undefined);
 
   settings = computed(() => (this.saved.hasValue() ? this.saved.value() : undefined));
 
   theme = computed(() => this.selectedTheme() ?? this.settings()?.theme);
+
+  interfaceLanguage = computed(
+    () => this.selectedInterfaceLanguage() ?? this.settings()?.interfaceLanguage,
+  );
 
   async update(request: UpdateUserSettingsRequest): Promise<void> {
     const settings = await firstValueFrom(
@@ -44,6 +49,17 @@ export class UserSettingsService {
       await this.update({ ...settings, theme });
     } finally {
       this.selectedTheme.set(undefined);
+    }
+  }
+
+  async selectInterfaceLanguage(interfaceLanguage: InterfaceLanguage): Promise<void> {
+    const settings = this.settings();
+    if (!settings) return;
+    this.selectedInterfaceLanguage.set(interfaceLanguage);
+    try {
+      await this.update({ ...settings, interfaceLanguage });
+    } finally {
+      this.selectedInterfaceLanguage.set(undefined);
     }
   }
 }

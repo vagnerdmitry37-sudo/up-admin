@@ -1,8 +1,8 @@
 <button
   type="button"
   class="photo"
-  aria-label="Change photo"
-  title="Change photo"
+  [attr.aria-label]="'actions.changePhoto' | transloco"
+  [title]="'actions.changePhoto' | transloco"
   (click)="fileInput.click()"
 >
   <p-avatar class="avatar" shape="circle" [icon]="placeholderIcon">

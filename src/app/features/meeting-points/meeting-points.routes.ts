@@ -8,7 +8,7 @@ const routes: Routes = [
   },
   {
     path: 'editor',
-    title: 'Editor',
+    title: 'pages.editor',
     loadComponent: () =>
       import('./meeting-point/meeting-point-page/meeting-point-page').then(
         (m) => m.MeetingPointPage,

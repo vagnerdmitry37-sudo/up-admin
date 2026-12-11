@@ -7,7 +7,7 @@ const routes: Routes = [
   },
   {
     path: 'editor',
-    title: 'Editor',
+    title: 'pages.editor',
     loadComponent: () =>
       import('./currency/currency-page/currency-page').then((m) => m.CurrencyPage),
   },

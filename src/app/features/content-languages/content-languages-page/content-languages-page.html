@@ -1,18 +1,18 @@
 @if (defaultLanguageId()) {
   <app-form-layout [form]="form">
     <app-select-field
-      label="Default content language"
+      [label]="'fields.defaultContentLanguage' | transloco"
       [control]="form.controls.languageId"
       [options]="languageOptions()"
     />
   </app-form-layout>
 }
 
-<app-form-section heading="Content languages">
+<app-form-section [heading]="'pages.contentLanguages' | transloco">
   @if (rows.empty()) {
     <app-empty-state
-      heading="Nothing here yet"
-      message="Use the Create action in the menu below to add the first one."
+      [heading]="'common.nothingHere' | transloco"
+      [message]="'common.createFirst' | transloco"
     />
   } @else {
     <app-data-table

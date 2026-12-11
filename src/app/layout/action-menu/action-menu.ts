@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, linkedSignal, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  signal,
+} from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { SpeedMenu } from '@shared/speed-menu/speed-menu';
 import { ActionName, ActionService, Actions, RunAction } from '@shared/actions/action.service';
@@ -10,7 +18,7 @@ const withAlternatives = (slot: ActionSlot): ActionSlot[] => [slot, ...(slot.alt
 
 @Component({
   selector: 'app-action-menu',
-  imports: [SpeedMenu, ImmediateAction, ConfirmedAction],
+  imports: [TranslocoPipe, SpeedMenu, ImmediateAction, ConfirmedAction],
   styleUrl: './action-menu.scss',
   templateUrl: './action-menu.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -25,13 +33,13 @@ export class ActionMenu {
   slots: ActionSlot[] = [
     {
       name: 'create',
-      label: 'Create',
+      label: 'actions.create',
       icon: OpenngIcons.PLUS,
-      alternatives: [{ name: 'copy', label: 'Copy', icon: OpenngIcons.COPY }],
+      alternatives: [{ name: 'copy', label: 'actions.copy', icon: OpenngIcons.COPY }],
     },
-    { name: 'edit', label: 'Edit', icon: OpenngIcons.PENCIL },
-    { name: 'save', label: 'Save', icon: OpenngIcons.SAVE, confirmed: true },
-    { name: 'delete', label: 'Delete', icon: OpenngIcons.TRASH, confirmed: true },
+    { name: 'edit', label: 'actions.edit', icon: OpenngIcons.PENCIL },
+    { name: 'save', label: 'actions.save', icon: OpenngIcons.SAVE, confirmed: true },
+    { name: 'delete', label: 'actions.delete', icon: OpenngIcons.TRASH, confirmed: true },
   ];
 
   immediateAction = (slot: ActionSlot) => immediateActionOf(this.actions(), slot);
@@ -52,6 +60,12 @@ export class ActionMenu {
   });
 
   confirmedAction = (slot: ActionSlot) => this.confirmedActions()[slot.name];
+
+  hasActions = computed(() =>
+    this.slots
+      .flatMap(withAlternatives)
+      .some((slot) => this.confirmedAction(slot) ?? this.immediateAction(slot)),
+  );
 
   shownSlot = (slot: ActionSlot) =>
     [...(slot.alternatives ?? []), slot].find(

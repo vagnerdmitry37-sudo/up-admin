@@ -1,11 +1,11 @@
 <app-active-period [form]="form().controls.activePeriod" />
-<app-form-section heading="Departure times">
+<app-form-section [heading]="'schedule.departureTimes' | transloco">
   @for (days of dayPairs(); track $index) {
     <app-row columns="repeat(2, minmax(0, 1fr))">
       @for (day of days; track day.value) {
         <app-multi-time-field
           [label]="day.label"
-          placeholder="Doesn't run"
+          [placeholder]="'schedule.doesNotRun' | transloco"
           [control]="form().controls.weekdayDepartureTimes.controls[day.value]"
         />
       }

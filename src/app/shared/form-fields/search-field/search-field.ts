@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AutoComplete, AutoCompleteCompleteEvent } from '@openng/optimus-ui/autocomplete';
 import { Observable, Subject, catchError, of, switchMap } from 'rxjs';
 import { FieldFrame } from '../field-frame/field-frame';
@@ -8,7 +9,7 @@ import { FormField, formFieldHost } from '../form-field';
 
 @Component({
   selector: 'app-search-field',
-  imports: [ReactiveFormsModule, AutoComplete, FieldFrame],
+  imports: [TranslocoPipe, ReactiveFormsModule, AutoComplete, FieldFrame],
   hostDirectives: [formFieldHost],
   templateUrl: './search-field.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

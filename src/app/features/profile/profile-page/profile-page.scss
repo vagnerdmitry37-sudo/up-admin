@@ -1,17 +1,23 @@
-.theme {
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 3rem;
+}
+
+.setting {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 }
 
-.theme-label,
+.setting-label,
 .theme-option {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-.theme-label {
+.setting-label {
   color: var(--p-text-muted-color);
 }

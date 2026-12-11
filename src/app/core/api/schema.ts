@@ -1217,7 +1217,9 @@ export interface paths {
     };
     get: {
       parameters: {
-        query?: never;
+        query?: {
+          language?: components['schemas']['InterfaceLanguage'];
+        };
         header?: never;
         path?: never;
         cookie?: never;
@@ -1233,6 +1235,17 @@ export interface paths {
             'text/plain': components['schemas']['ReferenceDataResponse'];
             'application/json': components['schemas']['ReferenceDataResponse'];
             'text/json': components['schemas']['ReferenceDataResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
           };
         };
       };
@@ -5715,6 +5728,12 @@ export interface components {
       url: string;
       thumbnailUrl: string;
     };
+    /** @enum {unknown} */
+    InterfaceLanguage: 'English' | 'Russian' | 'Czech';
+    InterfaceLanguageOption: {
+      value: components['schemas']['InterfaceLanguage'];
+      label: string;
+    };
     JsonElement: unknown;
     LoginRequest: {
       email: string;
@@ -5942,6 +5961,7 @@ export interface components {
       daysOfWeek: components['schemas']['DayOfWeekOption'][];
       scheduleAvailabilities: components['schemas']['ScheduleAvailabilityOption'][];
       userStatuses: components['schemas']['UserStatusOption'][];
+      interfaceLanguages: components['schemas']['InterfaceLanguageOption'][];
     };
     /** @enum {unknown} */
     ScheduleAvailability: 'EveryDay' | 'Weekdays' | 'Dates';
@@ -6130,6 +6150,7 @@ export interface components {
     };
     UpdateUserSettingsRequest: {
       theme: components['schemas']['Theme'];
+      interfaceLanguage: components['schemas']['InterfaceLanguage'];
     };
     UpdateUserStatusRequest: {
       isActive: boolean;
@@ -6173,6 +6194,7 @@ export interface components {
     };
     UserSettingsResponse: {
       theme: components['schemas']['Theme'];
+      interfaceLanguage: components['schemas']['InterfaceLanguage'];
     };
     UsersPageResponse: {
       items: components['schemas']['UserResponse'][];
