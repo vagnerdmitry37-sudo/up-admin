@@ -5,6 +5,7 @@ import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
+import { userStatusSeverity } from '../user-statuses';
 import { UsersService } from '../users.service';
 
 @Component({
@@ -25,8 +26,8 @@ export class UsersPage {
     { header: 'Email', value: (user) => user.email ?? '' },
     {
       header: 'Status',
-      value: (user) => (user.isPending ? 'Pending' : 'Active'),
-      badge: (user) => (user.isPending ? 'warn' : 'success'),
+      value: (user) => user.status,
+      badge: (user) => userStatusSeverity[user.status],
     },
     { header: 'Created', value: (user) => user.createdAt },
   ];

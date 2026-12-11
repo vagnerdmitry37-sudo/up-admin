@@ -4,6 +4,7 @@ import { ApiClient } from '@core/api-client';
 import {
   CreateUserRequest,
   UpdateUserRequest,
+  UpdateUserStatusRequest,
   UserDetails,
   UsersPageResponse,
 } from '@core/api/models';
@@ -42,6 +43,15 @@ export class UsersService {
       this.apiClient.put<UserDetails>(`${this.url}/${id}`, user, {
         failureSummary: failureSummaries.save,
       }),
+    );
+
+  updateStatus = (id: string, isActive: boolean) =>
+    firstValueFrom(
+      this.apiClient.put<UserDetails>(
+        `${this.url}/${id}/status`,
+        { isActive } satisfies UpdateUserStatusRequest,
+        { failureSummary: failureSummaries.save },
+      ),
     );
 
   updatePhoto(id: string, photo: File): Promise<UserDetails> {

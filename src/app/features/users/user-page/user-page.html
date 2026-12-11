@@ -1,10 +1,22 @@
 @if (loaded()) {
   <app-form-layout [form]="form">
     @if (user.hasValue()) {
-      <span class="status">
-        <p-badge [severity]="user.value().isPending ? 'warn' : 'success'" aria-hidden="true" />
-        {{ user.value().isPending ? 'Pending' : 'Active' }}
-      </span>
+      <p-selectbutton
+        class="status"
+        [formControl]="statusControl"
+        [options]="statuses()"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        aria-label="Status"
+      >
+        <ng-template #item let-option>
+          <span class="status-option">
+            <p-badge [severity]="option.severity" aria-hidden="true" />
+            {{ option.label }}
+          </span>
+        </ng-template>
+      </p-selectbutton>
     }
 
     <app-user-form [form]="form" [photoUrl]="photoUrl()" />
@@ -12,8 +24,8 @@
     @if (user.hasValue()) {
       <app-button
         fluid
-        [label]="user.value().isPending ? 'Send invitation' : 'Send password change'"
-        [icon]="user.value().isPending ? invitationIcon : passwordIcon"
+        [label]="isPending() ? 'Send invitation' : 'Send password change'"
+        [icon]="isPending() ? invitationIcon : passwordIcon"
         [disabled]="!canSend()"
         [loading]="sending()"
         (click)="sendPasswordEmail()"
