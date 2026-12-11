@@ -1,7 +1,7 @@
-<app-entity-form [form]="form" [value]="currency()" [copyOf]="copyOf()">
+<app-form-layout [form]="form()">
   <app-text-field
     label="Code"
-    [control]="form.controls.code"
+    [control]="form().controls.code"
     [messages]="{
       required: 'Enter a code.',
       pattern: 'Use three capital letters, such as EUR.',
@@ -10,21 +10,21 @@
 
   <app-text-field
     label="Name"
-    [control]="form.controls.name"
+    [control]="form().controls.name"
     [messages]="{ required: 'Enter a name.', maxlength: 'Use 100 characters or fewer.' }"
   />
 
   <app-text-field
     label="Symbol"
-    [control]="form.controls.symbol"
+    [control]="form().controls.symbol"
     [messages]="{ required: 'Enter a symbol.', maxlength: 'Use 5 characters or fewer.' }"
   />
 
   <app-number-field
     label="Exchange rate (1 base currency =)"
-    [control]="form.controls.rate"
+    [control]="form().controls.rate"
     [fractionDigits]="0"
     [maxFractionDigits]="6"
     [messages]="{ required: 'Enter a rate.', min: 'Enter a rate above 0.' }"
   />
-</app-entity-form>
+</app-form-layout>
