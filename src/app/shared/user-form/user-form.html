@@ -1,0 +1,25 @@
+<app-row class="identity" columns="auto minmax(0, 1fr) minmax(0, 1fr)">
+  <app-user-photo [control]="form().controls.photo" [savedUrl]="photoUrl()" />
+
+  <app-text-field
+    label="First name"
+    [control]="form().controls.firstName"
+    [messages]="{ required: 'Enter a first name.', maxlength: 'Use 100 characters or fewer.' }"
+  />
+
+  <app-text-field
+    label="Last name"
+    [control]="form().controls.lastName"
+    [messages]="{ required: 'Enter a last name.', maxlength: 'Use 100 characters or fewer.' }"
+  />
+</app-row>
+
+<app-text-field
+  label="Email"
+  [control]="form().controls.email"
+  [messages]="{
+    required: 'Enter an email.',
+    email: 'Enter a valid email.',
+    maxlength: 'Use 256 characters or fewer.',
+  }"
+/>

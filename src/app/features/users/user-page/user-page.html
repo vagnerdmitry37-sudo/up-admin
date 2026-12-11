@@ -1,0 +1,23 @@
+@if (loaded()) {
+  <app-form-layout [form]="form">
+    @if (user.hasValue()) {
+      <span class="status">
+        <p-badge [severity]="user.value().isPending ? 'warn' : 'success'" aria-hidden="true" />
+        {{ user.value().isPending ? 'Pending' : 'Active' }}
+      </span>
+    }
+
+    <app-user-form [form]="form" [photoUrl]="photoUrl()" />
+
+    @if (user.hasValue()) {
+      <app-button
+        fluid
+        [label]="user.value().isPending ? 'Send invitation' : 'Send password change'"
+        [icon]="user.value().isPending ? invitationIcon : passwordIcon"
+        [disabled]="!canSend()"
+        [loading]="sending()"
+        (click)="sendPasswordEmail()"
+      />
+    }
+  </app-form-layout>
+}

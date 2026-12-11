@@ -1,14 +1,17 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TextField } from '@shared/form-fields/text-field/text-field';
-import { FormLayout } from '@shared/form-layout/form-layout';
-import { UserFormGroup } from '../user-form-value';
+import { Row } from '@shared/row/row';
+import { UserPhoto } from '@shared/user-photo/user-photo';
+import { UserFormGroup } from './user-form-value';
 
 @Component({
   selector: 'app-user-form',
-  imports: [FormLayout, TextField],
+  imports: [Row, TextField, UserPhoto],
   templateUrl: './user-form.html',
+  styleUrl: './user-form.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserForm {
+  photoUrl = input<string | null>();
   form = input.required<UserFormGroup>();
 }

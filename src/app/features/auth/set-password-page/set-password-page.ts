@@ -8,13 +8,13 @@ import { Password } from '@openng/optimus-ui/password';
 import { AppButton } from '@shared/button/button';
 
 @Component({
-  selector: 'app-accept-invitation-page',
+  selector: 'app-set-password-page',
   imports: [ReactiveFormsModule, AppButton, Card, Message, Password],
-  templateUrl: './accept-invitation-page.html',
+  templateUrl: './set-password-page.html',
   styleUrl: '../login-page/login-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AcceptInvitationPage {
+export class SetPasswordPage {
   userId = input<string>();
   token = input<string>();
 
@@ -42,7 +42,7 @@ export class AcceptInvitationPage {
     this.failure.set(null);
     try {
       const { password } = this.form.getRawValue();
-      const failure = await this.sessionService.acceptInvitation({ userId, token, password });
+      const failure = await this.sessionService.setPassword({ userId, token, password });
       this.failure.set(failure);
       if (failure) return;
       await this.router.navigateByUrl('/login', { replaceUrl: true });

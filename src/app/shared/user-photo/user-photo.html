@@ -1,0 +1,21 @@
+<button
+  type="button"
+  class="photo"
+  aria-label="Change photo"
+  title="Change photo"
+  (click)="fileInput.click()"
+>
+  <p-avatar class="avatar" shape="circle" [icon]="placeholderIcon">
+    @if (url(); as url) {
+      <img class="image" [src]="url" alt="" />
+    }
+  </p-avatar>
+</button>
+
+<input
+  #fileInput
+  type="file"
+  hidden
+  accept="image/jpeg,image/png,image/webp"
+  (change)="choose(fileInput)"
+/>

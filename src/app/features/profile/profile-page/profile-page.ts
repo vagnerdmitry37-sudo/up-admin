@@ -17,16 +17,16 @@ import { SelectButton } from '@openng/optimus-ui/selectbutton';
 import { ActionService } from '@shared/actions/action.service';
 import { AppButton } from '@shared/button/button';
 import { formDraft } from '@shared/form-draft/form-draft';
-import { TextField } from '@shared/form-fields/text-field/text-field';
 import { FormLayout } from '@shared/form-layout/form-layout';
-import { profileFormGroup, toProfileFormValue } from '../profile-form-value';
-import { ProfileService } from '../profile.service';
 import { FormSection } from '@shared/form-section/form-section';
-import { Row } from '@shared/row/row';
+import { UserForm } from '@shared/user-form/user-form';
+import { toUserFormValue, userFormGroup } from '@shared/user-form/user-form-value';
+import { ProfileService } from '../profile.service';
+import { themeIcons } from '../theme-icons';
 
 @Component({
   selector: 'app-profile-page',
-  imports: [AppButton, FormLayout, FormsModule, SelectButton, TextField, FormSection, Row],
+  imports: [AppButton, FormLayout, FormSection, FormsModule, SelectButton, UserForm],
   templateUrl: './profile-page.html',
   styleUrl: './profile-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,26 +38,31 @@ export class ProfilePage {
   private router = inject(Router);
 
   profile = this.profileService.profile();
-  form = profileFormGroup(inject(NonNullableFormBuilder));
+  form = userFormGroup(inject(NonNullableFormBuilder));
   private draft = formDraft(() => this.form);
 
   themes = inject(ReferenceDataService).themes;
   theme = this.userSettingsService.theme;
 
+  themeIcon = OpenngIcons.PALETTE;
   logoutIcon = OpenngIcons.SIGN_OUT;
   loggingOut = signal(false);
 
   constructor() {
+    this.form.controls.email.disable();
+
     effect(() => {
       if (!this.profile.hasValue()) return;
       const profile = this.profile.value();
-      untracked(() => this.draft.reset(toProfileFormValue(profile)));
+      untracked(() => this.draft.reset(toUserFormValue(profile)));
     });
 
     inject(ActionService).register(() => ({
       save: { run: this.save, visible: this.draft.canSave },
     }));
   }
+
+  iconOf = (theme: Theme) => themeIcons[theme];
 
   selectTheme = (theme: Theme) => this.userSettingsService.selectTheme(theme);
 
@@ -74,7 +79,8 @@ export class ProfilePage {
 
   private save = async () => {
     if (!this.form.valid) return;
-    const { firstName, lastName } = this.form.getRawValue();
-    this.profile.set(await this.profileService.update({ firstName, lastName }));
+    const { firstName, lastName, photo } = this.form.getRawValue();
+    const saved = await this.profileService.update({ firstName, lastName });
+    this.profile.set(photo ? await this.profileService.updatePhoto(photo) : saved);
   };
 }

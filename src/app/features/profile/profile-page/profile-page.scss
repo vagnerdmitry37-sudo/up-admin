@@ -1,10 +1,17 @@
 .theme {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.theme-label,
+.theme-option {
+  display: inline-flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
-.label {
+.theme-label {
   color: var(--p-text-muted-color);
-  font-size: 0.875rem;
 }

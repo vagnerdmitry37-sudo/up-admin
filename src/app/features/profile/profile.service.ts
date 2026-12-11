@@ -23,4 +23,14 @@ export class ProfileService {
     firstValueFrom(
       this.apiClient.put<Profile>(this.url, request, { failureSummary: failureSummaries.save }),
     );
+
+  updatePhoto(photo: File): Promise<Profile> {
+    const body = new FormData();
+    body.append('photo', photo);
+    return firstValueFrom(
+      this.apiClient.put<Profile>(`${this.url}/photo`, body, {
+        failureSummary: failureSummaries.save,
+      }),
+    );
+  }
 }

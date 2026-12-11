@@ -11,12 +11,10 @@ export const routes: Routes = [
     loadComponent: () => import('@features/auth/login-page/login-page').then((m) => m.LoginPage),
   },
   {
-    path: 'accept-invitation',
+    path: 'set-password',
     title: 'Choose a password',
     loadComponent: () =>
-      import('@features/auth/accept-invitation-page/accept-invitation-page').then(
-        (m) => m.AcceptInvitationPage,
-      ),
+      import('@features/auth/set-password-page/set-password-page').then((m) => m.SetPasswordPage),
   },
   {
     path: '',

@@ -1,11 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { User } from '@core/api/models';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
-import { InvitationLinkService } from '../invitation-link.service';
 import { UsersService } from '../users.service';
 
 @Component({
@@ -17,7 +16,6 @@ import { UsersService } from '../users.service';
 })
 export class UsersPage {
   private usersService = inject(UsersService);
-  private invitationLinkService = inject(InvitationLinkService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -37,22 +35,37 @@ export class UsersPage {
   rows = lazyRows<User>(() => this.usersService.list);
   loading = this.rows.isLoading;
 
+  private selectedIds = computed(() => this.selection().map((user) => user.id));
+  private selectedUser = computed(() =>
+    this.selection().length === 1 ? this.selection()[0] : undefined,
+  );
+  private hasSelection = computed(() => this.selection().length > 0);
+  private hasOneSelected = computed(() => this.selectedUser() !== undefined);
   private hasNoSelection = computed(() => this.selection().length === 0);
-  private pendingUser = computed(() => this.selection().find((user) => user.isPending));
-  private hasPendingSelected = computed(() => this.pendingUser() !== undefined);
 
   constructor() {
     inject(ActionService).register(() => ({
       create: { link: this.createLink, visible: this.hasNoSelection },
-      invite: { run: this.copyInvitationLink, visible: this.hasPendingSelected },
+      edit: { link: this.editLink, visible: this.hasOneSelected },
+      delete: { run: this.deleteSelected, visible: this.hasSelection },
     }));
   }
 
-  private createLink = () => this.router.createUrlTree(['editor'], { relativeTo: this.route });
+  private editorLink = (queryParams: Params) =>
+    this.router.createUrlTree(['editor'], { relativeTo: this.route, queryParams });
 
-  private copyInvitationLink = async () => {
-    const user = this.pendingUser();
-    if (!user) return;
-    await this.invitationLinkService.copy(user.id);
+  private createLink = () => this.editorLink({});
+
+  private editLink = () => {
+    const user = this.selectedUser();
+    return user ? this.editorLink({ id: user.id }) : null;
+  };
+
+  private deleteSelected = async () => {
+    const ids = this.selectedIds();
+    if (ids.length === 0) return;
+    await this.usersService.delete(ids);
+    this.selection.set([]);
+    this.rows.reload();
   };
 }

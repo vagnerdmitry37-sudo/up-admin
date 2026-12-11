@@ -1,0 +1,34 @@
+:host {
+  display: grid;
+  justify-items: start;
+}
+
+.photo {
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.photo:focus-visible {
+  outline: var(--p-focus-ring-width) var(--p-focus-ring-style) var(--p-focus-ring-color);
+  outline-offset: var(--p-focus-ring-offset);
+}
+
+.avatar {
+  --p-avatar-width: 4.5rem;
+  --p-avatar-height: 4.5rem;
+  --p-avatar-icon-size: 2rem;
+
+  position: relative;
+  overflow: hidden;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

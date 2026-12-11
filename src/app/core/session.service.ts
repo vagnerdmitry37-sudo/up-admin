@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ApiClient } from '@core/api-client';
 import { firstValueFrom } from 'rxjs';
-import { AcceptInvitationRequest, AccessToken } from './api/models';
+import { SetPasswordRequest, AccessToken } from './api/models';
 import { requestErrorDetail } from './request-error';
 
 const TOKEN_EXPIRY_MARGIN_MS = 1000;
@@ -30,9 +30,9 @@ export class SessionService {
     }
   }
 
-  async acceptInvitation(request: AcceptInvitationRequest): Promise<string | null> {
+  async setPassword(request: SetPasswordRequest): Promise<string | null> {
     try {
-      await firstValueFrom(this.api.post<void>(`${this.authUrl}/accept-invitation`, request));
+      await firstValueFrom(this.api.post<void>(`${this.authUrl}/set-password`, request));
       return null;
     } catch (error) {
       if (error instanceof HttpErrorResponse) return requestErrorDetail(error);
