@@ -77,11 +77,11 @@ export const routes: Routes = [
         loadChildren: () => import('@features/users/users.routes'),
       },
       {
-        path: 'settings',
-        title: 'Settings',
-        data: { icon: OpenngIcons.COG, menu: true },
+        path: 'profile',
+        title: 'Profile',
+        data: { icon: OpenngIcons.USER, menu: true },
         loadComponent: () =>
-          import('@features/settings/settings-page/settings-page').then((m) => m.SettingsPage),
+          import('@features/profile/profile-page/profile-page').then((m) => m.ProfilePage),
       },
       {
         path: '**',

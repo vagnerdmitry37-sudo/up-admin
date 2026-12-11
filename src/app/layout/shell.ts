@@ -1,7 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router, RouterOutlet } from '@angular/router';
-import { SessionService } from '@core/session.service';
+import { RouterOutlet } from '@angular/router';
 import { PageHeaderContentService } from '@shared/page-header-content/page-header-content';
 import { ScrollPanel } from '@openng/optimus-ui/scrollpanel';
 import { Toast } from '@openng/optimus-ui/toast';
@@ -17,14 +16,6 @@ import { ActionMenu } from './action-menu/action-menu';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Shell {
-  private router = inject(Router);
-  private sessionService = inject(SessionService);
-
   pageHeaderContent = inject(PageHeaderContentService).template;
   messageLife = 8000;
-
-  async logout(): Promise<void> {
-    await this.sessionService.logout();
-    await this.router.navigateByUrl('/login');
-  }
 }

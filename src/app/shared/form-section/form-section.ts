@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 import { Panel } from '@openng/optimus-ui/panel';
 
 @Component({
@@ -16,7 +16,9 @@ import { Panel } from '@openng/optimus-ui/panel';
   `,
   styleUrl: './form-section.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.fit-content]': 'fitContent()' },
 })
 export class FormSection {
   heading = input.required<string>();
+  fitContent = input(false, { transform: booleanAttribute });
 }

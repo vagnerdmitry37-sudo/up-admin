@@ -383,6 +383,103 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/profile': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProfileResponse'];
+            'application/json': components['schemas']['ProfileResponse'];
+            'text/json': components['schemas']['ProfileResponse'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody: {
+        content: {
+          'application/json': components['schemas']['UpdateProfileRequest'];
+          'text/json': components['schemas']['UpdateProfileRequest'];
+          'application/*+json': components['schemas']['UpdateProfileRequest'];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProfileResponse'];
+            'application/json': components['schemas']['ProfileResponse'];
+            'text/json': components['schemas']['ProfileResponse'];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/users': {
     parameters: {
       query?: never;
@@ -5431,6 +5528,11 @@ export interface components {
       value: components['schemas']['ProductType'];
       label: string;
     };
+    ProfileResponse: {
+      firstName: null | string;
+      lastName: null | string;
+      email: null | string;
+    };
     PublicProductResponse: {
       product: components['schemas']['ProductDetailsResponse'];
       planSteps: components['schemas']['PlanStepResponse'][];
@@ -5604,6 +5706,10 @@ export interface components {
     };
     UpdateProductStatusRequest: {
       status: components['schemas']['ProductStatus'];
+    };
+    UpdateProfileRequest: {
+      firstName: string;
+      lastName: string;
     };
     UpdateScheduleRequest: {
       availability: components['schemas']['ScheduleAvailability'];

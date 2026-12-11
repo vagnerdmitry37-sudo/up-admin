@@ -3,6 +3,11 @@
   min-width: 0;
 }
 
+:host(.fit-content) {
+  width: fit-content;
+  max-width: 100%;
+}
+
 p-panel {
   --p-panel-border-color: var(--p-form-field-border-color);
   --p-panel-border-radius: var(--p-form-field-border-radius);

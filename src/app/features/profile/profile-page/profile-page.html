@@ -1,0 +1,41 @@
+<app-form-layout [form]="form">
+  @if (profile.hasValue()) {
+    <app-form-section heading="Profile">
+      <app-row>
+        <app-text-field
+          label="First name"
+          [control]="form.controls.firstName"
+          [messages]="{
+            required: 'Enter a first name.',
+            maxlength: 'Use 100 characters or fewer.',
+          }"
+        />
+
+        <app-text-field
+          label="Last name"
+          [control]="form.controls.lastName"
+          [messages]="{ required: 'Enter a last name.', maxlength: 'Use 100 characters or fewer.' }"
+        />
+      </app-row>
+
+      <app-text-field label="Email" [control]="form.controls.email" />
+    </app-form-section>
+  }
+
+  @if (theme(); as theme) {
+    <app-form-section heading="Theme" fitContent>
+      <p-selectbutton
+        [options]="themes()"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        [ngModel]="theme"
+        [ngModelOptions]="{ standalone: true }"
+        (ngModelChange)="selectTheme($event)"
+        ariaLabelledBy="theme-label"
+      />
+    </app-form-section>
+  }
+
+  <app-button label="Log out" [icon]="logoutIcon" [loading]="loggingOut()" (click)="logout()" />
+</app-form-layout>
