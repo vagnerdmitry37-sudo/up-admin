@@ -2,7 +2,6 @@ import { FormControl, FormRecord, NonNullableFormBuilder, Validators } from '@an
 import { DayOfWeek, Schedule, ScheduleAvailability, UpdateScheduleRequest } from '@core/api/models';
 import { format, parseISO, startOfToday } from 'date-fns';
 import { ActivePeriodDates, activePeriodGroup } from './active-period/active-period';
-import { DURATION_VALIDATORS } from './duration/duration';
 import { OverrideValue } from './overrides/overrides';
 import { toApiTime, toTimeOfDay } from '@shared/form-fields/time-of-day';
 
@@ -20,7 +19,6 @@ export type WeekdayDepartureTimes = Record<DayOfWeek, string[] | null>;
 
 export interface ScheduleFormValue {
   availability: ScheduleAvailability | null;
-  durationMinutes: number | null;
   activePeriod: ActivePeriodDates;
   dailyDepartureTimes: string[] | null;
   weekdayDepartureTimes: WeekdayDepartureTimes;
@@ -30,7 +28,6 @@ export interface ScheduleFormValue {
 export const scheduleFormGroup = (formBuilder: NonNullableFormBuilder) =>
   formBuilder.group({
     availability: formBuilder.control<ScheduleAvailability | null>(null, Validators.required),
-    durationMinutes: formBuilder.control<number | null>(null, DURATION_VALIDATORS),
     activePeriod: activePeriodGroup(formBuilder),
     dailyDepartureTimes: formBuilder.control<string[] | null>([]),
     weekdayDepartureTimes: formBuilder.record<FormControl<string[] | null>>(
@@ -59,7 +56,6 @@ const toWeekdayDepartureTimes = (schedule: Schedule | null): WeekdayDepartureTim
 
 export const toScheduleFormValue = (schedule: Schedule | null): ScheduleFormValue => ({
   availability: schedule?.availability ?? 'Weekdays',
-  durationMinutes: schedule?.durationMinutes ?? null,
   activePeriod: schedule
     ? { activeFrom: toDate(schedule.activeFrom), activeTo: toDate(schedule.activeTo) }
     : { activeFrom: startOfToday(), activeTo: null },
@@ -90,7 +86,6 @@ export const toUpdateScheduleRequest = (
     availability: value.availability,
     activeFrom: runsOnDates ? null : toIsoDate(value.activePeriod.activeFrom),
     activeTo: runsOnDates ? null : toIsoDate(value.activePeriod.activeTo),
-    durationMinutes: value.durationMinutes,
     dailyDepartureTimes:
       value.availability === 'EveryDay' ? (value.dailyDepartureTimes ?? []).map(toApiTime) : [],
     weekdayDepartures:

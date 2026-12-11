@@ -4,7 +4,6 @@ import { ReferenceDataService } from '@core/reference-data.service';
 import { switchMap, startWith } from 'rxjs';
 import { FormLayout } from '@shared/form-layout/form-layout';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
-import { Duration } from '../duration/duration';
 import { EveryDaySchedule } from '../every-day-schedule/every-day-schedule';
 import { ScheduleFormGroup } from '../schedule-form-value';
 import { SpecificDatesSchedule } from '../specific-dates-schedule/specific-dates-schedule';
@@ -12,14 +11,7 @@ import { WeekdaysSchedule } from '../weekdays-schedule/weekdays-schedule';
 
 @Component({
   selector: 'app-schedule-form',
-  imports: [
-    Duration,
-    EveryDaySchedule,
-    FormLayout,
-    SelectField,
-    SpecificDatesSchedule,
-    WeekdaysSchedule,
-  ],
+  imports: [EveryDaySchedule, FormLayout, SelectField, SpecificDatesSchedule, WeekdaysSchedule],
   templateUrl: './schedule-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

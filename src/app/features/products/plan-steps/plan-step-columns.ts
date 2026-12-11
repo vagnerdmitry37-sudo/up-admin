@@ -3,7 +3,7 @@ import { TableColumn } from '@shared/data-table/data-table';
 import { iconClass, iconLabel } from '@shared/form-fields/icon-field/icon-options';
 
 export const planStepColumns = (defaultLanguageCode: string): TableColumn<PlanStep>[] => [
-  { header: 'Time', value: (step) => step.time ?? '' },
+  { header: 'Duration', value: (step) => step.duration ?? '' },
   {
     header: 'Icon',
     value: (step) => iconLabel(step.icon),

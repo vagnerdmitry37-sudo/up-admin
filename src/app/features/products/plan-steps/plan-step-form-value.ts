@@ -14,7 +14,6 @@ import {
 } from '@core/api/models';
 import { OpenngIcons } from '@openng/optimus-ui/api';
 import { iconName } from '@shared/form-fields/icon-field/icon-options';
-import { toTimeOfDay } from '@shared/form-fields/time-of-day';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 
 type LocalizedText = Record<string, string>;
@@ -28,8 +27,7 @@ export type PlanStepTexts = Record<string, PlanStepLanguageTexts>;
 
 export interface PlanStepFormValue {
   icon: string;
-  startTime: string | null;
-  endTime: string | null;
+  durationMinutes: number | null;
   texts: PlanStepTexts;
 }
 
@@ -59,15 +57,13 @@ const toLocalizedText = (
 
 export const toPlanStepFormValue = (step: PlanStep): PlanStepFormValue => ({
   icon: step.icon,
-  startTime: step.startTime ? toTimeOfDay(step.startTime) : null,
-  endTime: step.endTime ? toTimeOfDay(step.endTime) : null,
+  durationMinutes: step.durationMinutes,
   texts: toPlanStepTexts(step),
 });
 
 export const toCreatePlanStepRequest = (value: PlanStepFormValue): CreatePlanStepRequest => ({
   icon: value.icon,
-  startTime: value.startTime || null,
-  endTime: value.endTime || null,
+  durationMinutes: value.durationMinutes,
   title: toLocalizedText(value.texts, (texts) => texts.title),
   description: toLocalizedText(value.texts, (texts) => texts.description),
 });
@@ -79,11 +75,6 @@ export const toUpdatePlanStepRequest = (
   ...toCreatePlanStepRequest(value),
 });
 
-interface PlanTimes {
-  startTime: FormControl<string | null>;
-  endTime: FormControl<string | null>;
-}
-
 type LanguageTextsGroup = FormGroup<{
   title: FormControl<string>;
   description: FormControl<string>;
@@ -91,6 +82,8 @@ type LanguageTextsGroup = FormGroup<{
 
 const TITLE_MAX_LENGTH = 200;
 const DESCRIPTION_MAX_LENGTH = 2000;
+export const MIN_DURATION_MINUTES = 0;
+const MAX_DURATION_MINUTES = 10080;
 
 const requiresTitleInUsedLanguages =
   (defaultLanguageCode: string | undefined): ValidatorFn =>
@@ -107,18 +100,6 @@ const requiresTitleInUsedLanguages =
     return null;
   };
 
-const endTimeError = (startTime: string | null, endTime: string | null) => {
-  if (!endTime) return null;
-  if (!startTime) return { startTimeMissing: true };
-  return endTime > startTime ? null : { notAfterStartTime: true };
-};
-
-const requiresEndTimeAfterStartTime: ValidatorFn = (control) => {
-  const { startTime, endTime } = (control as FormGroup<PlanTimes>).controls;
-  endTime.setErrors(endTimeError(startTime.value, endTime.value));
-  return null;
-};
-
 const languageTextsGroup = (formBuilder: NonNullableFormBuilder): LanguageTextsGroup =>
   formBuilder.group({
     title: ['', [Validators.maxLength(TITLE_MAX_LENGTH)]],
@@ -129,19 +110,18 @@ export const planStepFormGroup = (
   formBuilder: NonNullableFormBuilder,
   languages: ContentLanguage[],
 ) =>
-  formBuilder.group(
-    {
-      icon: formBuilder.control<string>(iconName(OpenngIcons.CIRCLE), Validators.required),
-      startTime: formBuilder.control<string | null>(null),
-      endTime: formBuilder.control<string | null>(null),
-      texts: formBuilder.record<LanguageTextsGroup>(
-        Object.fromEntries(
-          languages.map((language) => [language.code, languageTextsGroup(formBuilder)]),
-        ),
-        { validators: [requiresTitleInUsedLanguages(defaultLanguageCode(languages))] },
+  formBuilder.group({
+    icon: formBuilder.control<string>(iconName(OpenngIcons.CIRCLE), Validators.required),
+    durationMinutes: formBuilder.control<number | null>(null, [
+      Validators.min(MIN_DURATION_MINUTES),
+      Validators.max(MAX_DURATION_MINUTES),
+    ]),
+    texts: formBuilder.record<LanguageTextsGroup>(
+      Object.fromEntries(
+        languages.map((language) => [language.code, languageTextsGroup(formBuilder)]),
       ),
-    },
-    { validators: [requiresEndTimeAfterStartTime] },
-  );
+      { validators: [requiresTitleInUsedLanguages(defaultLanguageCode(languages))] },
+    ),
+  });
 
 export type PlanStepFormGroup = ReturnType<typeof planStepFormGroup>;

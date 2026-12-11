@@ -4859,10 +4859,8 @@ export interface components {
     };
     CreatePlanStepRequest: {
       icon: string;
-      /** Format: time */
-      startTime: null | string;
-      /** Format: time */
-      endTime: null | string;
+      /** Format: int32 */
+      durationMinutes: null | number;
       title: {
         [key: string]: string;
       };
@@ -5076,11 +5074,9 @@ export interface components {
       /** Format: int32 */
       sortOrder: number;
       icon: string;
-      /** Format: time */
-      startTime: null | string;
-      /** Format: time */
-      endTime: null | string;
-      time: null | string;
+      /** Format: int32 */
+      durationMinutes: null | number;
+      duration: null | string;
       title: {
         [key: string]: string;
       };
@@ -5102,6 +5098,13 @@ export interface components {
       status?: null | number;
       detail?: null | string;
       instance?: null | string;
+    };
+    ProductDepartureResponse: {
+      startTime: string;
+      days: string;
+      stepTimes: {
+        [key: string]: string;
+      };
     };
     ProductDetailsResponse: {
       /** Format: uuid */
@@ -5187,6 +5190,8 @@ export interface components {
     PublicProductResponse: {
       product: components['schemas']['ProductDetailsResponse'];
       planSteps: components['schemas']['PlanStepResponse'][];
+      duration: null | string;
+      departures: components['schemas']['ProductDepartureResponse'][];
     };
     ReferenceDataResponse: {
       productTypes: components['schemas']['ProductTypeOption'][];
@@ -5226,8 +5231,6 @@ export interface components {
       activeFrom: null | string;
       /** Format: date */
       activeTo: null | string;
-      /** Format: int32 */
-      durationMinutes: null | number;
       dailyDepartureTimes: string[];
       weekdayDepartures: components['schemas']['ScheduleWeekdayDepartureResponse'][];
       overrides: components['schemas']['ScheduleOverrideResponse'][];
@@ -5318,10 +5321,8 @@ export interface components {
       /** Format: uuid */
       id: string;
       icon: string;
-      /** Format: time */
-      startTime: null | string;
-      /** Format: time */
-      endTime: null | string;
+      /** Format: int32 */
+      durationMinutes: null | number;
       title: {
         [key: string]: string;
       };
@@ -5370,8 +5371,6 @@ export interface components {
       activeFrom: null | string;
       /** Format: date */
       activeTo: null | string;
-      /** Format: int32 */
-      durationMinutes: null | number;
       dailyDepartureTimes: string[];
       weekdayDepartures: components['schemas']['ScheduleWeekdayDepartureRequest'][];
       overrides: components['schemas']['ScheduleOverrideRequest'][];
