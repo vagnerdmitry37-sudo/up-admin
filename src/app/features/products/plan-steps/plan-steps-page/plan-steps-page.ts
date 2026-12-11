@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, signal } f
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { PlanStep } from '@core/api/models';
 import { ContentLanguagesState } from '@core/content-languages-state.service';
+import { injectLocalize } from '@core/interface-language/localize';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableRowMove } from '@shared/data-table/data-table';
@@ -25,8 +26,9 @@ export class PlanStepsPage {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
+  private localize = injectLocalize();
   columns = computed(() =>
-    planStepColumns(this.contentLanguagesState.defaultLanguage()?.code ?? ''),
+    planStepColumns(this.contentLanguagesState.defaultLanguage()?.code ?? '', this.localize),
   );
 
   selection = signal<PlanStep[]>([]);

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Customer } from '@core/api/models';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { injectLocalize } from '@core/interface-language/localize';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -16,6 +17,7 @@ import { CustomersService } from '../customers.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CustomersPage {
+  private localize = injectLocalize();
   private customersService = inject(CustomersService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -24,7 +26,7 @@ export class CustomersPage {
     { header: 'fields.personName', value: (customer) => customer.name },
     { header: 'fields.email', value: (customer) => customer.email },
     { header: 'fields.phone', value: (customer) => customer.phone },
-    { header: 'fields.created', value: (customer) => customer.createdAt },
+    { header: 'fields.created', value: (customer) => this.localize.dateTime(customer.createdAt) },
   ];
 
   selection = signal<Customer[]>([]);

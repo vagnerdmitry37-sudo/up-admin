@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { Currency, ProductDetails } from '@core/api/models';
+import { injectLocalize } from '@core/interface-language/localize';
 import { injectTranslate } from '@core/interface-language/translate';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -58,13 +59,17 @@ export class DetailsForm {
   searchVehicles = this.detailsService.searchVehicles;
 
   priceLabel = (currency: Currency) =>
-    currency.isBase ? `${currency.code} ${this.translate('products.baseSuffix')}` : currency.code;
+    currency.isBase
+      ? this.translate('products.basePriceLabel', { code: currency.code })
+      : currency.code;
+
+  private localize = injectLocalize();
 
   calculatedPrices = computed(() =>
     Object.fromEntries(
       this.product()
         ?.prices.filter((price) => price.isCalculated)
-        .map((price) => [price.currencyId, price.amount.toFixed(2)]) ?? [],
+        .map((price) => [price.currencyId, this.localize.price(price.amount)]) ?? [],
     ),
   );
 }

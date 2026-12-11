@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { asapScheduler, map, observeOn, startWith, switchMap } from 'rxjs';
 import { MultiSelectField, MultiSelectOption } from '../multi-select-field/multi-select-field';
 
@@ -25,12 +26,12 @@ const isSorted = (times: string[]) =>
 
 @Component({
   selector: 'app-multi-time-field',
-  imports: [MultiSelectField],
+  imports: [MultiSelectField, TranslocoPipe],
   template: `
     <app-multi-select-field
       [label]="label()"
       [placeholder]="placeholder()"
-      filterPlaceholder="hh:mm"
+      [filterPlaceholder]="'fields.timeFormat' | transloco"
       [options]="options()"
       [control]="control()"
     />

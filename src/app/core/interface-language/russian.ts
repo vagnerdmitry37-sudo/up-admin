@@ -50,6 +50,7 @@ export const texts: InterfaceTexts = {
     order: 'Порядок',
   },
   fields: {
+    timeFormat: 'чч:мм',
     name: 'Название',
     personName: 'Имя',
     firstName: 'Имя',
@@ -113,7 +114,7 @@ export const texts: InterfaceTexts = {
   products: {
     pricesPerPerson: 'Цены · За человека',
     pricesPerGroup: 'Цены · За группу',
-    baseSuffix: '(базовая)',
+    basePriceLabel: '{{code}} (базовая)',
     noCurrencies: 'Валют пока нет',
     addCurrencyFirst: 'Сначала добавьте валюту на странице «Валюты».',
   },

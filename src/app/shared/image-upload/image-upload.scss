@@ -21,7 +21,7 @@ p-fileupload {
 .drag-handle {
   position: absolute;
   top: 0.25rem;
-  right: 0.25rem;
+  inset-inline-end: 0.25rem;
   display: flex;
   align-items: center;
   justify-content: center;

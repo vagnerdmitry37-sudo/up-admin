@@ -1,6 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { InputNumber } from '@openng/optimus-ui/inputnumber';
+import { injectLocalize } from '@core/interface-language/localize';
 import { FieldFrame } from '../field-frame/field-frame';
 import { FormField, formFieldHost } from '../form-field';
 
@@ -19,6 +27,10 @@ export class NumberField {
   maxFractionDigits = input<number>();
   placeholder = input<string>();
   suffix = input<string>();
+  localized = input(false, { transform: booleanAttribute });
+
+  private localize = injectLocalize();
+  locale = computed(() => (this.localized() ? this.localize.locale() : undefined));
 
   describedBy = computed(() =>
     [this.field.prefixId, this.suffix() && this.field.suffixId, this.field.errorId]

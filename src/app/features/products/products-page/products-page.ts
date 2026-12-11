@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Product, ProductPrice } from '@core/api/models';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { injectLocalize } from '@core/interface-language/localize';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
@@ -23,8 +24,10 @@ export class ProductsPage {
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
+  private localize = injectLocalize();
+
   formatPrices = (prices: ProductPrice[]) =>
-    prices.map((price) => `${price.currencySymbol}${price.amount.toFixed(2)}`).join(' · ');
+    prices.map((price) => this.localize.money(price.amount, price.currencyCode)).join(' · ');
 
   columns: TableColumn<Product>[] = [
     { header: 'fields.image', image: (product) => product.thumbnailUrl },

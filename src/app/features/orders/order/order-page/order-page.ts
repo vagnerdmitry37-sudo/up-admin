@@ -11,7 +11,7 @@ import {
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { OrderItem } from '@core/api/models';
-import { InterfaceLanguageService } from '@core/interface-language/interface-language.service';
+import { injectLocalize } from '@core/interface-language/localize';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableRowMove } from '@shared/data-table/data-table';
@@ -46,7 +46,7 @@ export class OrderPage {
   form = orderFormGroup(inject(NonNullableFormBuilder));
   private draft = formDraft(() => this.form);
 
-  itemColumns = orderItemColumns(inject(InterfaceLanguageService).code);
+  itemColumns = orderItemColumns(injectLocalize());
   itemSelection = signal<OrderItem[]>([]);
   itemRows = lazyRows<OrderItem>(() => {
     const orderId = this.orderId() ?? '';

@@ -50,6 +50,7 @@ export const texts: InterfaceTexts = {
     order: 'Pořadí',
   },
   fields: {
+    timeFormat: 'hh:mm',
     name: 'Název',
     personName: 'Jméno',
     firstName: 'Jméno',
@@ -113,7 +114,7 @@ export const texts: InterfaceTexts = {
   products: {
     pricesPerPerson: 'Ceny · Za osobu',
     pricesPerGroup: 'Ceny · Za skupinu',
-    baseSuffix: '(základní)',
+    basePriceLabel: '{{code}} (základní)',
     noCurrencies: 'Zatím žádné měny',
     addCurrencyFirst: 'Nejdříve přidejte měnu na stránce Měny.',
   },

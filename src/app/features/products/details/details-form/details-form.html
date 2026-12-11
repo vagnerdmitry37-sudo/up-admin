@@ -13,6 +13,7 @@
         [control]="form().controls.prices.controls[currency.id]"
         [min]="0"
         [fractionDigits]="2"
+        localized
         [placeholder]="calculatedPrices()[currency.id]"
         [messages]="{
           required: ('validation.basePrice' | transloco),

@@ -12,6 +12,7 @@ import { FormControl } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Currency } from '@core/api/models';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { injectLocalize } from '@core/interface-language/localize';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -25,6 +26,7 @@ import { CurrenciesService } from '../currencies.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CurrenciesPage {
+  private localize = injectLocalize();
   private currenciesService = inject(CurrenciesService);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
@@ -46,7 +48,7 @@ export class CurrenciesPage {
     { header: 'fields.code', value: (currency) => currency.code },
     { header: 'fields.name', value: (currency) => currency.name },
     { header: 'fields.symbol', value: (currency) => currency.symbol },
-    { header: 'fields.rate', value: (currency) => String(currency.rate) },
+    { header: 'fields.rate', value: (currency) => this.localize.number(currency.rate) },
   ];
 
   private selectedIds = computed(() => this.selection().map((currency) => currency.id));

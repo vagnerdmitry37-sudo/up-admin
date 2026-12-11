@@ -3,6 +3,7 @@
     [inputId]="field.inputId"
     [formControl]="field.control()"
     mode="decimal"
+    [locale]="locale()"
     [minFractionDigits]="fractionDigits()"
     [maxFractionDigits]="maxFractionDigits() ?? fractionDigits()"
     [placeholder]="placeholder()"

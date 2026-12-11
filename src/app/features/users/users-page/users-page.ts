@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { User } from '@core/api/models';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { injectLocalize } from '@core/interface-language/localize';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn } from '@shared/data-table/data-table';
@@ -18,6 +19,7 @@ import { UsersService } from '../users.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UsersPage {
+  private localize = injectLocalize();
   private usersService = inject(UsersService);
   private referenceDataService = inject(ReferenceDataService);
   private router = inject(Router);
@@ -32,7 +34,7 @@ export class UsersPage {
       value: (user) => this.referenceDataService.userStatusLabel(user.status),
       badge: (user) => userStatusSeverity[user.status],
     },
-    { header: 'fields.created', value: (user) => user.createdAt },
+    { header: 'fields.created', value: (user) => this.localize.dateTime(user.createdAt) },
   ];
 
   selection = signal<User[]>([]);

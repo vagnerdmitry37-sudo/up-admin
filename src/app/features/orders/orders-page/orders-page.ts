@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Order } from '@core/api/models';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { injectLocalize } from '@core/interface-language/localize';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
@@ -17,6 +18,7 @@ import { OrdersService } from '../orders.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OrdersPage {
+  private localize = injectLocalize();
   private ordersService = inject(OrdersService);
   private referenceDataService = inject(ReferenceDataService);
   private router = inject(Router);
@@ -24,7 +26,7 @@ export class OrdersPage {
 
   columns: TableColumn<Order>[] = [
     { header: 'fields.number', value: (order) => order.number },
-    { header: 'fields.created', value: (order) => order.createdAt },
+    { header: 'fields.created', value: (order) => this.localize.dateTime(order.createdAt) },
     {
       header: 'fields.status',
       value: (order) => this.referenceDataService.orderStatusLabel(order.status),

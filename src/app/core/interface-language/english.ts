@@ -50,6 +50,7 @@ export const texts = {
     order: 'Order',
   },
   fields: {
+    timeFormat: 'hh:mm',
     name: 'Name',
     personName: 'Name',
     firstName: 'First name',
@@ -113,7 +114,7 @@ export const texts = {
   products: {
     pricesPerPerson: 'Prices · Per person',
     pricesPerGroup: 'Prices · Per group',
-    baseSuffix: '(base)',
+    basePriceLabel: '{{code}} (base)',
     noCurrencies: 'No currencies yet',
     addCurrencyFirst: 'Add a currency on the Currencies page first.',
   },

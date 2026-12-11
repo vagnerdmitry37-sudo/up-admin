@@ -3,7 +3,7 @@ import { InterfaceLanguage } from '@core/api/models';
 import { TranslocoService } from '@jsverse/transloco';
 import { Optimus } from '@openng/optimus-ui/config';
 import { firstValueFrom } from 'rxjs';
-import { languageCodes, languageOf, loadTexts } from './languages';
+import { interfaceLanguages, languageOf, loadTexts } from './languages';
 
 const STORAGE_KEY = 'up-interface-language';
 
@@ -21,7 +21,7 @@ export class InterfaceLanguageService {
 
   async use(language: InterfaceLanguage): Promise<void> {
     this.requested = language;
-    const code = languageCodes[language];
+    const { code, direction } = interfaceLanguages[language];
     const [{ componentTexts }] = await Promise.all([
       loadTexts(code),
       firstValueFrom(this.translocoService.load(code)),
@@ -30,6 +30,7 @@ export class InterfaceLanguageService {
     this.optimus.setTranslation(componentTexts);
     this.translocoService.setActiveLang(code);
     this.document.documentElement.lang = code;
+    this.document.documentElement.dir = direction;
     localStorage.setItem(STORAGE_KEY, code);
   }
 
