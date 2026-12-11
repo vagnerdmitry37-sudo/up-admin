@@ -1,119 +1,35 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
+import { MeetingPointsPageResponse } from '@core/api/models';
 import { failureSummaries } from '@core/request-error';
-import {
-  CreateMeetingPointRequest,
-  Image,
-  ImageEntityType,
-  LanguagesPageResponse,
-  MeetingPoint,
-  MeetingPointDetails,
-  UpdateImageOrderRequest,
-  UpdateMeetingPointRequest,
-} from '@core/api/models';
-import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
-import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
 import { firstValueFrom } from 'rxjs';
-import {
-  MeetingPointFormValue,
-  toCreateMeetingPointRequest,
-  toUpdateMeetingPointRequest,
-} from './meeting-point-form-value';
-
-const MAX_LANGUAGES = 100;
-const IMAGE_ENTITY_TYPE: ImageEntityType = 'MeetingPoint';
 
 @Injectable({ providedIn: 'root' })
 export class MeetingPointsService {
   private apiClient = inject(ApiClient);
-  private imagesUrl = 'images';
-  private meetingPointsApi = entityApi<
-    MeetingPointDetails,
-    CreateMeetingPointRequest,
-    UpdateMeetingPointRequest,
-    MeetingPoint
-  >(this.apiClient, { url: 'meeting-points' });
+  private url = 'meeting-points';
 
-  api: EntityApi<
-    MeetingPointDetails,
-    MeetingPointFormValue,
-    EntityUpdate<MeetingPointFormValue>,
-    MeetingPoint
-  > = {
-    ...this.meetingPointsApi,
-    create: async (values) =>
-      this.withImages(
-        await this.meetingPointsApi.create(values.map(toCreateMeetingPointRequest)),
-        (_meetingPoint, index) => values[index],
-      ),
-    update: async (values) =>
-      this.withImages(
-        await this.meetingPointsApi.update(values.map(toUpdateMeetingPointRequest)),
-        (meetingPoint) => values.find((value) => value.id === meetingPoint.id),
-      ),
-  };
-
-  imageWriter: ImageWriter = {
-    upload: (meetingPointId, files) => this.uploadImages(meetingPointId, files),
-    delete: (ids) => this.deleteImages(ids),
-    reorder: (meetingPointId, imageIds) => this.updateImageOrder(meetingPointId, imageIds),
-  };
-
-  languages = () =>
-    this.apiClient.resource<LanguagesPageResponse>(() => `languages?rows=${MAX_LANGUAGES}`);
-
-  private async withImages(
-    meetingPoints: MeetingPointDetails[],
-    valueOf: (
-      meetingPoint: MeetingPointDetails,
-      index: number,
-    ) => MeetingPointFormValue | undefined,
-  ): Promise<MeetingPointDetails[]> {
-    const uploads = await Promise.allSettled(
-      meetingPoints.map((meetingPoint, index) =>
-        saveStagedImages(
-          valueOf(meetingPoint, index)?.images ?? [],
-          meetingPoint.id,
-          this.imageWriter,
-        ),
-      ),
-    );
-    return meetingPoints.map((meetingPoint, index) => {
-      const upload = uploads[index];
-      return upload?.status === 'fulfilled' && upload.value
-        ? { ...meetingPoint, images: upload.value }
-        : meetingPoint;
+  list = (first: number, rows: number) =>
+    this.apiClient.get<MeetingPointsPageResponse>(this.url, {
+      params: { first, rows },
+      failureSummary: failureSummaries.load,
+      pageData: true,
     });
-  }
 
-  private deleteImages = (ids: string[]) =>
+  delete = (ids: string[]) =>
     firstValueFrom(
-      this.apiClient.delete<void>(this.imagesUrl, {
+      this.apiClient.delete<void>(this.url, {
         params: { ids },
         failureSummary: failureSummaries.delete,
       }),
     );
 
-  private updateImageOrder = (meetingPointId: string, imageIds: string[]) =>
+  move = (id: string, targetId: string) =>
     firstValueFrom(
-      this.apiClient.put<Image[]>(`${this.imagesUrl}/order`, {
-        entityType: IMAGE_ENTITY_TYPE,
-        entityId: meetingPointId,
-        imageIds,
-      } satisfies UpdateImageOrderRequest),
+      this.apiClient.put<void>(
+        `${this.url}/order`,
+        { id, targetId },
+        { failureSummary: failureSummaries.reorder },
+      ),
     );
-
-  private uploadImages(meetingPointId: string, files: File[]): Promise<Image[]> {
-    const form = new FormData();
-    form.append('entityType', IMAGE_ENTITY_TYPE);
-    form.append('entityId', meetingPointId);
-    for (const file of files) {
-      form.append('files', file, file.name);
-    }
-    return firstValueFrom(
-      this.apiClient.post<Image[]>(this.imagesUrl, form, {
-        failureSummary: failureSummaries.save,
-      }),
-    );
-  }
 }

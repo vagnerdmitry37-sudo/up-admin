@@ -1,0 +1,11 @@
+<app-form-layout [form]="form()">
+  <app-search-field
+    label="Customer"
+    [control]="form().controls.customer"
+    [search]="searchCustomers"
+    [optionLabel]="customerLabel"
+    [messages]="{ required: 'Select a customer.' }"
+  />
+
+  <ng-content />
+</app-form-layout>

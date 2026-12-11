@@ -14,17 +14,14 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('./orders-edit-page/orders-edit-page').then((m) => m.OrdersEditPage),
+        loadComponent: () => import('./order/order-page/order-page').then((m) => m.OrderPage),
       },
       {
         path: 'items',
         title: 'Order items',
         data: { upQueryParams: backToOrder },
         loadComponent: () =>
-          import('./items/order-items-edit-page/order-items-edit-page').then(
-            (m) => m.OrderItemsEditPage,
-          ),
+          import('./order/items/order-item-page/order-item-page').then((m) => m.OrderItemPage),
       },
     ],
   },

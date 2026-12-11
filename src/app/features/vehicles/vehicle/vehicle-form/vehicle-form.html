@@ -1,0 +1,61 @@
+<app-form-layout [form]="form()">
+  <app-language-texts-section [languages]="languages()">
+    <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
+      <app-text-field
+        label="Name"
+        [control]="texts.controls.name"
+        [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+      />
+
+      <app-textarea-field
+        label="Description"
+        [control]="texts.controls.description"
+        [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+      />
+    </ng-template>
+  </app-language-texts-section>
+
+  <app-form-section heading="Capacity">
+    <app-number-field
+      label="Passengers"
+      [control]="form().controls.passengerCapacity"
+      [min]="minPassengers"
+      [messages]="{
+        required: 'Enter how many passengers fit, without the driver.',
+        min: 'Enter 1 or more.',
+        max: 'Use 100 or fewer.',
+      }"
+    />
+
+    <app-number-field
+      label="Large suitcases"
+      [control]="form().controls.largeSuitcases"
+      [min]="0"
+      [messages]="{
+        required: 'Enter 0 or more.',
+        min: 'Enter 0 or more.',
+        max: 'Use 100 or fewer.',
+      }"
+    />
+
+    <app-number-field
+      label="Small suitcases"
+      [control]="form().controls.smallSuitcases"
+      [min]="0"
+      [messages]="{
+        required: 'Enter 0 or more.',
+        min: 'Enter 0 or more.',
+        max: 'Use 100 or fewer.',
+      }"
+    />
+  </app-form-section>
+
+  <app-form-section heading="Images">
+    <app-image-upload
+      [entityId]="vehicle()?.id"
+      [savedImages]="vehicle()?.images"
+      [writer]="imageWriter"
+      [control]="form().controls.images"
+    />
+  </app-form-section>
+</app-form-layout>

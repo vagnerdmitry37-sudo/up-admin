@@ -1,0 +1,26 @@
+@if (loaded()) {
+  <app-order-form [form]="form">
+    @if (orderId()) {
+      <app-form-section heading="Items">
+        @if (itemRows.empty()) {
+          <app-empty-state
+            heading="Nothing here yet"
+            message="Use the Create action in the menu below to add the first one."
+          />
+        } @else {
+          <app-data-table
+            [rows]="itemRows.rows() ?? []"
+            [columns]="itemColumns"
+            [lazy]="true"
+            [loading]="itemsLoading()"
+            [reorderable]="true"
+            [multiple]="true"
+            (rowMoved)="moveItem($event)"
+            (lazyLoad)="itemRows.load($event)"
+            [(selection)]="itemSelection"
+          />
+        }
+      </app-form-section>
+    }
+  </app-order-form>
+}

@@ -9,7 +9,7 @@ const routes: Routes = [
     path: 'editor',
     title: 'Editor',
     loadComponent: () =>
-      import('./customers-edit-page/customers-edit-page').then((m) => m.CustomersEditPage),
+      import('./customer/customer-page/customer-page').then((m) => m.CustomerPage),
   },
 ];
 

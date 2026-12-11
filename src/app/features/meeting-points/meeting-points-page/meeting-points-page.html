@@ -1,1 +1,18 @@
-<app-entity-list [api]="meetingPointsService.api" [columns]="columns" />
+@if (rows.empty()) {
+  <app-empty-state
+    heading="Nothing here yet"
+    message="Use the Create action in the menu below to add the first one."
+  />
+} @else {
+  <app-data-table
+    [rows]="rows.rows() ?? []"
+    [columns]="columns"
+    [lazy]="true"
+    [loading]="loading()"
+    [reorderable]="true"
+    [multiple]="true"
+    (rowMoved)="move($event)"
+    (lazyLoad)="rows.load($event)"
+    [(selection)]="selection"
+  />
+}

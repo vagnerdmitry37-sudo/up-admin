@@ -1,34 +1,35 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import {
-  CreateOrderRequest,
-  CustomersPageResponse,
-  Order,
-  UpdateOrderRequest,
-} from '@core/api/models';
-import { EntityApi, EntityUpdate, entityApi } from '@core/entity-api';
-import { map } from 'rxjs';
-import { OrderFormValue, toCreateOrderRequest, toUpdateOrderRequest } from './order-form-value';
-
-const MAX_CUSTOMER_OPTIONS = 20;
+import { OrdersPageResponse } from '@core/api/models';
+import { failureSummaries } from '@core/request-error';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class OrdersService {
   private apiClient = inject(ApiClient);
-  private ordersApi = entityApi<Order, CreateOrderRequest, UpdateOrderRequest>(this.apiClient, {
-    url: 'orders',
-  });
+  private url = 'orders';
 
-  api: EntityApi<Order, OrderFormValue, EntityUpdate<OrderFormValue>> = {
-    ...this.ordersApi,
-    create: (values) => this.ordersApi.create(values.map(toCreateOrderRequest)),
-    update: (values) => this.ordersApi.update(values.map(toUpdateOrderRequest)),
-  };
+  list = (first: number, rows: number) =>
+    this.apiClient.get<OrdersPageResponse>(this.url, {
+      params: { first, rows },
+      failureSummary: failureSummaries.load,
+      pageData: true,
+    });
 
-  searchCustomers = (query: string) =>
-    this.apiClient
-      .get<CustomersPageResponse>('customers', {
-        params: { globalFilter: query, rows: MAX_CUSTOMER_OPTIONS },
-      })
-      .pipe(map((page) => page.items));
+  delete = (ids: string[]) =>
+    firstValueFrom(
+      this.apiClient.delete<void>(this.url, {
+        params: { ids },
+        failureSummary: failureSummaries.delete,
+      }),
+    );
+
+  move = (id: string, targetId: string) =>
+    firstValueFrom(
+      this.apiClient.put<void>(
+        `${this.url}/order`,
+        { id, targetId },
+        { failureSummary: failureSummaries.reorder },
+      ),
+    );
 }

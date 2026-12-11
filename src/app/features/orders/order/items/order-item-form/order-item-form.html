@@ -1,0 +1,41 @@
+<app-form-layout [form]="form()">
+  <app-search-field
+    label="Product"
+    [control]="form().controls.product"
+    [search]="searchProducts"
+    [optionLabel]="productLabel"
+    [messages]="{ required: 'Select a product.' }"
+  />
+
+  <app-date-time-field
+    label="Starts at"
+    [control]="form().controls.startsAt"
+    [messages]="{ required: 'Choose a date and time.' }"
+  />
+
+  <app-number-field
+    label="Passengers"
+    [control]="form().controls.passengers"
+    [min]="minPassengers"
+    [messages]="{
+      required: 'Enter the number of passengers.',
+      min: 'Enter 1 or more.',
+      max: 'Enter 100 or fewer.',
+    }"
+  />
+
+  <app-text-field
+    label="Pickup address"
+    [control]="form().controls.pickupAddress"
+    [messages]="{
+      required: 'Enter a pickup address.',
+      maxlength: 'Use 300 characters or fewer.',
+    }"
+  />
+
+  <app-textarea-field
+    label="Notes"
+    [control]="form().controls.notes"
+    [messages]="{ maxlength: 'Use 1000 characters or fewer.' }"
+  />
+</app-form-layout>

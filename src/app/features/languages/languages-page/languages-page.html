@@ -1,13 +1,30 @@
-@if (defaultLanguage(); as defaultLanguage) {
-  <app-entity-form [form]="form" [value]="defaultLanguage">
+@if (defaultLanguage()) {
+  <app-form-layout [form]="form">
     <app-select-field
       label="Default language"
       [control]="form.controls.languageId"
       [options]="languageOptions()"
     />
-  </app-entity-form>
+  </app-form-layout>
 }
 
 <app-form-section heading="Languages">
-  <app-entity-list [api]="listApi()" [columns]="columns" (deleted)="languages.reload()" />
+  @if (rows.empty()) {
+    <app-empty-state
+      heading="Nothing here yet"
+      message="Use the Create action in the menu below to add the first one."
+    />
+  } @else {
+    <app-data-table
+      [rows]="rows.rows() ?? []"
+      [columns]="columns"
+      [lazy]="true"
+      [loading]="loading()"
+      [reorderable]="true"
+      [multiple]="true"
+      (rowMoved)="move($event)"
+      (lazyLoad)="rows.load($event)"
+      [(selection)]="selection"
+    />
+  }
 </app-form-section>

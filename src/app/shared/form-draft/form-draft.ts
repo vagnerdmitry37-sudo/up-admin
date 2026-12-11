@@ -19,10 +19,11 @@ export const formDraft = <F extends FormGroup>(form: () => F | undefined) => {
       ),
     ),
   );
-  const canSave = computed(() => {
+  const hasChanges = computed(() => {
     const state = formState();
-    return state !== undefined && state.valid && !ObjectUtils.equals(state.value, savedValue());
+    return state !== undefined && !ObjectUtils.equals(state.value, savedValue());
   });
+  const canSave = computed(() => hasChanges() && Boolean(formState()?.valid));
   const reset = (value: Parameters<F['reset']>[0]) => {
     const control = untracked(currentForm);
     if (control) {
@@ -30,5 +31,5 @@ export const formDraft = <F extends FormGroup>(form: () => F | undefined) => {
       savedValue.set(control.getRawValue());
     }
   };
-  return { canSave, reset };
+  return { hasChanges, canSave, reset };
 };

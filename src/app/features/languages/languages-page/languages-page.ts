@@ -1,26 +1,35 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Language } from '@core/api/models';
-import { TableColumn } from '@shared/data-table/data-table';
-import { EntityDrafts } from '@shared/entity/entity-drafts/entity-drafts';
-import { EntityForm } from '@shared/entity/entity-form/entity-form';
-import { EntityList } from '@shared/entity/entity-list/entity-list';
-import { loadedListApi } from '@shared/entity/loaded-list-api';
-import { FormSection } from '@shared/form-section/form-section';
+import { ActionService } from '@shared/actions/action.service';
+import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
+import { lazyRows } from '@shared/data-table/lazy-rows';
+import { EmptyState } from '@shared/empty-state/empty-state';
+import { formDraft } from '@shared/form-draft/form-draft';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
+import { FormLayout } from '@shared/form-layout/form-layout';
+import { FormSection } from '@shared/form-section/form-section';
 import { LanguagesService } from '../languages.service';
-import { registerLanguagesPageActions } from './languages-page-actions';
 
 @Component({
   selector: 'app-languages-page',
-  imports: [EntityForm, EntityList, FormSection, SelectField],
-  providers: [EntityDrafts],
+  imports: [DataTable, EmptyState, FormLayout, FormSection, SelectField],
   templateUrl: './languages-page.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguagesPage {
-  languagesService = inject(LanguagesService);
-  private formBuilder = inject(NonNullableFormBuilder);
+  private languagesService = inject(LanguagesService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   columns: TableColumn<Language>[] = [
     { header: 'Code', value: (language) => language.code },
@@ -29,8 +38,11 @@ export class LanguagesPage {
     { header: 'Created', value: (language) => language.createdAt },
   ];
 
+  selection = signal<Language[]>([]);
+  rows = lazyRows<Language>(() => this.languagesService.list);
+  loading = this.rows.isLoading;
+
   languages = this.languagesService.languages();
-  listApi = loadedListApi(this.languages, this.languagesService.api);
   private items = computed(() => (this.languages.hasValue() ? this.languages.value().items : []));
   languageOptions = computed(() =>
     this.items().map((language) => ({
@@ -38,18 +50,61 @@ export class LanguagesPage {
       value: language.id,
     })),
   );
-  defaultLanguage = computed(() => {
-    const defaultLanguage = this.items().find((language) => language.isDefault);
-    return defaultLanguage ? { languageId: defaultLanguage.id } : undefined;
-  });
-  form = this.formBuilder.group({ languageId: [''] });
+  defaultLanguage = computed(() => this.items().find((language) => language.isDefault));
+  form = inject(NonNullableFormBuilder).group({ languageId: [''] });
+  private draft = formDraft(() => this.form);
+
+  private selectedIds = computed(() => this.selection().map((language) => language.id));
+  private selectedId = computed(() =>
+    this.selectedIds().length === 1 ? this.selectedIds()[0] : undefined,
+  );
+  private hasSelection = computed(() => this.selectedIds().length > 0);
+  private hasOneSelected = computed(() => this.selectedId() !== undefined);
+  private hasNoSelection = computed(() => this.selectedIds().length === 0);
 
   constructor() {
-    registerLanguagesPageActions({
-      saveDefaultLanguage: async () => {
-        await this.languagesService.updateDefaultLanguage(this.form.getRawValue());
-        this.languages.reload();
-      },
+    effect(() => {
+      const defaultLanguage = this.defaultLanguage();
+      if (!defaultLanguage) return;
+      untracked(() => this.draft.reset({ languageId: defaultLanguage.id }));
     });
+
+    inject(ActionService).register(() => ({
+      create: { link: this.createLink, visible: this.hasNoSelection },
+      edit: { link: this.editLink, visible: this.hasOneSelected },
+      delete: { run: this.deleteSelected, visible: this.hasSelection },
+      save: { run: this.saveDefaultLanguage, visible: this.draft.canSave },
+    }));
   }
+
+  move = ({ row, target }: TableRowMove<Language>) =>
+    this.languagesService.move(row.id, target.id).catch(() => this.rows.reload());
+
+  private editorLink = (queryParams: Params) =>
+    this.router.createUrlTree(['editor'], { relativeTo: this.route, queryParams });
+
+  private createLink = () => this.editorLink({});
+
+  private editLink = () => {
+    const id = this.selectedId();
+    return id ? this.editorLink({ id }) : null;
+  };
+
+  private reload = () => {
+    this.rows.reload();
+    this.languages.reload();
+  };
+
+  private deleteSelected = async () => {
+    const ids = this.selectedIds();
+    if (ids.length === 0) return;
+    await this.languagesService.delete(ids);
+    this.selection.set([]);
+    this.reload();
+  };
+
+  private saveDefaultLanguage = async () => {
+    await this.languagesService.updateDefaultLanguage(this.form.getRawValue());
+    this.reload();
+  };
 }

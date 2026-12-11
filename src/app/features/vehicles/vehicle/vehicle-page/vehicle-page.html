@@ -1,0 +1,9 @@
+@if (loaded()) {
+  @if (form(); as form) {
+    <app-vehicle-form
+      [form]="form"
+      [vehicle]="vehicle.value()"
+      [languages]="languages.value()?.items"
+    />
+  }
+}

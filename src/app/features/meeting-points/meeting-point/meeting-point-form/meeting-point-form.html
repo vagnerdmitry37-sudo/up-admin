@@ -1,0 +1,48 @@
+<app-form-layout [form]="form()">
+  <app-language-texts-section [languages]="languages()">
+    <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
+      <app-text-field
+        label="Name"
+        [control]="texts.controls.name"
+        [messages]="{ required: 'Enter a name.', maxlength: 'Use 200 characters or fewer.' }"
+      />
+
+      <app-textarea-field
+        label="Description"
+        [control]="texts.controls.description"
+        [messages]="{ maxlength: 'Use 2000 characters or fewer.' }"
+      />
+    </ng-template>
+  </app-language-texts-section>
+
+  <app-form-section heading="Map">
+    <app-text-field
+      label="Map link"
+      [control]="form().controls.mapUrl"
+      [messages]="{
+        required: 'Paste the Google Maps link.',
+        pattern: 'Paste a link that starts with https://.',
+        maxlength: 'Use 2000 characters or fewer.',
+      }"
+    />
+
+    @if (mapPreviewUrl(); as mapPreviewUrl) {
+      <iframe
+        class="map-preview"
+        title="Map preview"
+        [src]="mapPreviewUrl"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    }
+  </app-form-section>
+
+  <app-form-section heading="Images">
+    <app-image-upload
+      [entityId]="meetingPoint()?.id"
+      [savedImages]="meetingPoint()?.images"
+      [writer]="imageWriter"
+      [control]="form().controls.images"
+    />
+  </app-form-section>
+</app-form-layout>

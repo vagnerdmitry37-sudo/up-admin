@@ -1,0 +1,22 @@
+<app-form-layout [form]="form()">
+  <app-text-field
+    label="Code"
+    [control]="form().controls.code"
+    [messages]="{
+      required: 'Enter a code.',
+      pattern: 'Use two small letters, such as en.',
+    }"
+  />
+
+  <app-text-field
+    label="Name"
+    [control]="form().controls.name"
+    [messages]="{ required: 'Enter a name.', maxlength: 'Use 100 characters or fewer.' }"
+  />
+
+  <app-text-field
+    label="Native name"
+    [control]="form().controls.nativeName"
+    [messages]="{ required: 'Enter the native name.', maxlength: 'Use 100 characters or fewer.' }"
+  />
+</app-form-layout>
