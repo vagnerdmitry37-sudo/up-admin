@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ActionService } from '@shared/actions/action.service';
 import { formDraft } from '@shared/form-draft/form-draft';
 import { VehicleForm } from '../vehicle-form/vehicle-form';
@@ -30,11 +31,11 @@ export class VehiclePage {
   private route = inject(ActivatedRoute);
 
   vehicle = this.vehicleService.vehicle(this.id);
-  languages = this.vehicleService.languages();
+  private languages = inject(ContentLanguagesState).languages;
   loaded = computed(() => !this.id() || this.vehicle.hasValue());
 
   form = computed(() => {
-    const languages = this.languages.value()?.items;
+    const languages = this.languages();
     return languages ? vehicleFormGroup(this.formBuilder, languages) : undefined;
   });
   private draft = formDraft(this.form);

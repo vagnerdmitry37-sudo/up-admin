@@ -2,13 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { failureSummaries } from '@core/request-error';
-import {
-  Image,
-  ImageEntityType,
-  ContentLanguagesPageResponse,
-  VehicleDetails,
-  UpdateImageOrderRequest,
-} from '@core/api/models';
+import { Image, ImageEntityType, VehicleDetails, UpdateImageOrderRequest } from '@core/api/models';
 import { ImageWriter, saveStagedImages } from '@shared/image-upload/image-writer';
 import { firstValueFrom, map } from 'rxjs';
 import {
@@ -17,7 +11,6 @@ import {
   toUpdateVehicleRequest,
 } from './vehicle-form-value';
 
-const MAX_LANGUAGES = 100;
 const IMAGE_ENTITY_TYPE: ImageEntityType = 'Vehicle';
 
 @Injectable({ providedIn: 'root' })
@@ -62,15 +55,6 @@ export class VehicleService {
     delete: (ids) => this.deleteImages(ids),
     reorder: (vehicleId, imageIds) => this.updateImageOrder(vehicleId, imageIds),
   };
-
-  languages = () =>
-    this.apiClient.resource<ContentLanguagesPageResponse>(
-      () => `content-languages?rows=${MAX_LANGUAGES}`,
-      {
-        failureSummary: failureSummaries.load,
-        pageData: true,
-      },
-    );
 
   private withImages = async (
     vehicle: VehicleDetails | undefined,

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { Currency, ContentLanguage, ProductDetails } from '@core/api/models';
+import { Currency, ProductDetails } from '@core/api/models';
 import { ReferenceDataService } from '@core/reference-data.service';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
@@ -40,7 +40,6 @@ export class DetailsForm {
   form = input.required<DetailsFormGroup>();
   product = input<ProductDetails>();
   currencies = input<Currency[]>();
-  languages = input<ContentLanguage[]>();
 
   private referenceDataService = inject(ReferenceDataService);
   productTypes = this.referenceDataService.productTypes;

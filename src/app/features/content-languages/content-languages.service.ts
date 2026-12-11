@@ -1,5 +1,4 @@
 import { Injectable, inject } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 import { ApiClient } from '@core/api-client';
 import { failureSummaries } from '@core/request-error';
 import {
@@ -8,8 +7,6 @@ import {
   UpdateDefaultContentLanguageRequest,
 } from '@core/api/models';
 import { firstValueFrom } from 'rxjs';
-
-const MAX_LANGUAGES = 100;
 
 @Injectable({ providedIn: 'root' })
 export class ContentLanguagesService {
@@ -22,8 +19,6 @@ export class ContentLanguagesService {
       failureSummary: failureSummaries.load,
       pageData: true,
     });
-
-  languages = () => rxResource({ stream: () => this.list(0, MAX_LANGUAGES) });
 
   delete = (ids: string[]) =>
     firstValueFrom(

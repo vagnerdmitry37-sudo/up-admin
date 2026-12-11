@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ActionService } from '@shared/actions/action.service';
 import { formDraft } from '@shared/form-draft/form-draft';
 import { MeetingPointForm } from '../meeting-point-form/meeting-point-form';
@@ -30,11 +31,11 @@ export class MeetingPointPage {
   private route = inject(ActivatedRoute);
 
   meetingPoint = this.meetingPointService.meetingPoint(this.id);
-  languages = this.meetingPointService.languages();
+  private languages = inject(ContentLanguagesState).languages;
   loaded = computed(() => !this.id() || this.meetingPoint.hasValue());
 
   form = computed(() => {
-    const languages = this.languages.value()?.items;
+    const languages = this.languages();
     return languages ? meetingPointFormGroup(this.formBuilder, languages) : undefined;
   });
   private draft = formDraft(this.form);

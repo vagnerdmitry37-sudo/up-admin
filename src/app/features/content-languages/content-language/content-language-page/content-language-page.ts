@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ActionService } from '@shared/actions/action.service';
 import { formDraft } from '@shared/form-draft/form-draft';
 import { ContentLanguageForm } from '../content-language-form/content-language-form';
@@ -28,6 +29,7 @@ export class ContentLanguagePage {
   id = input<string>();
 
   private contentLanguageService = inject(ContentLanguageService);
+  private contentLanguagesState = inject(ContentLanguagesState);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -60,6 +62,7 @@ export class ContentLanguagePage {
       ? await this.contentLanguageService.update({ ...value, id })
       : await this.contentLanguageService.create(value);
     if (!saved) return;
+    this.contentLanguagesState.refresh();
     this.language.set(saved);
     await this.router.navigate([], {
       relativeTo: this.route,

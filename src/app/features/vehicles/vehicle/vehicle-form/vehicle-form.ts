@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { ContentLanguage, VehicleDetails } from '@core/api/models';
+import { VehicleDetails } from '@core/api/models';
 import { NumberField } from '@shared/form-fields/number-field/number-field';
 import { TextField } from '@shared/form-fields/text-field/text-field';
 import { TextareaField } from '@shared/form-fields/textarea-field/textarea-field';
@@ -29,7 +29,6 @@ import { VehicleService } from '../vehicle.service';
 export class VehicleForm {
   form = input.required<VehicleFormGroup>();
   vehicle = input<VehicleDetails>();
-  languages = input<ContentLanguage[]>();
 
   minPassengers = MIN_PASSENGERS;
   imageWriter = inject(VehicleService).imageWriter;

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { ContentLanguage, PlanStep } from '@core/api/models';
+import { PlanStep } from '@core/api/models';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
-import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
 import { planStepColumns } from '../plan-step-columns';
 import { PlanStepsService } from '../plan-steps.service';
 
@@ -18,13 +18,15 @@ import { PlanStepsService } from '../plan-steps.service';
 })
 export class PlanStepsPage {
   id = input('');
-  page = input<{ languages: ContentLanguage[] }>();
 
   private planStepsService = inject(PlanStepsService);
+  private contentLanguagesState = inject(ContentLanguagesState);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
-  columns = computed(() => planStepColumns(defaultLanguageCode(this.page()?.languages ?? [])));
+  columns = computed(() =>
+    planStepColumns(this.contentLanguagesState.defaultLanguage()?.code ?? ''),
+  );
 
   selection = signal<PlanStep[]>([]);
   rows = lazyRows<PlanStep>(() => {

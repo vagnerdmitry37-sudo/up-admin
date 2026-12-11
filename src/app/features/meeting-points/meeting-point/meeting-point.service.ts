@@ -5,7 +5,6 @@ import { failureSummaries } from '@core/request-error';
 import {
   Image,
   ImageEntityType,
-  ContentLanguagesPageResponse,
   MeetingPointDetails,
   UpdateImageOrderRequest,
 } from '@core/api/models';
@@ -17,7 +16,6 @@ import {
   toUpdateMeetingPointRequest,
 } from './meeting-point-form-value';
 
-const MAX_LANGUAGES = 100;
 const IMAGE_ENTITY_TYPE: ImageEntityType = 'MeetingPoint';
 
 @Injectable({ providedIn: 'root' })
@@ -62,15 +60,6 @@ export class MeetingPointService {
     delete: (ids) => this.deleteImages(ids),
     reorder: (meetingPointId, imageIds) => this.updateImageOrder(meetingPointId, imageIds),
   };
-
-  languages = () =>
-    this.apiClient.resource<ContentLanguagesPageResponse>(
-      () => `content-languages?rows=${MAX_LANGUAGES}`,
-      {
-        failureSummary: failureSummaries.load,
-        pageData: true,
-      },
-    );
 
   private withImages = async (
     meetingPoint: MeetingPointDetails | undefined,

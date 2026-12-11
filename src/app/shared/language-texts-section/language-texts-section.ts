@@ -1,15 +1,8 @@
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  contentChild,
-  inject,
-  input,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, inject } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
-import { ContentLanguage } from '@core/api/models';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { SelectField } from '@shared/form-fields/select-field/select-field';
 import { FormSection } from '@shared/form-section/form-section';
 import { startWith, switchMap } from 'rxjs';
@@ -23,7 +16,7 @@ import { LanguageTexts } from './language-texts';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageTextsSection {
-  languages = input<ContentLanguage[]>();
+  private languages = inject(ContentLanguagesState).languages;
 
   private formBuilder = inject(NonNullableFormBuilder);
   private languageTexts = contentChild.required(LanguageTexts);

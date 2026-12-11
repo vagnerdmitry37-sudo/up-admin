@@ -1,9 +1,5 @@
 @if (loaded()) {
   @if (form(); as form) {
-    <app-meeting-point-form
-      [form]="form"
-      [meetingPoint]="meetingPoint.value()"
-      [languages]="languages.value()?.items"
-    />
+    <app-meeting-point-form [form]="form" [meetingPoint]="meetingPoint.value()" />
   }
 }

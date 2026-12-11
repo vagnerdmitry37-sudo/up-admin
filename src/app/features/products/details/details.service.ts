@@ -4,7 +4,6 @@ import { failureSummaries } from '@core/request-error';
 import {
   CurrenciesPageResponse,
   Image,
-  ContentLanguagesPageResponse,
   MeetingPointsPageResponse,
   ProductDetails,
   UpdateImageOrderRequest,
@@ -22,7 +21,6 @@ import {
 } from './details-form-value';
 
 const MAX_CURRENCIES = 200;
-const MAX_LANGUAGES = 100;
 const MAX_MEETING_POINT_OPTIONS = 20;
 const MAX_VEHICLE_OPTIONS = 20;
 
@@ -84,13 +82,6 @@ export class DetailsService {
         params: { globalFilter: query, rows: MAX_VEHICLE_OPTIONS },
       })
       .pipe(map((page) => page.items.map(({ id, name }) => ({ id, name }))));
-
-  languageList = () =>
-    this.apiClient.get<ContentLanguagesPageResponse>('content-languages', {
-      params: { rows: MAX_LANGUAGES },
-      failureSummary: failureSummaries.load,
-      pageData: true,
-    });
 
   private withImages = async (
     product: ProductDetails | undefined,

@@ -10,6 +10,7 @@ import {
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ContentLanguage } from '@core/api/models';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableColumn, TableRowMove } from '@shared/data-table/data-table';
 import { lazyRows } from '@shared/data-table/lazy-rows';
@@ -28,6 +29,7 @@ import { ContentLanguagesService } from '../content-languages.service';
 })
 export class ContentLanguagesPage {
   private contentLanguagesService = inject(ContentLanguagesService);
+  private contentLanguagesState = inject(ContentLanguagesState);
   private router = inject(Router);
   private route = inject(ActivatedRoute);
 
@@ -42,15 +44,13 @@ export class ContentLanguagesPage {
   rows = lazyRows<ContentLanguage>(() => this.contentLanguagesService.list);
   loading = this.rows.isLoading;
 
-  languages = this.contentLanguagesService.languages();
-  private items = computed(() => (this.languages.hasValue() ? this.languages.value().items : []));
   languageOptions = computed(() =>
-    this.items().map((language) => ({
+    (this.contentLanguagesState.languages() ?? []).map((language) => ({
       label: `${language.code} · ${language.name}`,
       value: language.id,
     })),
   );
-  defaultLanguage = computed(() => this.items().find((language) => language.isDefault));
+  defaultLanguageId = computed(() => this.contentLanguagesState.defaultLanguage()?.id);
   form = inject(NonNullableFormBuilder).group({ languageId: [''] });
   private draft = formDraft(() => this.form);
 
@@ -64,9 +64,9 @@ export class ContentLanguagesPage {
 
   constructor() {
     effect(() => {
-      const defaultLanguage = this.defaultLanguage();
-      if (!defaultLanguage) return;
-      untracked(() => this.draft.reset({ languageId: defaultLanguage.id }));
+      const languageId = this.defaultLanguageId();
+      if (!languageId) return;
+      untracked(() => this.draft.reset({ languageId }));
     });
 
     inject(ActionService).register(() => ({
@@ -78,7 +78,10 @@ export class ContentLanguagesPage {
   }
 
   move = ({ row, target }: TableRowMove<ContentLanguage>) =>
-    this.contentLanguagesService.move(row.id, target.id).catch(() => this.rows.reload());
+    this.contentLanguagesService
+      .move(row.id, target.id)
+      .then(() => this.contentLanguagesState.refresh())
+      .catch(() => this.rows.reload());
 
   private editorLink = (queryParams: Params) =>
     this.router.createUrlTree(['editor'], { relativeTo: this.route, queryParams });
@@ -92,7 +95,7 @@ export class ContentLanguagesPage {
 
   private reload = () => {
     this.rows.reload();
-    this.languages.reload();
+    this.contentLanguagesState.refresh();
   };
 
   private deleteSelected = async () => {
@@ -100,6 +103,7 @@ export class ContentLanguagesPage {
     if (ids.length === 0) return;
     await this.contentLanguagesService.delete(ids);
     this.selection.set([]);
+    this.draft.reset({ languageId: this.defaultLanguageId() });
     this.reload();
   };
 

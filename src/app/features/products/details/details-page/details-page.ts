@@ -10,6 +10,7 @@ import {
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductDetails } from '@core/api/models';
+import { ContentLanguagesState } from '@core/content-languages-state.service';
 import { ActionService } from '@shared/actions/action.service';
 import { formDraft } from '@shared/form-draft/form-draft';
 import { defaultLanguageCode } from '@shared/language-texts-section/language-options';
@@ -42,7 +43,7 @@ export class DetailsPage {
   private route = inject(ActivatedRoute);
 
   currencies = this.detailsService.currencies();
-  languages = computed(() => this.page()?.languages);
+  private languages = inject(ContentLanguagesState).languages;
   details = computed((): LoadedDetails | undefined => {
     const page = this.page();
     if (!page || (this.id() && !page.product)) return;

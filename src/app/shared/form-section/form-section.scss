@@ -4,8 +4,8 @@
 }
 
 p-panel {
-  --p-panel-border-color: var(--p-inputtext-border-color);
-  --p-panel-border-radius: var(--p-inputtext-border-radius);
+  --p-panel-border-color: var(--p-form-field-border-color);
+  --p-panel-border-radius: var(--p-form-field-border-radius);
   --p-panel-header-padding: var(--p-iftalabel-top) var(--p-iftalabel-position-x) 0;
   --p-panel-content-padding: 0.75rem var(--p-iftalabel-position-x) 0;
 }
