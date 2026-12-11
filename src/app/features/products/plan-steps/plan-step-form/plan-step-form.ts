@@ -7,6 +7,7 @@ import { FormLayout } from '@shared/form-layout/form-layout';
 import { LanguageTexts } from '@shared/language-texts-section/language-texts';
 import { LanguageTextsSection } from '@shared/language-texts-section/language-texts-section';
 import { MIN_DURATION_MINUTES, PlanStepFormGroup } from '../plan-step-form-value';
+import { Row } from '@shared/row/row';
 
 @Component({
   selector: 'app-plan-step-form',
@@ -18,7 +19,8 @@ import { MIN_DURATION_MINUTES, PlanStepFormGroup } from '../plan-step-form-value
     TextField,
     TextareaField,
     NumberField,
-  ],
+    Row
+],
   templateUrl: './plan-step-form.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

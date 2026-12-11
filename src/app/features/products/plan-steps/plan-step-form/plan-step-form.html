@@ -1,5 +1,15 @@
 <app-form-layout [form]="form()">
-  <app-icon-field [control]="form().controls.icon" />
+  <app-row>
+    <app-number-field
+      label="Duration"
+      suffix="min"
+      [control]="form().controls.durationMinutes"
+      [min]="minDurationMinutes"
+      [messages]="{ min: 'Enter 0 or more.', max: 'Use 10080 (7 days) or fewer.' }"
+    />
+
+    <app-icon-field [control]="form().controls.icon" />
+  </app-row>
 
   <app-language-texts-section>
     <ng-template [appLanguageTexts]="form().controls.texts" let-texts>
@@ -16,12 +26,4 @@
       />
     </ng-template>
   </app-language-texts-section>
-
-  <app-number-field
-    label="Duration"
-    suffix="min"
-    [control]="form().controls.durationMinutes"
-    [min]="minDurationMinutes"
-    [messages]="{ min: 'Enter 0 or more.', max: 'Use 10080 (7 days) or fewer.' }"
-  />
 </app-form-layout>
