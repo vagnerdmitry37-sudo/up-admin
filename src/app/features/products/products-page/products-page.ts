@@ -26,8 +26,10 @@ export class ProductsPage {
 
   private localize = injectLocalize();
 
-  formatPrices = (prices: ProductPrice[]) =>
-    prices.map((price) => this.localize.money(price.amount, price.currencyCode)).join(' · ');
+  formatBasePrice = (prices: ProductPrice[]) => {
+    const basePrice = prices.find((price) => price.isBase);
+    return basePrice ? this.localize.money(basePrice.amount, basePrice.currencyCode) : '';
+  };
 
   columns: TableColumn<Product>[] = [
     { header: 'fields.image', image: (product) => product.thumbnailUrl },
@@ -42,8 +44,8 @@ export class ProductsPage {
       badge: (product) => productStatusSeverity[product.status],
     },
     {
-      header: 'fields.prices',
-      value: (product) => this.formatPrices(product.prices),
+      header: 'fields.basePrice',
+      value: (product) => this.formatBasePrice(product.prices),
       align: 'end',
     },
   ];

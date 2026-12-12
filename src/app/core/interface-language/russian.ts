@@ -101,6 +101,7 @@ export const texts: InterfaceTexts = {
     pickupAddress: 'Адрес посадки',
     notes: 'Заметки',
     prices: 'Цены',
+    basePrice: 'Базовая цена',
     duration: 'Длительность',
     icon: 'Иконка',
     availability: 'Доступность',

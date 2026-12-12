@@ -1933,6 +1933,81 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/products/{productId}/schedule/departures': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: {
+          From?: string;
+          To?: string;
+        };
+        header?: never;
+        path: {
+          productId: string;
+        };
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ScheduledDepartureResponse'][];
+            'application/json': components['schemas']['ScheduledDepartureResponse'][];
+            'text/json': components['schemas']['ScheduledDepartureResponse'][];
+          };
+        };
+        /** @description Bad Request */
+        400: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ValidationProblemDetails'];
+            'application/json': components['schemas']['ValidationProblemDetails'];
+            'text/json': components['schemas']['ValidationProblemDetails'];
+          };
+        };
+        /** @description Unauthorized */
+        401: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+        /** @description Not Found */
+        404: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['ProblemDetails'];
+            'application/json': components['schemas']['ProblemDetails'];
+            'text/json': components['schemas']['ProblemDetails'];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/products/{productId}/plan-steps': {
     parameters: {
       query?: never;
@@ -4624,6 +4699,43 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/currencies/public': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'text/plain': components['schemas']['PublicCurrencyResponse'][];
+            'application/json': components['schemas']['PublicCurrencyResponse'][];
+            'text/json': components['schemas']['PublicCurrencyResponse'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/currencies/by-ids': {
     parameters: {
       query?: never;
@@ -5590,7 +5702,12 @@ export interface components {
       startsAt: string;
       /** Format: int32 */
       passengers: number;
+      /** Format: uuid */
+      meetingPointId?: null | string;
+      /** @default  */
       pickupAddress: string;
+      /** @default  */
+      dropoffAddress: string;
       /** @default  */
       notes: string;
     };
@@ -5796,7 +5913,10 @@ export interface components {
       startsAt: string;
       /** Format: int32 */
       passengers: number;
+      /** Format: uuid */
+      meetingPointId: null | string;
       pickupAddress: string;
+      dropoffAddress: string;
       notes: string;
       /** Format: double */
       totalPrice: number;
@@ -5816,6 +5936,7 @@ export interface components {
       createdAt: string;
       /** Format: double */
       totalPrice: number;
+      currencyCode: string;
       items: components['schemas']['OrderItemResponse'][];
     };
     OrdersPageResponse: {
@@ -5917,6 +6038,7 @@ export interface components {
       /** Format: double */
       amount: number;
       isCalculated: boolean;
+      isBase: boolean;
     };
     ProductResponse: {
       /** Format: uuid */
@@ -5955,6 +6077,10 @@ export interface components {
       email: null | string;
       photoUrl: null | string;
     };
+    PublicCurrencyResponse: {
+      code: string;
+      isBase: boolean;
+    };
     PublicProductResponse: {
       product: components['schemas']['ProductDetailsResponse'];
       planSteps: components['schemas']['PlanStepResponse'][];
@@ -5977,6 +6103,12 @@ export interface components {
     ScheduleAvailabilityOption: {
       value: components['schemas']['ScheduleAvailability'];
       label: string;
+    };
+    ScheduledDepartureResponse: {
+      /** Format: date */
+      date: string;
+      /** Format: time */
+      time: null | string;
     };
     ScheduleOverrideRequest: {
       /** Format: date */
@@ -6086,7 +6218,12 @@ export interface components {
       startsAt: string;
       /** Format: int32 */
       passengers: number;
+      /** Format: uuid */
+      meetingPointId?: null | string;
+      /** @default  */
       pickupAddress: string;
+      /** @default  */
+      dropoffAddress: string;
       /** @default  */
       notes: string;
     };

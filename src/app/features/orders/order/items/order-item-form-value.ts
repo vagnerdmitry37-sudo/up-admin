@@ -59,7 +59,9 @@ export const toCreateOrderItemRequest = (
   productId: value.product.id,
   startsAt: value.startsAt.toISOString(),
   passengers: value.passengers,
+  meetingPointId: null,
   pickupAddress: value.pickupAddress,
+  dropoffAddress: '',
   notes: value.notes,
 });
 

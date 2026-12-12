@@ -101,6 +101,7 @@ export const texts = {
     pickupAddress: 'Pickup address',
     notes: 'Notes',
     prices: 'Prices',
+    basePrice: 'Base price',
     duration: 'Duration',
     icon: 'Icon',
     availability: 'Availability',

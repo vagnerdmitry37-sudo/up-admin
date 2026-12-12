@@ -101,6 +101,7 @@ export const texts: InterfaceTexts = {
     pickupAddress: 'Adresa vyzvednutí',
     notes: 'Poznámky',
     prices: 'Ceny',
+    basePrice: 'Základní cena',
     duration: 'Délka',
     icon: 'Ikona',
     availability: 'Dostupnost',
