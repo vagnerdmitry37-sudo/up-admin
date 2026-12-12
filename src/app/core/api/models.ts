@@ -24,6 +24,7 @@ export type Schedule = Schema<'ScheduleResponse'>;
 export type ScheduleAvailability = Schema<'ScheduleAvailability'>;
 export type UpdateScheduleRequest = Schema<'UpdateScheduleRequest'>;
 export type ScheduleOverrideRequest = Schema<'ScheduleOverrideRequest'>;
+export type ScheduledDeparture = Schema<'ScheduledDepartureResponse'>;
 export type Order = Schema<'OrderResponse'>;
 export type OrderItem = Schema<'OrderItemResponse'>;
 export type OrdersPageResponse = Schema<'OrdersPageResponse'>;

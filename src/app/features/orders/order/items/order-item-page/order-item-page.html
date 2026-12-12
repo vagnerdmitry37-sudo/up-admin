@@ -1,3 +1,8 @@
 @if (loaded()) {
-  <app-order-item-form [form]="form" />
+  <app-order-item-form
+    [form]="form"
+    [product]="product.value()"
+    [departures]="departures.value() ?? []"
+    [bookingWindow]="bookingWindow"
+  />
 }

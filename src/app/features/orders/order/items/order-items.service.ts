@@ -1,6 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { ApiClient } from '@core/api-client';
-import { OrderItem, ProductSortField, ProductsPageResponse } from '@core/api/models';
+import {
+  OrderItem,
+  ProductDetails,
+  ProductSortField,
+  ProductType,
+  ProductsPageResponse,
+  ScheduledDeparture,
+} from '@core/api/models';
 import { failureSummaries } from '@core/request-error';
 import { RowsPage } from '@shared/data-table/lazy-rows';
 import { firstValueFrom, map } from 'rxjs';
@@ -65,11 +72,26 @@ export class OrderItemsService {
       ),
     );
 
-  searchProducts = (query: string) =>
+  product = (productId: string) =>
+    this.apiClient
+      .get<ProductDetails[]>('products/by-ids', {
+        params: { ids: [productId] },
+        failureSummary: failureSummaries.load,
+      })
+      .pipe(map(([product]) => product));
+
+  departures = (productId: string, from: string, to: string) =>
+    this.apiClient.get<ScheduledDeparture[]>(`products/${productId}/schedule/departures`, {
+      params: { from, to },
+      failureSummary: failureSummaries.load,
+    });
+
+  searchProducts = (query: string, type: ProductType | null) =>
     this.apiClient
       .get<ProductsPageResponse>('products', {
         params: {
           globalFilter: query,
+          ...(type ? { type } : {}),
           rows: MAX_PRODUCT_OPTIONS,
           sortField: 'Name' satisfies ProductSortField,
         },

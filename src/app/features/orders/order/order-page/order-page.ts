@@ -15,15 +15,18 @@ import { injectLocalize } from '@core/interface-language/localize';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { ActionService } from '@shared/actions/action.service';
 import { DataTable, TableRowMove } from '@shared/data-table/data-table';
-import { lazyRows } from '@shared/data-table/lazy-rows';
+import { RowsPage, lazyRows } from '@shared/data-table/lazy-rows';
 import { EmptyState } from '@shared/empty-state/empty-state';
 import { formDraft } from '@shared/form-draft/form-draft';
 import { FormSection } from '@shared/form-section/form-section';
+import { of } from 'rxjs';
 import { orderItemColumns } from '../items/order-item-columns';
 import { OrderItemsService } from '../items/order-items.service';
 import { OrderForm } from '../order-form/order-form';
 import { CompleteOrderFormValue, orderFormGroup, toOrderFormValue } from '../order-form-value';
 import { OrderService } from '../order.service';
+
+const NO_ITEMS: RowsPage<OrderItem> = { items: [], totalRecords: 0 };
 
 @Component({
   selector: 'app-order-page',
@@ -49,8 +52,9 @@ export class OrderPage {
   itemColumns = orderItemColumns(injectLocalize());
   itemSelection = signal<OrderItem[]>([]);
   itemRows = lazyRows<OrderItem>(() => {
-    const orderId = this.orderId() ?? '';
-    return (first, rows) => this.orderItemsService.list(orderId, first, rows);
+    const orderId = this.orderId();
+    return (first, rows) =>
+      orderId ? this.orderItemsService.list(orderId, first, rows) : of(NO_ITEMS);
   });
   itemsLoading = this.itemRows.isLoading;
 

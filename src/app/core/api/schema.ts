@@ -1273,6 +1273,7 @@ export interface paths {
           sortField?: components['schemas']['ProductSortField'];
           sortOrder?: number;
           globalFilter?: string;
+          type?: components['schemas']['ProductType'];
           language?: string;
         };
         header?: never;
@@ -5698,8 +5699,10 @@ export interface components {
     CreateOrderItemRequest: {
       /** Format: uuid */
       productId: string;
-      /** Format: date-time */
-      startsAt: string;
+      /** Format: date */
+      departureDate: string;
+      /** Format: time */
+      departureTime: string;
       /** Format: int32 */
       passengers: number;
       /** Format: uuid */
@@ -5909,6 +5912,10 @@ export interface components {
       productName: string;
       /** Format: double */
       unitPrice: number;
+      /** Format: date */
+      departureDate: string;
+      /** Format: time */
+      departureTime: string;
       /** Format: date-time */
       startsAt: string;
       /** Format: int32 */
@@ -5950,6 +5957,8 @@ export interface components {
       value: components['schemas']['OrderStatus'];
       label: string;
     };
+    /** @enum {unknown} */
+    PickupKind: 'MeetingPoint' | 'Address';
     PlanStepResponse: {
       /** Format: uuid */
       id: string;
@@ -5994,6 +6003,8 @@ export interface components {
       id: string;
       type: components['schemas']['ProductType'];
       pricingType: components['schemas']['PricingType'];
+      pickupKind: components['schemas']['PickupKind'];
+      needsDropoff: boolean;
       status: components['schemas']['ProductStatus'];
       name: {
         [key: string]: string;
@@ -6214,8 +6225,10 @@ export interface components {
       id: string;
       /** Format: uuid */
       productId: string;
-      /** Format: date-time */
-      startsAt: string;
+      /** Format: date */
+      departureDate: string;
+      /** Format: time */
+      departureTime: string;
       /** Format: int32 */
       passengers: number;
       /** Format: uuid */

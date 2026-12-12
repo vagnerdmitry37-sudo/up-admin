@@ -9,16 +9,19 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { OrderItem } from '@core/api/models';
 import { ActionService } from '@shared/actions/action.service';
 import { formDraft } from '@shared/form-draft/form-draft';
+import { distinctUntilChanged, map } from 'rxjs';
+import { bookingWindow, toIsoDate } from '../order-item-departures';
 import { OrderItemForm } from '../order-item-form/order-item-form';
 import {
-  CompleteOrderItemFormValue,
   orderItemFormGroup,
+  sentValueOf,
+  showPickupFieldsOf,
   toOrderItemFormValue,
 } from '../order-item-form-value';
 import { OrderItemsService } from '../order-items.service';
@@ -46,6 +49,29 @@ export class OrderItemPage implements OnInit {
 
   form = orderItemFormGroup(inject(NonNullableFormBuilder));
   private draft = formDraft(() => this.form);
+  bookingWindow = bookingWindow();
+
+  private productId = toSignal(
+    this.form.controls.product.valueChanges.pipe(
+      map((product) => product?.id),
+      distinctUntilChanged(),
+    ),
+  );
+
+  product = rxResource({
+    params: () => this.productId(),
+    stream: ({ params }) => this.orderItemsService.product(params),
+  });
+
+  departures = rxResource({
+    params: () => this.productId(),
+    stream: ({ params }) =>
+      this.orderItemsService.departures(
+        params,
+        toIsoDate(this.bookingWindow.from),
+        toIsoDate(this.bookingWindow.to),
+      ),
+  });
 
   constructor() {
     effect(() => {
@@ -54,6 +80,10 @@ export class OrderItemPage implements OnInit {
         untracked(() => this.draft.reset(toOrderItemFormValue(item)));
       }
     });
+
+    effect(() => showPickupFieldsOf(this.form, this.product.value()));
+
+    this.clearsDependentFieldsOnUserChange();
 
     inject(ActionService).register(() => ({
       save: { run: this.save, visible: this.draft.canSave },
@@ -69,6 +99,27 @@ export class OrderItemPage implements OnInit {
     }
   }
 
+  private clearsDependentFieldsOnUserChange() {
+    const { productType, product, departureDate, departureTime, meetingPointId } =
+      this.form.controls;
+    const clearDeparture = () => {
+      departureDate.setValue(null);
+      departureTime.setValue(null);
+      meetingPointId.setValue(null);
+    };
+    productType.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      if (!productType.dirty) return;
+      product.setValue(null);
+      clearDeparture();
+    });
+    product.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      if (product.dirty) clearDeparture();
+    });
+    departureDate.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+      if (departureDate.dirty) departureTime.setValue(null);
+    });
+  }
+
   private load = (id: string) =>
     this.orderItemsService
       .get(this.order(), id)
@@ -81,7 +132,7 @@ export class OrderItemPage implements OnInit {
 
   private save = async () => {
     if (!this.form.valid) return;
-    const value = this.form.getRawValue() as CompleteOrderItemFormValue;
+    const value = sentValueOf(this.form);
     const id = this.loaded()?.item?.id;
     const saved = id
       ? await this.orderItemsService.update(this.order(), { ...value, id })

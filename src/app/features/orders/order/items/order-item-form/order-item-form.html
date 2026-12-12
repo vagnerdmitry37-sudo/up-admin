@@ -1,17 +1,44 @@
 <app-form-layout [form]="form()">
-  <app-search-field
-    [label]="'fields.product' | transloco"
-    [control]="form().controls.product"
-    [search]="searchProducts"
-    [optionLabel]="productLabel"
-    [messages]="{ required: ('validation.product' | transloco) }"
-  />
+  <app-form-section [heading]="'fields.product' | transloco">
+    <app-row columns="minmax(0, 1fr) minmax(0, 2fr)">
+      <app-select-field
+        [label]="'fields.type' | transloco"
+        [control]="form().controls.productType"
+        [options]="productTypes()"
+        [messages]="{ required: ('validation.type' | transloco) }"
+      />
 
-  <app-date-time-field
-    [label]="'fields.startsAt' | transloco"
-    [control]="form().controls.startsAt"
-    [messages]="{ required: ('validation.dateTime' | transloco) }"
-  />
+      <app-search-field
+        [label]="'fields.product' | transloco"
+        [control]="form().controls.product"
+        [search]="searchProducts()"
+        [optionLabel]="productLabel"
+        [messages]="{ required: ('validation.product' | transloco) }"
+      />
+    </app-row>
+  </app-form-section>
+
+  <app-form-section [heading]="'fields.departure' | transloco">
+    <app-row>
+      <app-date-time-field
+        [label]="'fields.departureDate' | transloco"
+        [control]="form().controls.departureDate"
+        [withTime]="false"
+        [minDate]="bookingWindow().from"
+        [maxDate]="bookingWindow().to"
+        [disabledDates]="disabledDates()"
+        [messages]="{ required: ('validation.departureDate' | transloco) }"
+      />
+
+      <app-select-field
+        [label]="'fields.departureTime' | transloco"
+        [control]="form().controls.departureTime"
+        [options]="departureTimeOptions()"
+        [searchable]="true"
+        [messages]="{ required: ('validation.departureTime' | transloco) }"
+      />
+    </app-row>
+  </app-form-section>
 
   <app-number-field
     [label]="'fields.passengers' | transloco"
@@ -24,14 +51,36 @@
     }"
   />
 
-  <app-text-field
-    [label]="'fields.pickupAddress' | transloco"
-    [control]="form().controls.pickupAddress"
-    [messages]="{
-      required: ('validation.pickupAddress' | transloco),
-      maxlength: ('validation.maxLength' | transloco: { max: 300 }),
-    }"
-  />
+  @if (product()?.pickupKind === 'MeetingPoint') {
+    <app-select-field
+      [label]="'fields.meetingPoint' | transloco"
+      [control]="form().controls.meetingPointId"
+      [options]="meetingPointOptions()"
+      [messages]="{ required: ('validation.meetingPoint' | transloco) }"
+    />
+  }
+
+  @if (product()?.pickupKind === 'Address') {
+    <app-text-field
+      [label]="'fields.pickupAddress' | transloco"
+      [control]="form().controls.pickupAddress"
+      [messages]="{
+        required: ('validation.pickupAddress' | transloco),
+        maxlength: ('validation.maxLength' | transloco: { max: 300 }),
+      }"
+    />
+  }
+
+  @if (product()?.needsDropoff) {
+    <app-text-field
+      [label]="'fields.dropoffAddress' | transloco"
+      [control]="form().controls.dropoffAddress"
+      [messages]="{
+        required: ('validation.dropoffAddress' | transloco),
+        maxlength: ('validation.maxLength' | transloco: { max: 300 }),
+      }"
+    />
+  }
 
   <app-textarea-field
     [label]="'fields.notes' | transloco"
